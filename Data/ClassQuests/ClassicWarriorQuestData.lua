@@ -53,6 +53,11 @@ SM.ClassicWarriorQuestData = {
         {
             chapter = "Defensive Stance",
             requiredLevel = 10,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61499, 63969 },  -- Novice Warrior (level 25)
+            },
             summary = "Your trainer says you swing well enough. Time for your first real trial. Your trainer will tell you who to see, and like most warrior business, it ends with somebody on the ground. Make sure it isn't you.",
             recap = "Warriors learn to hit first. Then they learn to get hit. The second one keeps you alive.\n\nMy first trial was a job, and the job was a fight. It always is. I won, and I brought back what they'd asked for. Nothing clever. Hit the thing, carry the thing, come home.\n\nThen the lesson. Feet set. Shield up. Weight low. Let the blow land where you can take it. You hit softer standing like that. Doesn't matter. The other side tires first.\n\nI hated it at first. Standing still feels like losing. Then I took a few hits in that stance that would have dropped me flat a week before, and I was still up. I came round fast after that.\n\nPeople think a warrior is all swing. The good ones are mostly stand.",
             quests = {
@@ -87,6 +92,12 @@ SM.ClassicWarriorQuestData = {
         {
             chapter = "Whirlwind Weapon",
             requiredLevel = 30,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61500, 63970 },  -- Experienced Warrior (level 45)
+                { 61501, 63971 },  -- Master Warrior (level 60)
+            },
             summary = "Your trainer sends you to Klannoc Macleod, the Islander, who runs a fighting pit on Fray Island in the Barrens. Warriors go there to find out what they're made of. Bring a good weapon and a thick skull.",
             recap = "Here's how I got this.\n\nThe Islander runs a fighting pit on Fray Island, out in the Barrens. You step on the grate and they come at you, one after another, and then Big Will comes. Big Will is well named. I put Big Will on the ground.\n\nThat got me sent to Bath'rah the Windwatcher, up in the Alterac hills. Bath'rah wanted charms and tusks and roots, a cauldron's worth, all to call up an air elemental named Cyclonian.\n\nCyclonian came. Cyclonian is a storm with a temper. I hit it until it stopped being a storm, and I took its heart.\n\nBath'rah set the heart into the weapon I chose. Now it spins. So does anybody standing too close.",
             quests = {

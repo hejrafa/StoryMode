@@ -48,6 +48,12 @@ SM.ClassicHunterQuestData = {
         {
             chapter = "Taming the Beast",
             requiredLevel = 10,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61989, 63975 },  -- Novice Hunter (level 25)
+                { 61992, 63976 },  -- Experienced Hunter (level 45)
+            },
             summary = "Your trainer says a hunter shouldn't hunt alone, and knows who has a taming rod for you. There are beasts to try it on, and none of them asked to be tamed. Whether any of them follows you home is up to you.",
             recap = "Every hunter starts the same way. Your trainer hands you a rod, points at something with teeth and tells you to go and make friends.\n\nThe Taming Rod does half the talking. You get close, you hold steady, and if you've got it right the beast stops trying to eat you and starts following you about instead. Then you work together a while, so you both learn the job. I did that three times, with three different beasts, and handed the rod back each time with all my fingers.\n\nAfter that I was sent to a proper trainer to learn how to keep a beast of my own. I've had a partner at my side ever since. Finds the trail, takes the first bite, holds them still while I shoot. I get paid. It gets fed. Best bargain either of us ever made.",
             quests = {
@@ -86,6 +92,11 @@ SM.ClassicHunterQuestData = {
         {
             chapter = "Rhok'delar",
             requiredLevel = 60,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61993, 63977 },  -- Master Hunter (level 60)
+            },
             summary = "If you ever bring the Ancient Petrified Leaf out of Molten Core, know that it belongs to someone. It looks like nothing much, and it's a big world. Start your search in Felwood.",
             recap = "Out of Molten Core, if you're lucky, comes a leaf. Ancient Petrified Leaf. Looks like nothing. Its owner turned out to be Vartrus, an ancient up in Felwood, and Vartrus wanted four demons dead.\n\nThey weren't hard to kill. They were hard to find, because they were living among ordinary folk under friendly names. Artorius the Amiable, for one. Very amiable. Less so after the first arrow.\n\nIt had to be done alone, the ancients said. My pet and I agreed the pet didn't count. The pet did most of the tracking, so that seemed only fair.\n\nThe other two ancients wanted sinew from a grown black dragon and a grown blue one. Neither dragon was in a giving mood. What I got for it all was Rhok'delar, the longbow of the Ancient Keepers. My pet still hasn't forgiven me for not getting one too.",
             quests = {

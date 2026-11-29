@@ -69,6 +69,11 @@ SM.ClassicWarlockQuestData = {
         {
             chapter = "Succubus",
             requiredLevel = 20,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62009, 63993 },  -- Novice Warlock (level 25)
+            },
             summary = "Your trainer thinks you're ready for a subtler demon than the voidwalker. A succubus takes more than a strong will to bind, and your trainer knows who can tell you what else it takes. Subtle things rarely come cheap.",
             recapAlliance = "Gakin the Darkbinder is a patient teacher, as long as you don't mind being sent across the sea for your lessons.\n\nA succubus needs the right focus, and Gakin sent me to Takar the Seer in the Barrens to learn what it was. Takar sent me north into Ashenvale for heartswood. I came back with it, and Gakin turned it into the Heartswood Core.\n\nThen the circle. I called, and a succubus answered. They always look you over first, as though they're the ones doing the choosing. She looked. I subdued her. We've had an understanding ever since.\n\nShe's charming, vicious and doesn't like me one bit, and I wouldn't trade her for any bodyguard in Stormwind. You always know where you stand with a demon. Usually it's slightly too close.",
             recapHorde = "For a succubus you need hearts. Pure ones. That narrows the field more than you'd think.\n\nGodrick Farsan in the Temple of the Damned gave me two names: Dalin Forgewright and Corma Villard. I came back with their hearts. I didn't ask what made them pure, and they weren't in a position to tell me.\n\nThen the circle. I called, and a succubus came through and looked me up and down as though she were the one doing the hiring. They all do, the first time. I subdued her, which is the polite word for it, and since then she's been the most charming thing in my employ.\n\nPeople ask whether she's dangerous. Of course she is. That's rather the point of her.",
@@ -106,6 +111,11 @@ SM.ClassicWarlockQuestData = {
         {
             chapter = "Felsteed",
             requiredLevel = 40,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62010, 63994 },  -- Experienced Warlock (level 45)
+            },
             summary = "Your trainer sends you down to Ratchet, to Strahad Farsan, who knows how a warlock's mount is called. No stable sells one. It comes from somewhere a good deal warmer than Ratchet.",
             recap = "Most people buy a horse. Warlocks get sent to Ratchet.\n\nMy trainer pointed me back down to Strahad Farsan, who by then was practically family, to learn to summon a felsteed. It isn't bought and it isn't bred. You call it, it comes, and it carries you, and it would very much like everybody to know it's from somewhere worse than here.\n\nI've never named mine. It wouldn't answer to it anyway. But it doesn't tire, it doesn't spook, and it has never once wanted a stable or a bucket of oats. The hooves are on fire, mind. Keep it away from anybody's haystack.\n\nA warlock's mount ought to frighten people a little. It saves on conversation.",
             quests = {
@@ -117,6 +127,11 @@ SM.ClassicWarlockQuestData = {
         {
             chapter = "Dreadsteed",
             requiredLevel = 60,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62011, 63995 },  -- Master Warlock (level 60)
+            },
             summary = "The demon trainer in the city has a name for you: Mor'zul Bloodbringer, out in the Burning Steppes. Mor'zul knows how to call a dreadsteed of Xoroth, and doesn't share that with just anyone.",
             recap = "Anyone can call a felsteed. A dreadsteed of Xoroth you earn, and Mor'zul Bloodbringer in the Burning Steppes made very sure I knew it.\n\nThe shopping list for that ritual would make a dragon weep, partly because thirty-five black dragonscales were on it. But my favorite errand was the imp. Gorzeeki Wildeyes handed me an imp in a jar and had me take it to school. The Scholomance, I mean. It needed their alchemy lab to make a parchment. Only imp I know with an education.\n\nAt the end, in Dire Maul, I set it all out and called. The dreadsteed came through furious. I put it down, and when its spirit rose, I bound it.\n\nIt's still cross about that. We get along fine.",
             quests = {

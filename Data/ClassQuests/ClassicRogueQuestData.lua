@@ -106,6 +106,11 @@ SM.ClassicRogueQuestData = {
         {
             chapter = "Ravenholdt",
             requiredLevel = 24,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62003, 63987 },  -- Novice Rogue (level 25)
+            },
             summary = "Your trainer slips you a seal with a raven on it. Take it to Fahrad at Ravenholdt Manor, hidden in the hills of Hillsbrad. Be ready: your cunning gets tested on the way.",
             recap = "Somebody in the city who knows somebody slips me a seal with a raven on it. Ravenholdt. It's a manor up in the hills above Hillsbrad where the best of us keep house, and you don't just walk up and knock. There's a test of cunning on the way in. I'm writing this, so you can guess how that went.\n\nFahrad met me inside. Lovely old place. Everybody's very polite and nobody turns their back on you. I liked it right away.",
             -- On WoW Forever the manor's work goes on: Myrokos Silentform's war on the Syndicate.
@@ -130,6 +135,12 @@ SM.ClassicRogueQuestData = {
             -- mailbox: Fahrad knows who C is.
             chapter = "Fool Me Twice",
             requiredLevel = 45,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62004, 63988 },  -- Experienced Rogue (level 45)
+                { 62005, 63989 },  -- Master Rogue (level 60)
+            },
             gameVersions = { forever = true },
             summary = "A letter from Ravenholdt this time. Fahrad wants a word about the jobs you've been taking. He doesn't say why.",
             recap = "Here's a fun way to find out you've been played. A letter shows up from Ravenholdt. Fahrad. Come home, we need to talk. So I go, and Fahrad sits me down and tells me C has a name. Caius Blackwood. Some big spellcaster in bed with the Syndicate, the very Syndicate I'd been cutting up for Myrokos, and there I was fetching his trinkets for him like a good dog.\n\nSo we fixed it. C wanted one more thing, the Talisman of Kazdor, out of Zul'Farrak. I went in alone, like always, and brought it out, but this time it went to the manor first. Zan Shivsproket took it down to the basement and put a little surprise inside. Anybody tries to pour magic into it or out of it, boom. Then I set it in the chest, same as ever, and walked away whistling.\n\nFahrad says now we wait. Fine by me. Waiting's half the job.",

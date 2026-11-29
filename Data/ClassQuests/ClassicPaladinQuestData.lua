@@ -113,6 +113,12 @@ SM.ClassicPaladinQuestData = {
         {
             chapter = "The Moonsilver Blade",
             requiredLevel = 18,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). The Horde's
+            -- chapter: the Alliance's challenges are on The Test of Righteousness.
+            legacyChallenges = {
+                { 61997, 63981 },  -- Novice Paladin (level 25)
+            },
             faction = "Horde",
             gameVersions = { forever = true },
             summary = "Danitha Morr sees a chance for Bandarion Keep to prove its worth to the Horde: two Earthen Ring travelers have gone missing in Silverpine Forest. Go to the Sepulcher and ask Trevan Rol what's known.",
@@ -149,6 +155,13 @@ SM.ClassicPaladinQuestData = {
         {
             chapter = "The Test of Righteousness",
             requiredLevel = 20,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). The Alliance's
+            -- chapter: the Horde has The Moonsilver Blade and A Paladin's Steed.
+            legacyChallenges = {
+                { 61997, 63981 },  -- Novice Paladin (level 25)
+                { 61998, 63982 },  -- Experienced Paladin (level 45)
+            },
             faction = "Alliance",
             summary = "Your trainer has another test for you, and it waits at Jordan Stilwell's forge, just outside the gates of Ironforge. Jordan needs a paladin who doesn't mind a long road and a heavy pack.",
             recap = "Jordan Stilwell works a forge outside the gates of Ironforge, and Jordan's idea of a test is a shopping list. Lumber, ore, a Kor gem, and Jordan's own smithing hammer, which was somehow anywhere but with Jordan.\n\nI'll spare you the roads. There were a great many roads. The gem alone came to me corrupted and had to go all the way to Darkshore to be made clean.\n\nBut I stood by the anvil when it all came together, and I watched Jordan make Verigan's Fist. They say the Light is in all honest work. I'd believed that in a general sort of way. Standing at that forge, I believed it properly.\n\nRighteousness, it turns out, is mostly carrying things and not complaining. I managed one of the two.",
@@ -163,6 +176,12 @@ SM.ClassicPaladinQuestData = {
         {
             chapter = "A Paladin's Steed",
             requiredLevel = 40,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). The Horde's
+            -- chapter: the Alliance's is on The Test of Righteousness.
+            legacyChallenges = {
+                { 61998, 63982 },  -- Experienced Paladin (level 45)
+            },
             faction = "Horde",
             gameVersions = { forever = true },
             summary = "A summons from Danitha Morr: come home to Bandarion Keep. You've covered a lot of ground in the Light's service by now, and Danitha has noticed. So, it seems, have your boots.",
@@ -175,6 +194,11 @@ SM.ClassicPaladinQuestData = {
         {
             chapter = "The Charger",
             requiredLevel = 60,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61999, 63983 },  -- Master Paladin (level 60)
+            },
             summaryAlliance = "Your trainer sends you to Lord Grayson Shadowbreaker in Stormwind's Cathedral District. Grayson keeps an old rite for paladins who have carried the Light a long way. It asks a great deal, and Grayson will want to see you're ready.",
             summaryHorde = "Danitha Morr has sent for you again. Your warhorse has carried you a long way, but the order keeps an older rite for paladins who have proven themselves, and Danitha thinks it's your turn. Bandarion Keep, then.",
             recapAlliance = "Lord Grayson Shadowbreaker doesn't hand out horses. A paladin's charger is a spirit, and you earn it.\n\nYou also pay for it, which nobody mentions at the start. A hundred and fifty gold for a censer to cleanse Terrordale. A hundred and fifty more for barding. Fifty more to Merideth Carlson in Southshore for the horse feed, that fifty being to soothe her ruffled sensibilities. Nobody had told me sensibilities came so dear.\n\nThe part worth telling happened under Scholomance, in the Great Ossuary. I used the scryer, judged the spirits it raised, and then Death Knight Darkreaver came for me. He had the soul of a fallen charger, and he did not intend to give it up. He gave it up.\n\nThe charger came to me redeemed. Three hundred and fifty gold, all told. Worth every coin.",

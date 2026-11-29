@@ -102,6 +102,11 @@ SM.ClassicShamanQuestData = {
         {
             chapter = "Call of Water",
             requiredLevel = 20,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62006, 63990 },  -- Novice Shaman (level 25)
+            },
             summaryAlliance = "Water is next, and the way to it starts with Norric Lochthane in Loch Modan. Of the four elements, water is the patient one, and it likes its students patient too. Pack for a long trip.",
             summaryHorde = "Your trainer says water is next and sends you to Islen Waterseer in the Barrens. Of the four elements, water is the patient one, and it likes its students patient too. Pack for a long trip.",
             recapAlliance = "Water doesn't hurry, and it doesn't want you to either.\n\nHervdana Saegrund in the Wetlands gave me an empty waterskin and directions. When I brought it back full, she gave me another, and then another. One of them had to be filled at Stonewatch Falls, right among the Nightcrawler murlocs, and I told the water the murlocs were its problem, not mine. It disagreed. Another meant crossing the sea to Astranaar. Out of the three, she made a vial of the purest water I've ever seen.\n\nAfter that came Stendel's Pond in Westfall, where something had gone foul. I fought the corruption out of it, and when the pond ran clean, its spirit rose and gave me a shard of itself for my totem.\n\nWater gives freely once it trusts you. Getting it to trust you takes about half of Azeroth.",
@@ -130,6 +135,11 @@ SM.ClassicShamanQuestData = {
         {
             chapter = "Call of Air",
             requiredLevel = 30,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62007, 63991 },  -- Experienced Shaman (level 45)
+            },
             summaryAlliance = "Air is the last of the four elements, and the hardest to pin down. Your road to it starts with Veyric Thunderhame in the Arathi Highlands, who has work for a shaman.",
             summaryHorde = "Air is the last of the four elements, and your trainer sends you to Thousand Needles to find Prate Cloudseer. Air goes where it likes and listens when it feels like it. Go and see if it feels like it.",
             recapAlliance = "Air was the last of the four, and the one that made me work hardest for it.\n\nThe quilboar had been working a ritual with twisted totems, one for each element, and Veyric up in the Arathi Highlands wanted it stopped. Charlga Razorflank down in Razorfen Kraul had the notes on it, so I went down and took the notes, the usual way. Then I collected their totems and turned them on their own ritual. What was left when it broke was the Eye of the Tempest, and I carried it to Bath'rah the Windwatcher in the Alterac Mountains.\n\nSo now I have all four. They argue constantly, mostly through me. I wouldn't have it any other way.",
@@ -147,6 +157,12 @@ SM.ClassicShamanQuestData = {
         {
             chapter = "Elemental Mastery",
             requiredLevel = 50,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). The Horde's
+            -- chapter: the Alliance's is on The Darkreaver Menace.
+            legacyChallenges = {
+                { 62008, 63992 },  -- Master Shaman (level 60)
+            },
             faction = "Horde",
             summary = "Kardris Dreamseeker in Orgrimmar thinks you're ready for the hardest lesson yet: all four elements at once. That lesson belongs to Bath'rah the Windwatcher in the Alterac Mountains, who will want a sample of each.",
             recap = "Long after my first totems, Kardris Dreamseeker in Orgrimmar decided I was ready for the harder lesson: holding all four elements at once instead of one at a time.\n\nThat meant Bath'rah the Windwatcher, up in the Alterac Mountains, and Bath'rah wanted a sample of each element. The real thing. You don't buy elemental fire off a cart. You take it from something made of fire, and the something objects.\n\nThen came the spirit totem, which wanted eight spider eyes and eight black claws. I asked the spirits what those had to do with anything. The spirits did not say. Spirits rarely do when you most want them to.\n\nMastery, they call it. I'd call it a truce. Four elements that can't stand one another, agreeing to work through me at the same time. Some days they even manage it.",
@@ -160,6 +176,12 @@ SM.ClassicShamanQuestData = {
         {
             chapter = "The Darkreaver Menace",
             requiredLevel = 58,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). The Alliance's
+            -- chapter: the Horde's is on Elemental Mastery.
+            legacyChallenges = {
+                { 62008, 63992 },  -- Master Shaman (level 60)
+            },
             faction = "Alliance",
             gameVersions = { forever = true },
             summary = "Eldrun Stormbreaker in Ironforge is building a scryer meant to see into the Great Ossuary beneath Scholomance. First it needs two fine diamonds. After that, it needs someone willing to take it down there.",

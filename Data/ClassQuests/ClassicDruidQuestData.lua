@@ -101,6 +101,13 @@ SM.ClassicDruidQuestData = {
         {
             chapter = "Cat Form",
             requiredLevel = 20,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 61502, 63972 },  -- Novice Druid (level 25)
+                { 61503, 63973 },  -- Experienced Druid (level 45)
+                { 61504, 63974 },  -- Master Druid (level 60)
+            },
             gameVersions = { forever = true },
             summary = "Dendrite Starblaze wants you in Moonglade. There's someone to meet: the spirit of a great cat, out in the southern hills. Cats are particular about whom they teach, and they take their time deciding.",
             recap = "Dendrite Starblaze called me back to Moonglade to meet a cat. The spirit of one, anyway, up in the southern hills, and cats, as everybody knows, don't teach just anybody.\n\nBefore it would say much, it wanted three relics: the Fang, the Claw and the Silent Shadow. All three were down in the Stormrage Barrow Dens, a long, dim place where it pays to be quiet. I went in, came out with all three and laid them in front of the spirit. It looked at them for a good long while. Cats do.\n\nThen it gave me its blessing, and the shape that goes with it: soft feet, sharp claws and the knack of not being noticed. Dendrite didn't look the least bit surprised. I suspect the whole thing had been arranged before I ever arrived.",
