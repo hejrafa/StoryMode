@@ -362,8 +362,8 @@ local START = {
     bulletIndent = 14, bulletGap = 4, sectionGap = 14,
     seal = { file = "Interface\\AddOns\\StoryMode\\Art\\Decor\\wax_seal", size = 84, x = 64, y = 72, byX = 56, byY = -4, turn = -0.14 }, -- _Dev/art/wax-seal.py
     -- splitH: the settings list and the rule beside it, tall enough for
-    -- seven rows (Text to speech with its four options among them).
-    headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 310,
+    -- eight rows (Text to speech with its five options among them).
+    headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 350,
     rowH = 38, rowInset = 10,
     -- An option that belongs to the row above: its label this much further
     -- in, behind the inked branch (branchSize across, branchAlpha strong),
@@ -459,6 +459,13 @@ local SETTINGS = {
         get = function() return SM.GetJournalStopOnLeaving() end,
         set = function(value) SM.SetJournalStopOnLeaving(value) end,
         explain = function() return L["Setting Journal Stop On Leaving Text"] end,
+    },
+    {
+        label = "Journal Lower Others", kind = "check", indent = true,
+        available = function() return ReadAloudOn() and SM.GetJournalLowerOthers ~= nil end,
+        get = function() return SM.GetJournalLowerOthers() end,
+        set = function(value) SM.SetJournalLowerOthers(value) end,
+        explain = function() return L["Setting Journal Lower Others Text"] end,
     },
     {
         -- Only where a voice pack has recordings in the character's voice.

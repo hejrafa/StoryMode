@@ -64,6 +64,8 @@ L["Journal Volume"] = "Volume"
 L["Setting Journal Volume Text"] = "O volume com que o diário é lido. As gravações tocam pelo canal de diálogo do jogo, que é abaixado para essa porcentagem enquanto uma toca e restaurado depois."
 L["Journal Stop On Leaving"] = "Parar ao sair"
 L["Setting Journal Stop On Leaving Text"] = "Para a leitura quando você sai do diário: outra aba, outra história ou ao fechar a janela."
+L["Journal Lower Others"] = "Abaixar outros sons"
+L["Setting Journal Lower Others Text"] = "Abaixa a música, o ambiente e os efeitos sonoros do jogo enquanto o diário é lido e os aumenta de novo no final."
 
 L["Section Achievements"] = "Conquistas"
 L["Section Factions"] = "Facções"

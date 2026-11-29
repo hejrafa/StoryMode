@@ -64,6 +64,8 @@ L["Journal Volume"] = "Lautstärke"
 L["Setting Journal Volume Text"] = "Wie laut das Tagebuch vorgelesen wird. Aufnahmen laufen über den Dialogkanal des Spiels, der dafür auf diesen Anteil gesenkt und danach zurückgestellt wird."
 L["Journal Stop On Leaving"] = "Beim Verlassen anhalten"
 L["Setting Journal Stop On Leaving Text"] = "Hält das Vorlesen an, wenn Ihr das Tagebuch verlasst: einen anderen Reiter oder eine andere Geschichte öffnet oder das Fenster schließt."
+L["Journal Lower Others"] = "Andere Geräusche leiser"
+L["Setting Journal Lower Others Text"] = "Dreht Musik, Umgebungsgeräusche und Soundeffekte des Spiels leiser, während das Tagebuch vorgelesen wird, und danach wieder auf."
 
 L["Section Achievements"] = "Erfolge"
 L["Section Factions"] = "Fraktionen"

@@ -62,6 +62,8 @@ L["Journal Volume"] = "Volume"
 L["Setting Journal Volume Text"] = "How loud the journal is read. Recordings play on the game's Dialog channel, which is turned down to this share while one plays and put back afterwards."
 L["Journal Stop On Leaving"] = "Stop on leaving"
 L["Setting Journal Stop On Leaving Text"] = "Stops the reading when you leave the journal: another tab or story, or closing the window."
+L["Journal Lower Others"] = "Turn other sounds down"
+L["Setting Journal Lower Others Text"] = "Turns the game's music, ambience and sound effects down while the journal is read, and back up when it ends."
 
 L["Section Achievements"] = "Achievements"
 L["Section Factions"] = "Factions"

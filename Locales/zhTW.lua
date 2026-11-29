@@ -64,6 +64,8 @@ L["Journal Volume"] = "音量"
 L["Setting Journal Volume Text"] = "朗讀日誌的音量。錄音透過遊戲的對話聲道播放，播放時把該聲道調低到這個比例，結束後再恢復。"
 L["Journal Stop On Leaving"] = "離開時停止"
 L["Setting Journal Stop On Leaving Text"] = "離開日誌時停止朗讀：切換到其他分頁或故事，或關閉視窗。"
+L["Journal Lower Others"] = "降低其他聲音"
+L["Setting Journal Lower Others Text"] = "朗讀日誌時調低遊戲的音樂、環境音和音效，結束後再調回來。"
 
 L["Section Achievements"] = "成就"
 L["Section Factions"] = "陣營"

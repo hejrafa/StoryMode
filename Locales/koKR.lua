@@ -64,6 +64,8 @@ L["Journal Volume"] = "음량"
 L["Setting Journal Volume Text"] = "일지를 읽어 주는 음량입니다. 녹음은 게임의 대화 채널로 재생되며, 재생되는 동안 이 비율로 낮췄다가 끝나면 되돌립니다."
 L["Journal Stop On Leaving"] = "나가면 중지"
 L["Setting Journal Stop On Leaving Text"] = "일지를 떠나면 읽기를 멈춥니다: 다른 탭이나 이야기를 열거나 창을 닫을 때."
+L["Journal Lower Others"] = "다른 소리 줄이기"
+L["Setting Journal Lower Others Text"] = "일지를 읽는 동안 게임의 음악, 주변 소리, 효과음을 줄이고 끝나면 되돌립니다."
 
 L["Section Achievements"] = "업적"
 L["Section Factions"] = "평판"

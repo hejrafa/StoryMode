@@ -212,57 +212,105 @@ local function SpeechRateAndVolume()
     return rate, math.floor(volume * SM.GetJournalVolume() + 0.5)
 end
 
--- Recordings play on the Dialog channel, and a sound file has no volume of
--- its own: below 100%, the channel is turned down to that share while the
--- journal plays recordings, and put back when the reading ends. The volume
--- is a game setting the client saves, so the value is written down first:
--- it is put back at logout (a /reload too), and at the next login if the
--- game closed mid-reading. A volume the player moved meanwhile is theirs.
+-- Volumes the reading turns down, each a game setting the client saves:
+-- the Dialog channel to the journal's Volume while recordings play (they
+-- play there, and a sound file has no volume of its own), and with Turn
+-- other sounds down the music, ambience and sound effects, to Spoken's
+-- levels, for the whole reading. Each value is written down before it is
+-- lowered and put back when the reading ends, at logout (a /reload too),
+-- or at the next login if the game closed mid-reading. A volume the player
+-- moved meanwhile is theirs and stays.
 local DIALOG_VOLUME = "Sound_DialogVolume"
-local dialog = {}
+local OTHER_SOUNDS = { Sound_MusicVolume = 0.3, Sound_AmbienceVolume = 0.4, Sound_SFXVolume = 0.6 }
+local lowered = {}   -- [volume] = { original, applied }
 
-local function DialogVolume()
-    return tonumber(GetCVar(DIALOG_VOLUME)) or 1
+local function Volume(cvar)
+    return tonumber(GetCVar(cvar)) or 1
 end
 
-local function RestoreDialogVolume()
-    if dialog.applied and math.abs(DialogVolume() - dialog.applied) < 0.005 then
-        SetCVar(DIALOG_VOLUME, dialog.original)
+local function SaveLowered()
+    StoryModeDB = StoryModeDB or {}
+    local copy
+    for cvar, values in pairs(lowered) do
+        copy = copy or {}
+        copy[cvar] = { original = values.original, applied = values.applied }
     end
-    dialog.original, dialog.applied = nil, nil
-    if StoryModeDB then StoryModeDB.loweredDialogVolume = nil end
+    StoryModeDB.loweredVolumes = copy
+end
+
+local function LowerVolume(cvar, share)
+    if lowered[cvar] or share >= 1 then return end
+    local original = Volume(cvar)
+    SetCVar(cvar, original * share)
+    lowered[cvar] = { original = original, applied = Volume(cvar) }
+    SaveLowered()
+end
+
+local function RestoreVolume(cvar)
+    local values = lowered[cvar]
+    if not values then return end
+    if math.abs(Volume(cvar) - values.applied) < 0.005 then SetCVar(cvar, values.original) end
+    lowered[cvar] = nil
+    SaveLowered()
+end
+
+local function RestoreVolumes()
+    for cvar in pairs(lowered) do RestoreVolume(cvar) end
 end
 
 local function LowerDialogVolume()
-    local share = SM.GetJournalVolume()
-    if dialog.applied or share >= 1 then return end
-    local original = DialogVolume()
-    SetCVar(DIALOG_VOLUME, original * share)
-    dialog.original, dialog.applied = original, DialogVolume()
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.loweredDialogVolume = { original = dialog.original, applied = dialog.applied }
+    LowerVolume(DIALOG_VOLUME, SM.GetJournalVolume())
 end
 
-local dialogEvents = CreateFrame("Frame")
-dialogEvents:RegisterEvent("PLAYER_LOGIN")
-dialogEvents:RegisterEvent("PLAYER_LOGOUT")
-dialogEvents:SetScript("OnEvent", function(_, event)
-    if event == "PLAYER_LOGOUT" then return RestoreDialogVolume() end
-    local leftover = StoryModeDB and StoryModeDB.loweredDialogVolume
-    if type(leftover) == "table" and tonumber(leftover.original) and tonumber(leftover.applied)
-        and math.abs(DialogVolume() - leftover.applied) < 0.005 then
-        SetCVar(DIALOG_VOLUME, leftover.original)
+-- Turn other sounds down: on unless the player turned it off.
+function SM.GetJournalLowerOthers()
+    return not (StoryModeDB and StoryModeDB.journalKeepOtherSounds)
+end
+
+local function LowerOtherSounds()
+    if not SM.GetJournalLowerOthers() then return end
+    for cvar, share in pairs(OTHER_SOUNDS) do LowerVolume(cvar, share) end
+end
+
+function SM.SetJournalLowerOthers(on)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalKeepOtherSounds = not on or nil
+    -- A reading now follows at once.
+    if not Voice.segments then return end
+    if on then
+        LowerOtherSounds()
+    else
+        for cvar in pairs(OTHER_SOUNDS) do RestoreVolume(cvar) end
     end
-    if StoryModeDB then StoryModeDB.loweredDialogVolume = nil end
+end
+
+local volumeEvents = CreateFrame("Frame")
+volumeEvents:RegisterEvent("PLAYER_LOGIN")
+volumeEvents:RegisterEvent("PLAYER_LOGOUT")
+volumeEvents:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_LOGOUT" then return RestoreVolumes() end
+    -- Volumes a session lowered and never put back: it ended mid-reading.
+    -- (loweredDialogVolume: where the first builds with Volume kept the
+    -- Dialog one.)
+    local leftovers = StoryModeDB and StoryModeDB.loweredVolumes or {}
+    local dialog = StoryModeDB and StoryModeDB.loweredDialogVolume
+    if type(dialog) == "table" then leftovers[DIALOG_VOLUME] = leftovers[DIALOG_VOLUME] or dialog end
+    for cvar, values in pairs(leftovers) do
+        if type(values) == "table" and tonumber(values.original) and tonumber(values.applied)
+            and math.abs(Volume(cvar) - values.applied) < 0.005 then
+            SetCVar(cvar, values.original)
+        end
+    end
+    if StoryModeDB then StoryModeDB.loweredVolumes, StoryModeDB.loweredDialogVolume = nil, nil end
 end)
 
 function SM.SetJournalVolume(volume)
     StoryModeDB = StoryModeDB or {}
     StoryModeDB.journalVolume = volume ~= 1 and volume or nil
     -- A recording playing now takes the new volume.
-    if dialog.applied then
-        RestoreDialogVolume()
-        LowerDialogVolume()
+    if lowered[DIALOG_VOLUME] or Voice.sound then
+        RestoreVolume(DIALOG_VOLUME)
+        if Voice.sound then LowerDialogVolume() end
     end
 end
 
@@ -341,7 +389,7 @@ function Voice:Finish()
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
     self.sound = nil
-    RestoreDialogVolume()
+    RestoreVolumes()
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
 end
@@ -454,6 +502,7 @@ function Voice:Play(data, shown, index)
     local wasSpeaking = self.speaking or self.sound
     self:Stop()
     self.segments, self.pos, self.data = segments, 1, data
+    LowerOtherSounds()
     self.chapter = segments[1].chapter
     Voice.UpdateButtons()
     self:SpeakNext(wasSpeaking and 0.15 or 0)
@@ -563,6 +612,9 @@ local function ShowVoiceMenu(owner)
         root:CreateCheckbox(L["Journal Stop On Leaving"],
             function() return SM.GetJournalStopOnLeaving() end,
             function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
+        root:CreateCheckbox(L["Journal Lower Others"],
+            function() return SM.GetJournalLowerOthers() end,
+            function() SM.SetJournalLowerOthers(not SM.GetJournalLowerOthers()) end)
         -- Recorded voices, when a voice pack has recordings in this voice.
         if SM.HasVoiceClipsForCharacter() then
             root:CreateCheckbox(L["Journal Recorded Voices"],
