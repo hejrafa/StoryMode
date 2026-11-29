@@ -802,6 +802,10 @@ async function writeQuestText() {
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
     if (!text) { missing.push(id); continue; }
+    // A translation of an English line can hold its line break as the two
+    // characters \ and n, copied from the Lua source; quest cards would show
+    // them as they are. Quest text has no backslashes: make it a line break.
+    text = text.replace(/\\n/g, "\n");
     for (const match of text.matchAll(/\$[A-Za-z0-9]+/g)) tokens.set(match[0], (tokens.get(match[0]) || 0) + 1);
     lines.push(`    [${id}] = "${text.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n")}",`);
   }

@@ -1725,6 +1725,6 @@ SM.ForeverQuestTextLocalized = {
     [99258] = "Arremesse o Coração de Cristal Esgotado em uma Fenda de Mana Instável. Retorne ao Historiador Biraxas no templo de Shen'dralas com uma prova do seu sucesso ou fracasso.",
     [99260] = "Fale com Elaadrin Plenovento em Valanaar.",
     [99267] = "O vigia noturno morto à sua frente está coberto de cortes e ferimentos. É claro que ele foi mutilado por alguma fera de grande porte.$B$BVocê nota que o cadáver segura uma tocha apagada em uma das mãos. Você se abaixa e a arranca dos dedos rígidos. Ela pode ser útil em suas viagens pela Floresta do Crepúsculo e além para revelar coisas ocultas na escuridão.",
-    [99435] = "Siga Reginaldo Vilasboas através de Ventobravo. Proteja-o de qualquer ataque!\\n\\nFale com o Escudeiro Rowe se precisar contatar Reginaldo Vilasboas novamente.",
+    [99435] = "Siga Reginaldo Vilasboas através de Ventobravo. Proteja-o de qualquer ataque!\n\nFale com o Escudeiro Rowe se precisar contatar Reginaldo Vilasboas novamente.",
     [99670] = "Fale novamente com Jereman no Berço da Tranquilidade.",
 }

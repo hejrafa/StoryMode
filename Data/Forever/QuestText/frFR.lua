@@ -1193,7 +1193,7 @@ SM.ForeverQuestTextLocalized = {
     [84174] = "Apportez une ceinture de dévot et une paire de gants de dévot à Mokvar, à Orgrimmar.",
     [84175] = "Apportez une ceinture Sombreruse et une paire de gants Sombreruse à Mokvar, à Orgrimmar.",
     [84176] = "Apportez une corde des éléments et une paire de gantelets des éléments à Mokvar, à Orgrimmar.",
-    [84177] = "Apportez une ceinture brumeffroi et une paire de bandelettes brumeffroi à Mokvar, à Orgrimmar.\\n",
+    [84177] = "Apportez une ceinture brumeffroi et une paire de bandelettes brumeffroi à Mokvar, à Orgrimmar.\n",
     [84178] = "Apportez une ceinture de vaillance et une paire de gantelets de vaillance à Mokvar, à Orgrimmar.",
     [84179] = "Retournez voir Deliana à Forgefer avec des bottes du Cœur-sauvage, un kilt du Cœur-sauvage et des spallières du Cœur-sauvage.",
     [84180] = "Retournez voir Deliana à Forgefer avec des bottes de bestiaire, un pantalon de bestiaire et un mantelet de bestiaire.",
@@ -1725,6 +1725,6 @@ SM.ForeverQuestTextLocalized = {
     [99258] = "Jetez le cœur de cristal épuisé dans une faille de mana instable. Retournez voir l’Historien Biraxas dans le temple de Shen’dralas avec la preuve de votre réussite ou de votre échec.",
     [99260] = "Parlez à Elaadrin Trombecalme, à Valanaar.",
     [99267] = "Le garde de nuit décédé qui git devant vous est couvert de profondes entailles et lacérations. Il apparaît clairement qu’il a été mutilé par un gros animal.$B$BVous remarquez que le cadavre tient une torche non allumée dans la main. Vous ne devez pas l’avoir prise plus tôt, comme vous le pensiez.$B$BVous vous penchez et la tirez de ses doigts raides. Elle pourrait vous servir au cours de vos voyages dans le bois de la Pénombre, et peut-être révéler ce qui se cache dans l’obscurité.",
-    [99435] = "Suivez Reginald Windsor à travers Hurlevent. Protégez-le contre toute menace !\\n\\nParlez à l’Écuyer Rowe si vous devez de nouveau contacter Reginald Windsor.",
+    [99435] = "Suivez Reginald Windsor à travers Hurlevent. Protégez-le contre toute menace !\n\nParlez à l’Écuyer Rowe si vous devez de nouveau contacter Reginald Windsor.",
     [99670] = "Retournez voir Jereman au Berceau de la tranquillité.",
 }

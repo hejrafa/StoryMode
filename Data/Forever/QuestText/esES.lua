@@ -1725,6 +1725,6 @@ SM.ForeverQuestTextLocalized = {
     [99258] = "Arroja el corazón de cristal agotado a una falla de maná inestable. Vuelve con el Historiador Biraxas, en el templo de Shen'dralas, con pruebas de tu éxito o tu fracaso.",
     [99260] = "Habla con Elaadrin Vendaval del Atardecer en Valanaar.",
     [99267] = "El guardia nocturno que yace ante ti está cubierto de profundos cortes y laceraciones. Es evidente que ha sido atacado por algún tipo de bestia de gran tamaño.$B$BTe das cuenta de que el cadáver tiene una antorcha apagada en la mano. Te agachas y se la arrancas de sus dedos rígidos. Esto podría resultarte útil en tus viajes por el Bosque del Ocaso y más allá para revelar lo que la oscuridad oculta.",
-    [99435] = "Sigue a Reginald Windsor por Ventormenta. ¡Protégele del peligro!\\n\\nHabla con el escudero Rowe si necesitas volver a contactar con Reginald Windsor.",
+    [99435] = "Sigue a Reginald Windsor por Ventormenta. ¡Protégele del peligro!\n\nHabla con el escudero Rowe si necesitas volver a contactar con Reginald Windsor.",
     [99670] = "Vuelve con Jereman en la Cuna de la Tranquilidad.",
 }
