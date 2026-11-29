@@ -9,13 +9,15 @@
 //
 // In place of a story data file, "letter" is the WoW Forever start page's
 // letter (Locales/enUS.lua): its greeting, each paragraph and its closing,
-// a file each, kept in Voices/Letter. The faction doesn't matter there.
+// a file each, kept in Voices/Letter. "letter-done" is the one it shows
+// once every story is done, kept in Voices/LetterDone. The faction doesn't
+// matter there.
 //
-//   node _Dev/tools/voice-pack.mjs text <story data file|letter> <Alliance|Horde> <male|female>
+//   node _Dev/tools/voice-pack.mjs text <story data file|letter|letter-done> <Alliance|Horde> <male|female>
 //     Prints the story's paragraphs to record, in reading order, a blank line
 //     between them. Record each one as a file of its own.
 //
-//   node _Dev/tools/voice-pack.mjs add <story data file|letter> <Alliance|Horde> <voice> <folder> [--model file] [--pack folder]
+//   node _Dev/tools/voice-pack.mjs add <story data file|letter|letter-done> <Alliance|Horde> <voice> <folder> [--model file] [--pack folder]
 //     Enters a folder of recordings, one per paragraph in name order, as
 //     <pack>/Voices/<Story>/<voice>_NN.mp3 in <pack>/VoicePack.lua, in place of
 //     that voice's earlier recordings of the story. voice is the race file and
@@ -55,19 +57,21 @@ function run(command, commandArgs, input, stdoutOnly) {
 
 // The start page's letter as it reads aloud (ForeverWindow.lua gives it to
 // the journal's voice as one chapter): the greeting, then each paragraph of
-// the letter and its closing.
-async function letterLines() {
+// the letter and its closing. done: the letter for when every story is done.
+async function letterLines(done) {
   const locale = extractLocaleEntries(await readFile(path.join(root, "Locales", "enUS.lua"), "utf8"));
-  const parts = [locale.get("Welcome Letter Greeting"), ...(locale.get("Welcome Letter") || "").split("\n\n"), locale.get("Welcome Letter Closing")];
+  const key = done ? "Welcome Letter Done" : "Welcome Letter";
+  const parts = [locale.get(`${key} Greeting`), ...(locale.get(key) || "").split("\n\n"), locale.get(`${key} Closing`)];
   if (parts.some((part) => !part || /\$[gG]/.test(part))) {
     throw new Error("Locales/enUS.lua: the letter is missing a part, or has gendered words a single recording can't say");
   }
-  return parts.map((text) => ({ story: "LetterData", kind: "line", text: text.replace(/\s+/g, " ").trim() }));
+  const story = done ? "LetterDoneData" : "LetterData";
+  return parts.map((text) => ({ story, kind: "line", text: text.replace(/\s+/g, " ").trim() }));
 }
 
 // The story's paragraphs as the journal reads them, without chapter titles.
 function storyLines(dataFile, faction, sex) {
-  if (dataFile === "letter") return letterLines();
+  if (dataFile === "letter" || dataFile === "letter-done") return letterLines(dataFile === "letter-done");
   const out = run("lua", [path.join(toolDir, "journal-lines.lua"), dataFile, faction, sex]);
   return out.split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((line) => line.kind === "line");
 }
@@ -250,8 +254,8 @@ try {
     const [dataFile, faction, voice, folder] = rest;
     await add(dataFile, faction, voice, folder, model);
   } else {
-    console.error("usage: voice-pack.mjs text <story data file|letter> <Alliance|Horde> <male|female>\n" +
-      "       voice-pack.mjs add <story data file|letter> <Alliance|Horde> <voice> <folder> [--model file] [--pack folder]");
+    console.error("usage: voice-pack.mjs text <story data file|letter|letter-done> <Alliance|Horde> <male|female>\n" +
+      "       voice-pack.mjs add <story data file|letter|letter-done> <Alliance|Horde> <voice> <folder> [--model file] [--pack folder]");
     process.exit(1);
   }
 } catch (error) {
