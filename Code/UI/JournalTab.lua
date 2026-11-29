@@ -163,7 +163,8 @@ local function SettingsVoiceID(kind)
     return C_TTSSettings.GetVoiceOptionID and C_TTSSettings.GetVoiceOptionID(id)
 end
 
--- Volume: the reading's share of the game's own volume, 10% to 100%.
+-- Volume: how loud the journal is read, 10% to 100%, whatever the game's
+-- own volumes are set to (only its Master volume still applies).
 local VOLUME_STEPS = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1 }
 
 function SM.GetJournalVolume()
@@ -208,18 +209,18 @@ end
 
 local function SpeechRateAndVolume()
     local rate = C_TTSSettings.GetSpeechRate and C_TTSSettings.GetSpeechRate() or 0
-    local volume = C_TTSSettings.GetSpeechVolume and C_TTSSettings.GetSpeechVolume() or 100
-    return rate, math.floor(volume * SM.GetJournalVolume() + 0.5)
+    return rate, math.floor(100 * SM.GetJournalVolume() + 0.5)
 end
 
--- Volumes the reading turns down, each a game setting the client saves:
--- the Dialog channel to the journal's Volume while recordings play (they
--- play there, and a sound file has no volume of its own), and with Turn
--- other sounds down the music, ambience and sound effects, to Spoken's
--- levels, for the whole reading. Each value is written down before it is
--- lowered and put back when the reading ends, at logout (a /reload too),
--- or at the next login if the game closed mid-reading. A volume the player
--- moved meanwhile is theirs and stays.
+-- Volumes the reading sets, each a game setting the client saves: the
+-- Dialog channel to the journal's Volume while recordings play (they play
+-- there, and a sound file has no volume of its own), up or down from the
+-- player's own level, and with Turn other sounds down the music, ambience
+-- and sound effects turned down to Spoken's levels for the whole reading.
+-- Each value is written down before it is changed and put back when the
+-- reading ends, at logout (a /reload too), or at the next login if the
+-- game closed mid-reading. A volume the player moved meanwhile is theirs
+-- and stays.
 local DIALOG_VOLUME = "Sound_DialogVolume"
 local OTHER_SOUNDS = { Sound_MusicVolume = 0.3, Sound_AmbienceVolume = 0.4, Sound_SFXVolume = 0.6 }
 local lowered = {}   -- [volume] = { original, applied }
@@ -238,10 +239,12 @@ local function SaveLowered()
     StoryModeDB.loweredVolumes = copy
 end
 
-local function LowerVolume(cvar, share)
-    if lowered[cvar] or share >= 1 then return end
+-- Sets a volume to value for the reading, once.
+local function HoldVolume(cvar, value)
+    if lowered[cvar] then return end
     local original = Volume(cvar)
-    SetCVar(cvar, original * share)
+    if math.abs(original - value) < 0.005 then return end
+    SetCVar(cvar, value)
     lowered[cvar] = { original = original, applied = Volume(cvar) }
     SaveLowered()
 end
@@ -258,8 +261,8 @@ local function RestoreVolumes()
     for cvar in pairs(lowered) do RestoreVolume(cvar) end
 end
 
-local function LowerDialogVolume()
-    LowerVolume(DIALOG_VOLUME, SM.GetJournalVolume())
+local function SetDialogVolume()
+    HoldVolume(DIALOG_VOLUME, SM.GetJournalVolume())
 end
 
 -- Turn other sounds down: on unless the player turned it off.
@@ -269,7 +272,7 @@ end
 
 local function LowerOtherSounds()
     if not SM.GetJournalLowerOthers() then return end
-    for cvar, share in pairs(OTHER_SOUNDS) do LowerVolume(cvar, share) end
+    for cvar, share in pairs(OTHER_SOUNDS) do HoldVolume(cvar, Volume(cvar) * share) end
 end
 
 function SM.SetJournalLowerOthers(on)
@@ -310,7 +313,7 @@ function SM.SetJournalVolume(volume)
     -- A recording playing now takes the new volume.
     if lowered[DIALOG_VOLUME] or Voice.sound then
         RestoreVolume(DIALOG_VOLUME)
-        if Voice.sound then LowerDialogVolume() end
+        if Voice.sound then SetDialogVolume() end
     end
 end
 
@@ -439,7 +442,7 @@ end
 -- sound file ends, so the next line follows the recording's length. False
 -- when the file won't play (the line is then read out).
 function Voice:PlayClip(clip, serial)
-    LowerDialogVolume()
+    SetDialogVolume()
     local willPlay, sound = PlaySoundFile(clip.file, "Dialog")
     if not willPlay then return false end
     self.sound = sound
