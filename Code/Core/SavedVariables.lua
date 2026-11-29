@@ -65,6 +65,8 @@ function SM.ApplySavedVariableDefaults()
             StoryModeDB[key] = type(value) == "table" and CopyTable(value) or value
         end
     end
+    -- Voices had an Off choice; Narration turns the recordings off now.
+    StoryModeDB.journalRecordedVoicesOff = nil
 end
 
 function SM.IsLoreChapterViewed(storylineTitle, chapterName)

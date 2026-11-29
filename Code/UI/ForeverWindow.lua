@@ -444,7 +444,7 @@ local SETTINGS = {
         explain = function() return L["Setting Journal Narration Text"] end,
     },
     {
-        -- Off, the character's own voice, or any voice an installed pack has.
+        -- The character's own voice, or any voice an installed pack has.
         label = "Journal Recorded Voices", kind = "dropdown", indent = 1,
         available = function() return NarrationOn() and HasClips() end,
         choices = function() return SM.GetRecordedVoiceChoices() end,

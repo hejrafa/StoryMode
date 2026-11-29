@@ -23,8 +23,8 @@ local L = SM.L
 -- instead of playing the old wording, and other languages, whose lines
 -- read differently, keep text-to-speech. length is the recording's length
 -- in seconds: the game doesn't say when a sound file ends. Without a voice
--- pack the journal reads everything with text-to-speech, and the Recorded
--- voices setting doesn't show. _Dev/tools/voice-pack.mjs makes the
+-- pack the journal reads everything with text-to-speech, and the Voices
+-- setting doesn't show. _Dev/tools/voice-pack.mjs makes the
 -- recordings and their entries.
 
 local clipsByVoice = {}
@@ -87,7 +87,7 @@ function SM.GetVoicePackVoices()
 end
 
 -- Whether a voice pack is installed (one with any recordings). The
--- Recorded voices setting only shows then.
+-- Voices setting only shows then.
 function SM.HasVoicePacks()
     for _, clips in pairs(clipsByVoice) do
         if next(clips) then return true end
@@ -127,13 +127,11 @@ function SM.GetNarratorName()
     return voice and SM.GetVoiceName(voice) or nil
 end
 
--- Recorded voices as one choice: Off, Your character, or a voice an
--- installed pack has. short is what the setting's box shows.
+-- Voices as one choice: Character (the character's own voice) or a voice
+-- an installed pack has. short is what the setting's box shows. There's no
+-- Off: Narration turns the recordings off with the rest of the reading.
 function SM.GetRecordedVoiceChoices()
-    local choices = {
-        { value = "off", text = L["Journal Recorded Off"] },
-        { value = "character", text = L["Journal Narrator Character"] },
-    }
+    local choices = { { value = "character", text = L["Journal Narrator Character"] } }
     for _, voice in ipairs(SM.GetVoicePackVoices()) do
         local name, race = SM.GetVoiceName(voice)
         choices[#choices + 1] = { value = voice, text = name, short = race }
@@ -143,29 +141,17 @@ function SM.GetRecordedVoiceChoices()
 end
 
 function SM.GetRecordedVoiceChoice()
-    if not SM.GetJournalRecordedVoices() then return "off" end
     return SM.GetJournalNarrator() or "character"
 end
 
 function SM.SetRecordedVoiceChoice(value)
-    SM.SetJournalRecordedVoices(value ~= "off")
-    if value ~= "off" then SM.SetJournalNarrator(value ~= "character" and value or nil) end
-end
-
--- Recorded voices: on unless the player turned it off.
-function SM.GetJournalRecordedVoices()
-    return not (StoryModeDB and StoryModeDB.journalRecordedVoicesOff)
-end
-
-function SM.SetJournalRecordedVoices(on)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalRecordedVoicesOff = not on or nil
+    SM.SetJournalNarrator(value ~= "character" and value or nil)
 end
 
 -- The recording of a journal line in the narrator's voice: { file, length },
--- or nil, as it is with Recorded voices off.
+-- or nil.
 function SM.GetVoiceClip(text)
-    if type(text) ~= "string" or not SM.GetJournalRecordedVoices() then return nil end
+    if type(text) ~= "string" then return nil end
     local voice = NarratorVoiceKey()
     local clips = voice and clipsByVoice[voice]
     return clips and clips[LineKey(text)] or nil
