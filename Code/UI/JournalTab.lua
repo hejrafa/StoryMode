@@ -579,7 +579,7 @@ local function ShowVoiceTooltip(button)
     tooltip:ClearLines()
     tooltip:AddLine(L["Journal Voice Tooltip Title"])
     local _, name = PickVoice()
-    if ChapterHasRecording(button) then name = L["Journal Voice Recorded"] end
+    if ChapterHasRecording(button) then name = SM.GetNarratorName() or L["Journal Voice Recorded"] end
     if name then tooltip:AddLine(L["Journal Voice Current"]:format(name)) end
     local reading = Voice.segments and Voice.chapter == button.chapter
     tooltip:AddLine(reading and L["Journal Stop Reading"] or L["Journal Read Aloud"])
@@ -637,12 +637,15 @@ local function ShowVoiceMenu(owner)
     local language = ClientLanguage()
     MenuUtil.CreateContextMenu(owner, function(_, root)
         -- Narration's options in the Forever start page's order: the
-        -- recorded voices first (when a voice pack has this voice), then how
+        -- recorded voices first (when a voice pack is installed), then how
         -- the reading sounds and stops, then the accessibility voice.
-        if SM.HasVoiceClipsForCharacter() then
-            root:CreateCheckbox(L["Journal Recorded Voices"],
-                function() return SM.GetJournalRecordedVoices() end,
-                function() SM.SetJournalRecordedVoices(not SM.GetJournalRecordedVoices()) end)
+        if SM.HasVoicePacks() then
+            local recorded = root:CreateButton(L["Journal Recorded Voices"])
+            for _, choice in ipairs(SM.GetRecordedVoiceChoices()) do
+                recorded:CreateRadio(choice.text,
+                    function() return SM.GetRecordedVoiceChoice() == choice.value end,
+                    function() SM.SetRecordedVoiceChoice(choice.value) end)
+            end
         end
         local volume = root:CreateButton(L["Journal Volume"])
         for _, choice in ipairs(SM.GetJournalVolumeChoices()) do

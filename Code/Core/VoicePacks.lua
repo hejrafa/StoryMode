@@ -1,4 +1,5 @@
 local _, SM = ...
+local L = SM.L
 
 -- Recorded journal narration. A voice pack holds recordings of the journal's
 -- lines, each for a voice: a race and sex, as UnitRace's race file and
@@ -58,11 +59,97 @@ function SM.GetCharacterVoiceKey()
     return raceFile .. (sex == 3 and "_female" or "_male")
 end
 
--- Whether an installed voice pack holds recordings in the character's voice.
--- The Recorded voices setting only shows then.
-function SM.HasVoiceClipsForCharacter()
-    local voice = SM.GetCharacterVoiceKey()
-    return voice ~= nil and next(clipsByVoice[voice] or {}) ~= nil
+-- Narrator: whose voice reads the recordings. Unset is the character's own,
+-- and so is a voice no installed pack has any more.
+function SM.GetJournalNarrator()
+    local voice = StoryModeDB and StoryModeDB.journalNarrator
+    if type(voice) == "string" and next(clipsByVoice[voice] or {}) then return voice end
+    return nil
+end
+
+function SM.SetJournalNarrator(voice)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalNarrator = voice or nil
+end
+
+local function NarratorVoiceKey()
+    return SM.GetJournalNarrator() or SM.GetCharacterVoiceKey()
+end
+
+-- The voices installed packs have recordings in, sorted.
+function SM.GetVoicePackVoices()
+    local voices = {}
+    for voice, clips in pairs(clipsByVoice) do
+        if next(clips) then voices[#voices + 1] = voice end
+    end
+    table.sort(voices)
+    return voices
+end
+
+-- Whether a voice pack is installed (one with any recordings). The
+-- Recorded voices setting only shows then.
+function SM.HasVoicePacks()
+    for _, clips in pairs(clipsByVoice) do
+        if next(clips) then return true end
+    end
+    return false
+end
+
+-- A voice's name in the game's own words, "Undead (Male)", and its race
+-- alone. The race comes from the game's race list, by its race file.
+local raceNames
+local function RaceName(raceFile)
+    if not raceNames then
+        raceNames = {}
+        if C_CreatureInfo and C_CreatureInfo.GetRaceInfo then
+            for id = 1, 100 do
+                local info = C_CreatureInfo.GetRaceInfo(id)
+                if info and info.clientFileString and info.raceName and not raceNames[info.clientFileString] then
+                    raceNames[info.clientFileString] = info.raceName
+                end
+            end
+        end
+    end
+    return raceNames[raceFile] or raceFile
+end
+
+function SM.GetVoiceName(voice)
+    local raceFile, sex = voice:match("^(.-)_(%a+)$")
+    local race = RaceName(raceFile or voice)
+    local sexName = sex == "female" and (type(FEMALE) == "string" and FEMALE or "Female")
+        or (type(MALE) == "string" and MALE or "Male")
+    return ("%s (%s)"):format(race, sexName), race
+end
+
+-- The narrator's name, for the speaker's tooltip.
+function SM.GetNarratorName()
+    local voice = NarratorVoiceKey()
+    return voice and SM.GetVoiceName(voice) or nil
+end
+
+-- Recorded voices as one choice: Off, Your character, or a voice an
+-- installed pack has. short is what the setting's box shows.
+function SM.GetRecordedVoiceChoices()
+    local choices = {
+        { value = "off", text = L["Journal Recorded Off"] },
+        { value = "character", text = L["Journal Narrator Character"] },
+    }
+    for _, voice in ipairs(SM.GetVoicePackVoices()) do
+        local name, race = SM.GetVoiceName(voice)
+        choices[#choices + 1] = { value = voice, text = name, short = race }
+    end
+    for _, choice in ipairs(choices) do choice.short = choice.short or choice.text end
+    return choices
+end
+
+function SM.GetRecordedVoiceChoice()
+    if not SM.GetJournalRecordedVoices() then return "off" end
+    return SM.GetJournalNarrator() or "character"
+end
+
+function SM.SetRecordedVoiceChoice(value)
+    SM.SetJournalRecordedVoices(value ~= "off")
+    if value ~= "off" then SM.SetJournalNarrator(value ~= "character" and value or nil) end
 end
 
 -- Recorded voices: on unless the player turned it off.
@@ -75,11 +162,11 @@ function SM.SetJournalRecordedVoices(on)
     StoryModeDB.journalRecordedVoicesOff = not on or nil
 end
 
--- The recording of a journal line in the character's voice: { file, length },
+-- The recording of a journal line in the narrator's voice: { file, length },
 -- or nil, as it is with Recorded voices off.
 function SM.GetVoiceClip(text)
     if type(text) ~= "string" or not SM.GetJournalRecordedVoices() then return nil end
-    local voice = SM.GetCharacterVoiceKey()
+    local voice = NarratorVoiceKey()
     local clips = voice and clipsByVoice[voice]
     return clips and clips[LineKey(text)] or nil
 end

@@ -418,7 +418,7 @@ end
 -- are made for; the accessibility voice, the computer's text to speech for
 -- whatever has no recording, last, with its voice indented under it.
 local function HasClips()
-    return SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() or false
+    return SM.HasVoicePacks and SM.HasVoicePacks() or false
 end
 
 local function NarrationOn()
@@ -444,10 +444,12 @@ local SETTINGS = {
         explain = function() return L["Setting Journal Narration Text"] end,
     },
     {
-        label = "Journal Recorded Voices", kind = "check", indent = 1,
+        -- Off, the character's own voice, or any voice an installed pack has.
+        label = "Journal Recorded Voices", kind = "dropdown", indent = 1,
         available = function() return NarrationOn() and HasClips() end,
-        get = function() return SM.GetJournalRecordedVoices() end,
-        set = function(value) SM.SetJournalRecordedVoices(value) end,
+        choices = function() return SM.GetRecordedVoiceChoices() end,
+        get = function() return SM.GetRecordedVoiceChoice() end,
+        set = function(value) SM.SetRecordedVoiceChoice(value) end,
         explain = function() return L["Setting Journal Recorded Voices Text"] end,
     },
     {
@@ -629,8 +631,10 @@ local function RefreshRow(row)
         row.boxArt:SetTexCoord(unpack(START.cells[on and "boxOn" or "boxOff"]))
     else
         local index, choices = ChoiceIndex(def)
-        local text = choices[index] and choices[index].text or ""
-        row.valueText:SetText(def.kind == "dropdown" and FirstWord(text) or text)
+        local choice = choices[index]
+        local text = choice and choice.text or ""
+        -- A dropdown's box shows the choice's short name, or its first word.
+        row.valueText:SetText(def.kind == "dropdown" and (choice and choice.short or FirstWord(text)) or text)
         if def.kind == "switch" then
             for i, segment in ipairs(row.segments) do
                 if i == index then
