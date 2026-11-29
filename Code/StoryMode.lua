@@ -491,13 +491,12 @@ sIntro:SetJustifyH("LEFT"); sIntro:SetSpacing(4); sIntro:SetWordWrap(true)
 sIntro:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
 
 -- CTA button on story tab (big red Trading Post style)
--- The visible button is a standard (non-secure) Button so it can anchor
--- freely to FontStrings during layout. A separate invisible secure overlay
--- (sTrackBtnSecure, created further below) is anchored on top of it with
--- SetAllPoints — that overlay is what actually receives clicks and fires
--- the macro in a secure execution context, keeping the tainting calls
--- (OpenWorldMap / AddQuestWatch / SetSuperTracked* / SetUserWaypoint)
--- out of Blizzard's quest-reward money-frame path.
+-- The visible button is a standard Button so it can anchor freely to
+-- FontStrings during layout. An invisible action button (sTrackBtnSecure,
+-- created further below) sits on top of it; that overlay is what receives
+-- the click and runs the tracking calls (OpenWorldMap / AddQuestWatch /
+-- SetSuperTracked* / SetUserWaypoint) through its macro, away from
+-- Blizzard's quest-reward money-frame path.
 local sTrackBtnTemplate = C_XMLUtil and C_XMLUtil.GetTemplateInfo
     and C_XMLUtil.GetTemplateInfo("SharedButtonLargeTemplate")
     and "SharedButtonLargeTemplate" or "UIPanelButtonTemplate"
@@ -507,7 +506,7 @@ sTrackBtn:SetText(L["Button Begin Story"])
 sTrackBtn:RegisterForClicks("AnyUp")
 sTrackBtn.lockReason = nil
 
--- Pending action queued by PreClick; consumed by the secure macro.
+-- Pending action queued by PreClick; consumed by the overlay's macro.
 local pendingSecureTrack = nil
 function SM.QueueSecureTrack(data, quest)
     pendingSecureTrack = { data = data, quest = quest }
@@ -524,17 +523,18 @@ function StoryMode_ExecuteSecureTrack()
     SM.ExecuteTrackButton(pending.data, pending.quest)
 end
 
--- Invisible SecureActionButtonTemplate overlay. Parented to detailChild, and
--- its anchor points are computed manually from sTrackBtn's rect so there is
--- NO anchor dependency in either direction. (If the overlay anchored to
--- sTrackBtn, sTrackBtn would inherit the protected-frame anchor rules and
--- could no longer be anchored to FontStrings during layout — raising
--- "Cannot anchor protected frames to regions". If sTrackBtn anchored to
--- the overlay, the same thing would happen.) SM.SyncSecureOverlay() keeps it
--- positioned on top of sTrackBtn; it's called after every layout pass and
--- is a no-op during combat (SetPoint on protected frames is combat-
--- restricted — minor cosmetic drift is acceptable).
-local sTrackBtnSecure = CreateFrame("Button", "StoryModeTrackButton", detailChild, "SecureActionButtonTemplate")
+-- Invisible action button over sTrackBtn, parented to detailChild.
+-- InsecureActionButtonTemplate, not SecureActionButtonTemplate: the secure
+-- one is a protected frame, and a protected frame makes its parents
+-- protected too, so in combat the whole window (this page, its scroll
+-- frame, the window itself) could no longer be hidden, sized or placed.
+-- Hiding the window as combat starts, and background layouts in combat,
+-- then failed with "Interface action failed because of an AddOn". The
+-- insecure one acts only out of combat, which is all this button needs:
+-- the window closes when combat starts and can't open during it.
+-- SM.SyncSecureOverlay() places it over sTrackBtn from sTrackBtn's rect
+-- after every layout pass.
+local sTrackBtnSecure = CreateFrame("Button", "StoryModeTrackButton", detailChild, "InsecureActionButtonTemplate")
 sTrackBtnSecure:SetSize(240, 40)
 sTrackBtnSecure:SetPoint("TOPLEFT", detailChild, "TOPLEFT", 0, 0)
 sTrackBtnSecure:RegisterForClicks("AnyUp")
@@ -544,7 +544,6 @@ sTrackBtnSecure:SetFrameLevel((sTrackBtn:GetFrameLevel() or 0) + 5)
 sTrackBtnSecure:Hide()
 
 function SM.SyncSecureOverlay()
-    if InCombatLockdown() then return end
     if not sTrackBtnSecure.isActive or not sTrackBtn:IsShown() then
         sTrackBtnSecure:Hide()
         return
@@ -562,11 +561,6 @@ end
 function SM.SetSecureOverlayActive(active)
     pendingSecureTrack = nil
     sTrackBtnSecure.isActive = active == true
-    -- The overlay is protected: in combat even setting its scripts is
-    -- blocked ("Interface action failed because of an AddOn"). The window
-    -- closes when combat starts and can't open during it, so layouts then
-    -- only run in the background; the first one after combat sets it right.
-    if InCombatLockdown() then return end
     if not active then
         sTrackBtnSecure:SetScript("PreClick", nil)
         sTrackBtnSecure:Hide()

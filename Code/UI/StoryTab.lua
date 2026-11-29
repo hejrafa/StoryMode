@@ -78,7 +78,7 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
                 sTrackBtn.lockReason = gateReason
             else
                 sTrackBtn:SetText(done > 0 and L["Button Continue Story"] or L["Button Begin Story"])
-                -- The secure overlay runs its action through /run. Clients
+                -- The action button overlay runs its action through /run. Clients
                 -- with user scripts off ignore that, and on WoW Forever the
                 -- overlay's click did nothing in game, so Forever always
                 -- takes the plain click, as Classic does.
@@ -88,14 +88,12 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
                         SM.RunTrackButton(data, quest)
                     end)
                 else
-                    -- PreClick on the secure overlay queues the action BEFORE the
+                    -- PreClick on the overlay queues the action BEFORE the
                     -- macro fires. The macro then performs the waypoint +
-                    -- supertrack calls in a secure execution context.
-                    if not InCombatLockdown() then
-                        sTrackBtnSecure:SetScript("PreClick", function()
-                            SM.QueueSecureTrack(data, quest)
-                        end)
-                    end
+                    -- supertrack calls.
+                    sTrackBtnSecure:SetScript("PreClick", function()
+                        SM.QueueSecureTrack(data, quest)
+                    end)
                     SM.SetSecureOverlayActive(true)
                     sTrackBtn:SetScript("OnClick", function()
                         ExecuteTrackButton(data, quest)
