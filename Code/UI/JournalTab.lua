@@ -871,7 +871,11 @@ Voice.onSegment = function(segment)
     if foreverWindow.IsStartPageShown and foreverWindow.IsStartPageShown() then return end
     local where = pages.where[segment.entry]
     local page = where and where[segment.paragraph or 0]
-    if page and page ~= pages.current then ShowPage(page) end
+    if page and page ~= pages.current then
+        -- The spellbook's page turn, as the paging control plays it.
+        if SOUNDKIT and SOUNDKIT.IG_ABILITY_PAGE_TURN then PlaySound(SOUNDKIT.IG_ABILITY_PAGE_TURN) end
+        ShowPage(page)
+    end
 end
 
 -- The mouse wheel turns the pages, and leaving the journal (another tab, no
