@@ -95,5 +95,6 @@ Code\UI\StoryTab.lua
 Code\UI\JournalTab.lua
 Code\UI\ScarletTab.lua
 Code\UI\ProgressTab.lua
+Code\UI\ChapterTrack.lua
 Code\UI\StoryList.lua
 Code\StoryMode.lua
