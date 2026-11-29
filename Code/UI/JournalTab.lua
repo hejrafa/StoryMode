@@ -792,24 +792,24 @@ local function ShowVoiceMenu(owner)
             function() return SM.GetJournalStopOnLeaving() end,
             function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
         if not SM.CanReadJournalAloud() then return end
-        root:CreateDivider()
-        root:CreateCheckbox(L["Journal Accessibility Voice"],
+        -- Text to speech: a click turns it on or off, and its voices open
+        -- beside it, as Voices' and Volume's do.
+        local speech = root:CreateCheckbox(L["Journal Accessibility Voice"],
             function() return SM.GetJournalTextToSpeech() end,
             function() SM.SetJournalTextToSpeech(not SM.GetJournalTextToSpeech()) end)
-        root:CreateTitle(L["Setting Journal Voice"])
-        root:CreateRadio(L["Journal Voice Automatic"],
+        speech:CreateRadio(L["Journal Voice Automatic"],
             function() return SavedVoiceName(sex) == nil end,
             function() ChooseVoice(sex, nil) end)
         for _, voice in ipairs(GetVoices()) do
             local name = voice.name
             local lang = name and VoiceLanguage(name)
             if name and (lang == nil or lang == language or name == SavedVoiceName(sex)) then
-                root:CreateRadio(name,
+                speech:CreateRadio(name,
                     function() return SavedVoiceName(sex) == name end,
                     function() ChooseVoice(sex, name) end)
             end
         end
-        if root.SetScrollMode then root:SetScrollMode(360) end
+        if speech.SetScrollMode then speech:SetScrollMode(360) end
     end)
 end
 
