@@ -425,6 +425,21 @@ local SETTINGS = {
         explain = function() return L["Setting Journal Voice Text"] end,
     },
     {
+        label = "Journal Volume", kind = "switch", wrap = false,
+        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalVolumeChoices ~= nil end,
+        choices = function() return SM.GetJournalVolumeChoices() end,
+        get = function() return SM.GetJournalVolume() end,
+        set = function(value) SM.SetJournalVolume(value) end,
+        explain = function() return L["Setting Journal Volume Text"] end,
+    },
+    {
+        label = "Journal Stop On Leaving", kind = "check",
+        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalStopOnLeaving ~= nil end,
+        get = function() return SM.GetJournalStopOnLeaving() end,
+        set = function(value) SM.SetJournalStopOnLeaving(value) end,
+        explain = function() return L["Setting Journal Stop On Leaving Text"] end,
+    },
+    {
         -- Only where a voice pack has recordings in the character's voice.
         label = "Journal Recorded Voices", kind = "check",
         available = function() return SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() end,
@@ -643,7 +658,9 @@ local function BuildSwitch(row)
         segment:SetPoint("TOPLEFT", row.valueText, "BOTTOMLEFT", 8 + (i - 1) * (partW + START.segmentGap), -4)
         row.segments[i] = segment
     end
-    row:SetScript("OnClick", function() StepRow(row, 1, true) end)
+    -- A click on the row steps on, and round to the first again unless the
+    -- setting says not to (Volume stops at its loudest).
+    row:SetScript("OnClick", function() StepRow(row, 1, row.def.wrap ~= false) end)
 end
 
 -- The dropdown: the row's backplate darkened, with the value and a brushed

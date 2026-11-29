@@ -60,6 +60,10 @@ L["Journal Voice Automatic"] = "Автоматически (под вашего 
 L["Journal Recorded Voices"] = "Записанные голоса"
 L["Setting Journal Recorded Voices Text"] = "Воспроизводит записанное озвучивание, если у истории оно есть голосом вашего персонажа. Остальное читает синтез речи."
 L["Journal Voice Recorded"] = "Запись"
+L["Journal Volume"] = "Громкость"
+L["Setting Journal Volume Text"] = "Громкость чтения журнала. Записи звучат через канал диалогов игры: на время записи он приглушается до этой доли, а потом возвращается."
+L["Journal Stop On Leaving"] = "Останавливать при выходе"
+L["Setting Journal Stop On Leaving Text"] = "Прекращает чтение, когда вы уходите из журнала: на другую вкладку или историю или закрываете окно."
 
 L["Section Achievements"] = "Достижения"
 L["Section Factions"] = "Фракции"

@@ -163,10 +163,94 @@ local function SettingsVoiceID(kind)
     return C_TTSSettings.GetVoiceOptionID and C_TTSSettings.GetVoiceOptionID(id)
 end
 
+-- Volume: the reading's share of the game's own volume, 10% to 100%.
+local VOLUME_STEPS = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1 }
+
+function SM.GetJournalVolume()
+    local volume = StoryModeDB and tonumber(StoryModeDB.journalVolume)
+    for _, step in ipairs(VOLUME_STEPS) do
+        if volume == step then return step end
+    end
+    return 1
+end
+
+function SM.GetJournalVolumeChoices()
+    local choices = {}
+    for i, step in ipairs(VOLUME_STEPS) do
+        choices[i] = { value = step, text = ("%d%%"):format(math.floor(step * 100 + 0.5)) }
+    end
+    return choices
+end
+
+-- Stop on leaving: the reading stops when the player leaves the journal
+-- (another tab or story, or closing the window), unless turned off.
+function SM.GetJournalStopOnLeaving()
+    return not (StoryModeDB and StoryModeDB.journalKeepReading)
+end
+
+function SM.SetJournalStopOnLeaving(on)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalKeepReading = not on or nil
+end
+
 local function SpeechRateAndVolume()
     local rate = C_TTSSettings.GetSpeechRate and C_TTSSettings.GetSpeechRate() or 0
     local volume = C_TTSSettings.GetSpeechVolume and C_TTSSettings.GetSpeechVolume() or 100
-    return rate, volume
+    return rate, math.floor(volume * SM.GetJournalVolume() + 0.5)
+end
+
+-- Recordings play on the Dialog channel, and a sound file has no volume of
+-- its own: below 100%, the channel is turned down to that share while the
+-- journal plays recordings, and put back when the reading ends. The volume
+-- is a game setting the client saves, so the value is written down first:
+-- it is put back at logout (a /reload too), and at the next login if the
+-- game closed mid-reading. A volume the player moved meanwhile is theirs.
+local DIALOG_VOLUME = "Sound_DialogVolume"
+local dialog = {}
+
+local function DialogVolume()
+    return tonumber(GetCVar(DIALOG_VOLUME)) or 1
+end
+
+local function RestoreDialogVolume()
+    if dialog.applied and math.abs(DialogVolume() - dialog.applied) < 0.005 then
+        SetCVar(DIALOG_VOLUME, dialog.original)
+    end
+    dialog.original, dialog.applied = nil, nil
+    if StoryModeDB then StoryModeDB.loweredDialogVolume = nil end
+end
+
+local function LowerDialogVolume()
+    local share = SM.GetJournalVolume()
+    if dialog.applied or share >= 1 then return end
+    local original = DialogVolume()
+    SetCVar(DIALOG_VOLUME, original * share)
+    dialog.original, dialog.applied = original, DialogVolume()
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.loweredDialogVolume = { original = dialog.original, applied = dialog.applied }
+end
+
+local dialogEvents = CreateFrame("Frame")
+dialogEvents:RegisterEvent("PLAYER_LOGIN")
+dialogEvents:RegisterEvent("PLAYER_LOGOUT")
+dialogEvents:SetScript("OnEvent", function(_, event)
+    if event == "PLAYER_LOGOUT" then return RestoreDialogVolume() end
+    local leftover = StoryModeDB and StoryModeDB.loweredDialogVolume
+    if type(leftover) == "table" and tonumber(leftover.original) and tonumber(leftover.applied)
+        and math.abs(DialogVolume() - leftover.applied) < 0.005 then
+        SetCVar(DIALOG_VOLUME, leftover.original)
+    end
+    if StoryModeDB then StoryModeDB.loweredDialogVolume = nil end
+end)
+
+function SM.SetJournalVolume(volume)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalVolume = volume ~= 1 and volume or nil
+    -- A recording playing now takes the new volume.
+    if dialog.applied then
+        RestoreDialogVolume()
+        LowerDialogVolume()
+    end
 end
 
 -- The voice for the character: the one picked by hand, else the best known
@@ -244,6 +328,7 @@ function Voice:Finish()
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
     self.sound = nil
+    RestoreDialogVolume()
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
 end
@@ -293,6 +378,7 @@ end
 -- sound file ends, so the next line follows the recording's length. False
 -- when the file won't play (the line is then read out).
 function Voice:PlayClip(clip, serial)
+    LowerDialogVolume()
     local willPlay, sound = PlaySoundFile(clip.file, "Dialog")
     if not willPlay then return false end
     self.sound = sound
@@ -454,13 +540,23 @@ local function ShowVoiceMenu(owner)
     local sex = CharacterSex()
     local language = ClientLanguage()
     MenuUtil.CreateContextMenu(owner, function(_, root)
+        -- Volume, a submenu of its steps, and Stop on leaving.
+        local volume = root:CreateButton(L["Journal Volume"])
+        for _, choice in ipairs(SM.GetJournalVolumeChoices()) do
+            volume:CreateRadio(choice.text,
+                function() return SM.GetJournalVolume() == choice.value end,
+                function() SM.SetJournalVolume(choice.value) end)
+        end
+        root:CreateCheckbox(L["Journal Stop On Leaving"],
+            function() return SM.GetJournalStopOnLeaving() end,
+            function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
         -- Recorded voices, when a voice pack has recordings in this voice.
         if SM.HasVoiceClipsForCharacter() then
             root:CreateCheckbox(L["Journal Recorded Voices"],
                 function() return SM.GetJournalRecordedVoices() end,
                 function() SM.SetJournalRecordedVoices(not SM.GetJournalRecordedVoices()) end)
-            root:CreateDivider()
         end
+        root:CreateDivider()
         root:CreateTitle(L["Journal Voice Menu Title"])
         root:CreateRadio(L["Journal Voice Automatic"],
             function() return SavedVoiceName(sex) == nil end,
@@ -516,9 +612,9 @@ local function GetVoiceButton(entry, parent)
         Voice.UpdateButtons()
     end)
     -- Leaving the journal (another tab or story, or closing the window)
-    -- stops the reading.
+    -- stops the reading, unless Stop on leaving is off.
     button:SetScript("OnHide", function(self)
-        if Voice.pageTurning then return end
+        if Voice.pageTurning or not SM.GetJournalStopOnLeaving() then return end
         if Voice.segments and Voice.chapter == self.chapter then Voice:Stop() end
     end)
     entry.voice = button
@@ -630,7 +726,7 @@ end
 -- and the reading stops (it would turn the journal's pages). ShowPage shows
 -- the text again.
 function SM.HideJournalPageText()
-    Voice:Stop()
+    if SM.GetJournalStopOnLeaving() then Voice:Stop() end
     for _, body in ipairs(pageBodies) do body:Hide() end
 end
 
@@ -704,6 +800,10 @@ end
 Voice.onSegment = function(segment)
     local layer = SM.ForeverWindow and SM.ForeverWindow.GetJournalLayer and SM.ForeverWindow.GetJournalLayer()
     if not (pages.layout and pages.layout.data == Voice.data and layer and layer:IsVisible()) then return end
+    -- A reading that carries on past leaving (Stop on leaving off) leaves
+    -- the start page, which shares the journal's layer, alone.
+    local foreverWindow = SM.ForeverWindow
+    if foreverWindow.IsStartPageShown and foreverWindow.IsStartPageShown() then return end
     local where = pages.where[segment.entry]
     local page = where and where[segment.paragraph or 0]
     if page and page ~= pages.current then ShowPage(page) end
@@ -722,7 +822,9 @@ local function HookPageFrames(detailScroll, layer)
         if foreverWindow and foreverWindow.IsStartPageShown and foreverWindow.IsStartPageShown() then return end
         if delta > 0 then pager:PreviousPage() else pager:NextPage() end
     end)
-    layer:HookScript("OnHide", function() Voice:Stop() end)
+    layer:HookScript("OnHide", function()
+        if SM.GetJournalStopOnLeaving() then Voice:Stop() end
+    end)
 end
 
 local function LayoutJournalPages(data, contentW)
@@ -735,7 +837,7 @@ local function LayoutJournalPages(data, contentW)
     pages.pager = pages.pager or foreverWindow.GetJournalPager(detailScroll, pageHost)
     HookPageFrames(detailScroll, layer)
 
-    if Voice.data and Voice.data ~= data then Voice:Stop() end
+    if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
     if contentW <= 20 then contentW = (detailChild:GetWidth() or 0) - CP * 2 end
     if contentW <= 20 then contentW = 500 end
     local viewH = detailScroll:GetHeight() or 0
@@ -853,7 +955,7 @@ function SM.LayoutJournalTab(data, w, contentW, visibleContentW)
         local lastAnchor = sJournalHeader
         local canReadAloud = SM.CanReadJournalAloud()
         local shown = {}
-        if Voice.data and Voice.data ~= data then Voice:Stop() end
+        if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
 
         -- Factions live in the contextual left panel on the Journal tab.
         FactionUI:HideAll()
