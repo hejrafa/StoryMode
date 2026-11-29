@@ -5,6 +5,8 @@
 #   second row, left: the check mark, a tan brush stroke
 #   second row, right: the dropdown's chevron, a tan brush stroke
 #   third row: an inked rectangle in white, for the switch's bar (tinted there)
+#   fourth row, left: an inked branch in white, for an option under the row
+#     above (tinted there), its corner rounded
 #   python3 _Dev/art/settings-controls.py <dir with PIL, or ""> Art/Decor/settings_controls.tga
 import sys, math, random
 if sys.argv[1]: sys.path.insert(0, sys.argv[1])
@@ -98,6 +100,19 @@ grain = Image.new("L", (128, 32)); grain.putdata([rnd.randrange(215, 256) for _ 
 line = ImageChops.multiply(line, grain.filter(ImageFilter.GaussianBlur(0.6)))
 white = Image.new("RGBA", (128, 32), (255, 255, 255, 0)); white.putalpha(line)
 sheet.paste(white, (0, 128))
+
+# The branch: down from the top, round the corner, and across to the right,
+# one brush stroke, as the start page marks an option that belongs to the row
+# above. White, to be tinted. Drawn last, so the cells above don't change.
+branch = Image.new("RGBA", (C, C), (0, 0, 0, 0))
+path = [(14 * S, 3 * S), (14 * S, 36 * S)]
+for k in range(1, 9):
+    a = math.pi - (math.pi / 2) * k / 8          # the corner: a quarter circle
+    path.append(((24 + 10 * math.cos(a)) * S, (36 + 10 * math.sin(a)) * S))
+path.append((60 * S, 46 * S))
+brush(branch, path, 6.5 * S, 6 * S, (255, 255, 255))
+branch = branch.filter(ImageFilter.GaussianBlur(0.6 * S)).resize((64, 64), Image.LANCZOS)
+sheet.paste(branch, (0, 160))
 if OUT.endswith(".tga"):
     W, H = sheet.size
     r, g, b, a = sheet.split()

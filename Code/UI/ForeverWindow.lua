@@ -366,8 +366,9 @@ local START = {
     headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 310,
     rowH = 38, rowInset = 10,
     -- An option that belongs to the row above: its label this much further
-    -- in, behind an inked tree line from the row above, treeAlpha strong.
-    indent = 26, treeW = 2, treeX = 6, treeAlpha = 0.55,
+    -- in, behind the inked branch (branchSize across, branchAlpha strong),
+    -- as DialogueUI marks a section's options.
+    indent = 24, branchSize = 22, branchAlpha = 0.5,
     backplate = "spellbook-item-backplate", backplateIdle = 0.25, backplateHover = 1, -- SpellBookItem's
     switchW = 120, arrowSize = 16, segmentGap = 4, segmentH = 3, segmentDim = 0.22, arrowOff = 0.25,
     -- The dropdown: the backplate darkened, in layers (it's a faint wash
@@ -384,6 +385,7 @@ local START = {
         boxOff = { 0, 0.5, 0, 0.25 }, boxOn = { 0.5, 1, 0, 0.25 },
         check = { 0, 0.5, 0.25, 0.5 }, chevron = { 0.5, 1, 0.25, 0.5 },
         line = { 0, 1, 0.5, 0.625 },
+        branch = { 0, 0.5, 0.625, 0.875 },
     },
     ruleW = 2, ruleAlpha = 0.5, ruleFade = 60,          -- the ink rule, where the divider's art is missing
     ruleSlice = { 140, 300 },                           -- columns of the divider's art where its line runs solid
@@ -761,16 +763,11 @@ local function CreateRow(parent, def)
     row.label:SetPoint("LEFT", row, "LEFT", START.rowInset + (def.indent and START.indent or 0), 0)
     row.label:SetText(L[def.label])
     if def.indent then
-        -- Down from the gap above to the row's middle, then across to the label.
-        local x = START.rowInset + START.treeX
-        local down = row:CreateTexture(nil, "ARTWORK")
-        down:SetColorTexture(Ink(START.treeAlpha))
-        down:SetSize(START.treeW, START.rowH / 2 + 6)
-        down:SetPoint("BOTTOMLEFT", row, "LEFT", x, -START.treeW / 2)
-        local across = row:CreateTexture(nil, "ARTWORK")
-        across:SetColorTexture(Ink(START.treeAlpha))
-        across:SetSize(START.indent - START.treeX - 6, START.treeW)
-        across:SetPoint("BOTTOMLEFT", down, "BOTTOMLEFT", 0, 0)
+        -- The branch's stroke turns at the row's middle (it runs across 72%
+        -- of the way down the cell) and stops just short of the label.
+        local branch = ControlCell(row, "branch", START.branchSize)
+        branch:SetVertexColor(Ink(START.branchAlpha))
+        branch:SetPoint("BOTTOMRIGHT", row, "LEFT", START.rowInset + START.indent - 3, -START.branchSize * 0.28)
     end
     if def.kind == "switch" then BuildSwitch(row)
     elseif def.kind == "dropdown" then BuildDropdown(row)
