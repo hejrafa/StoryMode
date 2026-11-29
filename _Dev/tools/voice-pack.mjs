@@ -43,11 +43,14 @@ const packFile = path.join(packRoot, "VoicePack.lua");
 const toolDir = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_MODEL = path.join(os.homedir(), ".cache", "whisper.cpp", "ggml-large-v3-turbo.bin");
 
-function run(command, commandArgs, input) {
+// A command's output. stdoutOnly leaves out what it logs on stderr: whisper's
+// transcript doesn't end in a line break, so its last word would run into
+// the log that follows and stop matching.
+function run(command, commandArgs, input, stdoutOnly) {
   const result = spawnSync(command, commandArgs, { encoding: "utf8", input, maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw new Error(`${command}: ${result.error.message}`);
   if (result.status !== 0) throw new Error(`${command} ${commandArgs.join(" ")} failed:\n${result.stderr || result.stdout}`);
-  return result.stdout + result.stderr;
+  return stdoutOnly ? result.stdout : result.stdout + result.stderr;
 }
 
 // The start page's letter as it reads aloud (ForeverWindow.lua gives it to
@@ -107,7 +110,7 @@ async function transcript(file, model) {
   try {
     const wav = path.join(dir, "line.wav");
     run("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", file, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav]);
-    return run("whisper-cli", ["-m", model, "-f", wav, "-l", "en", "-np", "-nt"]);
+    return run("whisper-cli", ["-m", model, "-f", wav, "-l", "en", "-np", "-nt"], undefined, true);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -206,7 +209,7 @@ async function add(dataFile, faction, voice, folder, model) {
     if (heard === null) { console.log("whisper-cli or its model is missing: recordings not checked against their paragraphs"); break; }
     const share = sharedShare(words(lines[i].text), words(heard));
     if (share < 0.7) {
-      throw new Error(`${path.basename(file)} doesn't say paragraph ${i + 1} (${Math.round(share * 100)}% of its words heard): "${lines[i].text.slice(0, 60)}"`);
+      throw new Error(`${path.basename(file)} doesn't say paragraph ${i + 1} (${Math.round(share * 100)}% of its words heard): "${lines[i].text.slice(0, 60)}"; heard "${heard.trim().slice(0, 80)}"`);
     }
   }
 
