@@ -94,6 +94,7 @@ Data\Storylines\YetiData.lua
 Data\Storylines\MyzraelData.lua
 Data\Storylines\ThunderfuryData.lua
 Code\Core\Compatibility.lua
+Code\Core\VoicePacks.lua
 Code\Core\SavedVariables.lua
 Code\Core\Scheduler.lua
 Code\Core\Progress.lua

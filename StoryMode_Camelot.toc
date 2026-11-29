@@ -104,6 +104,7 @@ Data\Forever\HallOfThanesData.lua
 Data\Forever\DawnWakerData.lua
 Data\Forever\StrahnbradData.lua
 Code\Core\Compatibility.lua
+Code\Core\VoicePacks.lua
 Code\Core\SavedVariables.lua
 Code\Core\Scheduler.lua
 Code\Core\Progress.lua

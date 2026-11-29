@@ -56,7 +56,9 @@ end
 -- text-to-speech: a system voice of the character's sex that speaks the
 -- client's language, or the one picked from the speaker's right-click menu.
 -- The speaker beside a chapter title reads from that chapter to the end of
--- the journal, a paragraph at a time; clicking it again stops.
+-- the journal, a paragraph at a time; clicking it again stops. A line with a
+-- recording in the character's voice (a voice pack, Code/Core/VoicePacks.lua)
+-- plays that instead.
 
 local Voice = CreateFrame("Frame")
 Voice.serial = 0
@@ -241,19 +243,22 @@ function Voice:Finish()
     self.serial = self.serial + 1
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
+    self.sound = nil
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
 end
 
 function Voice:Stop()
-    local speaking = self.speaking
+    local speaking, sound = self.speaking, self.sound
     self:Finish()
     if speaking and C_VoiceChat.StopSpeakingText then C_VoiceChat.StopSpeakingText() end
+    if sound and StopSound then StopSound(sound) end
 end
 
 -- On to the next line once this one is over.
 function Voice:Advance()
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
+    self.sound = nil
     self.pos = self.pos + 1
     local nextSegment = self.segments[self.pos]
     if not nextSegment then return self:Finish() end
@@ -267,6 +272,7 @@ function Voice:SpeakSegment()
     if Voice.onSegment then Voice.onSegment(segment) end
     self.serial = self.serial + 1
     local serial = self.serial
+    if segment.clip and self:PlayClip(segment.clip, serial) then return end
     self.speaking, self.utterance, self.utterance2 = true, nil, nil
     self:RegisterEvent("VOICE_CHAT_TTS_PLAYBACK_STARTED")
     self:RegisterEvent("VOICE_CHAT_TTS_PLAYBACK_FINISHED")
@@ -281,6 +287,20 @@ function Voice:SpeakSegment()
     C_Timer.After(10 + #segment.text / 4, function()
         if self.serial == serial then self:Finish() end
     end)
+end
+
+-- Plays a line's recording on the dialog channel. The game doesn't say when a
+-- sound file ends, so the next line follows the recording's length. False
+-- when the file won't play (the line is then read out).
+function Voice:PlayClip(clip, serial)
+    local willPlay, sound = PlaySoundFile(clip.file, "Dialog")
+    if not willPlay then return false end
+    self.sound = sound
+    Voice.UpdateButtons()
+    C_Timer.After(clip.length, function()
+        if self.serial == serial then self:Advance() end
+    end)
+    return true
 end
 
 function Voice:SpeakNext(delay)
@@ -316,7 +336,23 @@ function Voice:Play(data, shown, index)
         end
     end
     if #segments == 0 then return end
-    local wasSpeaking = self.speaking
+    -- Lines recorded in the character's voice play their recording. Once any
+    -- line has one, a chapter title without one is left out rather than read
+    -- in a second voice.
+    local recorded = false
+    for _, segment in ipairs(segments) do
+        segment.clip = SM.GetVoiceClip(segment.text)
+        recorded = recorded or segment.clip ~= nil
+    end
+    if recorded then
+        local kept = {}
+        for _, segment in ipairs(segments) do
+            if segment.clip or segment.paragraph > 0 then kept[#kept + 1] = segment end
+        end
+        segments = kept
+    end
+    if #segments == 0 then return end
+    local wasSpeaking = self.speaking or self.sound
     self:Stop()
     self.segments, self.pos, self.data = segments, 1, data
     self.chapter = segments[1].chapter
@@ -339,6 +375,20 @@ Voice:SetScript("OnEvent", function(self, event, arg1, arg2)
     end
 end)
 
+-- Whether the chapter beside this speaker plays a recording (its title or
+-- any of its lines has one in the character's voice).
+local function ChapterHasRecording(button)
+    local item = button.journal and button.index and button.journal[button.index]
+    if not item then return false end
+    if SM.GetVoiceClip(SpeechText(item.title or "")) then return true end
+    for _, paragraph in ipairs(SplitParagraphs(item.recap or "")) do
+        for line in paragraph:gmatch("[^\n]+") do
+            if SM.GetVoiceClip(SpeechText(line)) then return true end
+        end
+    end
+    return false
+end
+
 -- Styled like the minimap button's: a title, then plain lines.
 local function ShowVoiceTooltip(button)
     local tooltip = SM.Tooltip
@@ -347,6 +397,7 @@ local function ShowVoiceTooltip(button)
     tooltip:ClearLines()
     tooltip:AddLine(L["Journal Voice Tooltip Title"])
     local _, name = PickVoice()
+    if ChapterHasRecording(button) then name = L["Journal Voice Recorded"] end
     if name then tooltip:AddLine(L["Journal Voice Current"]:format(name)) end
     local reading = Voice.segments and Voice.chapter == button.chapter
     tooltip:AddLine(reading and L["Journal Stop Reading"] or L["Journal Read Aloud"])
@@ -403,6 +454,13 @@ local function ShowVoiceMenu(owner)
     local sex = CharacterSex()
     local language = ClientLanguage()
     MenuUtil.CreateContextMenu(owner, function(_, root)
+        -- Recorded voices, when a voice pack has recordings in this voice.
+        if SM.HasVoiceClipsForCharacter() then
+            root:CreateCheckbox(L["Journal Recorded Voices"],
+                function() return SM.GetJournalRecordedVoices() end,
+                function() SM.SetJournalRecordedVoices(not SM.GetJournalRecordedVoices()) end)
+            root:CreateDivider()
+        end
         root:CreateTitle(L["Journal Voice Menu Title"])
         root:CreateRadio(L["Journal Voice Automatic"],
             function() return SavedVoiceName(sex) == nil end,

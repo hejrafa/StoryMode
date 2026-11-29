@@ -425,6 +425,14 @@ local SETTINGS = {
         explain = function() return L["Setting Journal Voice Text"] end,
     },
     {
+        -- Only where a voice pack has recordings in the character's voice.
+        label = "Journal Recorded Voices", kind = "check",
+        available = function() return SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() end,
+        get = function() return SM.GetJournalRecordedVoices() end,
+        set = function(value) SM.SetJournalRecordedVoices(value) end,
+        explain = function() return L["Setting Journal Recorded Voices Text"] end,
+    },
+    {
         label = "Setting Minimap Button", kind = "check",
         available = function() return SM.SetMinimapButtonShown ~= nil end,
         get = function() return not (StoryModeDB and StoryModeDB.minimapButtonHidden) end,
