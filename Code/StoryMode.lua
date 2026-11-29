@@ -23,6 +23,15 @@ function SM.AreAllStoriesFinished()
     return true
 end
 
+-- Whether the start page shows its all-finished version (the intro's
+-- closing words, the Forever letter written once every story is done).
+-- /sm letter done or first previews one version for the session, and
+-- /sm letter auto ends the preview (SM.introPreview).
+function SM.ShowFinishedIntro()
+    if SM.introPreview then return SM.introPreview == "done" end
+    return SM.AreAllStoriesFinished()
+end
+
 
 -- ============================================================================
 -- Story Mode Window  —  Trading-Post-style clean dark panels
@@ -1028,7 +1037,7 @@ function SM.UpdateStoryDetail(data)
         sTrackBtn:Hide(); sCompleteText:Hide()
         SM.SetSecureOverlayActive(false)
         dCompleteText:Hide()
-        introText:SetText(SM.AreAllStoriesFinished() and L["Intro Text Complete"] or L["Intro Text"])
+        introText:SetText(SM.ShowFinishedIntro() and L["Intro Text Complete"] or L["Intro Text"])
         SetIntroVisible(true)
         heroIcon:SetTexture(nil)
         smHeaderSub:SetText("")

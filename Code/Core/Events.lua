@@ -377,6 +377,19 @@ function SM.InitializeSlashCommands()
                 end
             end
             print(L["Addon Legacy Prefix"] .. L["Slash All Complete"])
+        elseif msg:match("^letter") then
+            -- Previews the start page's all-done version (done) or its first
+            -- one (first) for the session; auto, or nothing, ends the preview.
+            -- Opens Story Mode at its start page to show it.
+            local which = msg:match("^letter%s+(%a+)")
+            SM.introPreview = (which == "done" or which == "first") and which or nil
+            local key = which == "done" and "Slash Letter Done" or which == "first" and "Slash Letter First" or "Slash Letter Auto"
+            print(L["Addon Legacy Prefix"] .. L[key])
+            SM.ShowStoryModeFrame()
+            C_Timer.After(0.05, function()
+                if SM.SelectStory then SM.SelectStory(0) end
+            end)
+            return
         elseif msg:match("^scan") and SM.HandleScanCommand then
             SM.HandleScanCommand(msg)
         elseif msg:match("^debug") then

@@ -1305,10 +1305,13 @@ function window.LayoutStartPage(parent, padding)
     local name = UnitName and UnitName("player")
     startPage.subtitle:SetText(name and L["Welcome Subline Format"]:format(name) or L["Welcome Subline"])
     Span(startPage.subtitle, startPage.title, START.subtitleGap)
-    startPage.greeting:SetText(SM.ApplyGenderTokens(L["Welcome Letter Greeting"]))
+    -- The first letter, or once every story is done the one written looking
+    -- back (SM.ShowFinishedIntro, which /sm letter can preview).
+    local key = SM.ShowFinishedIntro and SM.ShowFinishedIntro() and "Welcome Letter Done" or "Welcome Letter"
+    startPage.greeting:SetText(SM.ApplyGenderTokens(L[key .. " Greeting"]))
     Span(startPage.greeting, startPage.subtitle, START.headerGap)
     Span(startPage.text, startPage.greeting, START.textGap)
-    local letter = SM.ApplyGenderTokens(L["Welcome Letter"]) .. "\n\n" .. L["Welcome Letter Closing"]
+    local letter = SM.ApplyGenderTokens(L[key]) .. "\n\n" .. L[key .. " Closing"]
     startPage.text:SetText(letter)
     startPage.letterEntry = { chapter = startPage, title = startPage.greeting:GetText(), recap = letter }
     UpdateLetterSpeaker()
