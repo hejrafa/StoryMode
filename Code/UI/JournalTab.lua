@@ -230,13 +230,19 @@ end
 -- there, and a sound file has no volume of its own), up or down from the
 -- player's own level, and with Turn other sounds down the music, ambience
 -- and sound effects turned down to Spoken's levels for the whole reading.
--- Each value is written down before it is changed and put back when the
--- reading ends, at logout (a /reload too), or at the next login if the
--- game closed mid-reading. A volume the player moved meanwhile is theirs
--- and stays.
+-- Those fade, down as the reading starts and back up when it ends; a
+-- reading that starts while they fade back up turns them round. Each value
+-- is written down before it is changed and put back when the reading ends,
+-- at logout (a /reload too, at once), or at the next login if the game
+-- closed mid-reading. A volume the player moved meanwhile, mid-fade too,
+-- is theirs and stays.
 local DIALOG_VOLUME = "Sound_DialogVolume"
 local OTHER_SOUNDS = { Sound_MusicVolume = 0.3, Sound_AmbienceVolume = 0.4, Sound_SFXVolume = 0.6 }
-local lowered = {}   -- [volume] = { original, applied }
+local FADE_DOWN, FADE_UP = 0.6, 1.2   -- seconds
+local FADE_STEP = 0.03                -- seconds between a fade's volume changes
+local lowered = {}   -- [volume] = { original, applied (as last set), restoring }
+local fades = {}     -- [volume] = { from, to, elapsed, duration }
+local fader = CreateFrame("Frame")
 
 local function Volume(cvar)
     return tonumber(GetCVar(cvar)) or 1
@@ -252,26 +258,99 @@ local function SaveLowered()
     StoryModeDB.loweredVolumes = copy
 end
 
--- Sets a volume to value for the reading, once.
-local function HoldVolume(cvar, value)
-    if lowered[cvar] then return end
-    local original = Volume(cvar)
-    if math.abs(original - value) < 0.005 then return end
+local function Write(cvar, value)
     SetCVar(cvar, value)
-    lowered[cvar] = { original = original, applied = Volume(cvar) }
+    lowered[cvar].applied = Volume(cvar)
+end
+
+-- Whether the player moved a volume since the reading last set it.
+local function Moved(cvar)
+    return math.abs(Volume(cvar) - lowered[cvar].applied) >= 0.005
+end
+
+-- Leaves a volume as it is now, the player's again.
+local function Release(cvar)
+    lowered[cvar], fades[cvar] = nil, nil
+end
+
+local sinceStep = 0
+local function StepFades(_, elapsed)
+    sinceStep = sinceStep + elapsed
+    if sinceStep < FADE_STEP then return end
+    for cvar, fade in pairs(fades) do
+        if Moved(cvar) then
+            Release(cvar)
+        else
+            fade.elapsed = fade.elapsed + sinceStep
+            local t = math.min(1, fade.elapsed / fade.duration)
+            Write(cvar, fade.from + (fade.to - fade.from) * t * t * (3 - 2 * t))
+            if t >= 1 then
+                fades[cvar] = nil
+                if lowered[cvar].restoring then Release(cvar) end
+            end
+        end
+    end
+    sinceStep = 0
+    SaveLowered()
+    if not next(fades) then fader:SetScript("OnUpdate", nil) end
+end
+
+-- Takes a volume to value, at once or over duration seconds.
+local function SetVolume(cvar, value, duration)
+    if duration then
+        fades[cvar] = { from = Volume(cvar), to = value, elapsed = 0, duration = duration }
+        fader:SetScript("OnUpdate", StepFades)
+    else
+        fades[cvar] = nil
+        Write(cvar, value)
+    end
+end
+
+-- Sets a volume for the reading, once: to target, or target(the player's
+-- level), at once or fading over duration seconds.
+local function HoldVolume(cvar, target, duration)
+    local values = lowered[cvar]
+    if values and Moved(cvar) then
+        Release(cvar)
+        values = nil
+    end
+    if values and not values.restoring then return end
+    local original = values and values.original or Volume(cvar)
+    local value = type(target) == "function" and target(original) or target
+    if values then
+        values.restoring = nil
+    elseif math.abs(original - value) < 0.005 then
+        return
+    else
+        lowered[cvar] = { original = original, applied = original }
+    end
+    SetVolume(cvar, value, duration)
     SaveLowered()
 end
 
-local function RestoreVolume(cvar)
+-- Puts a volume back to the player's level, at once or fading over
+-- duration seconds.
+local function RestoreVolume(cvar, duration)
     local values = lowered[cvar]
     if not values then return end
-    if math.abs(Volume(cvar) - values.applied) < 0.005 then SetCVar(cvar, values.original) end
-    lowered[cvar] = nil
+    if Moved(cvar) then
+        Release(cvar)
+    elseif duration then
+        values.restoring = true
+        SetVolume(cvar, values.original, duration)
+    else
+        SetCVar(cvar, values.original)
+        Release(cvar)
+    end
     SaveLowered()
 end
 
-local function RestoreVolumes()
-    for cvar in pairs(lowered) do RestoreVolume(cvar) end
+-- fade: the other sounds fade back up (the Dialog channel goes back at
+-- once: the recordings are over).
+local function RestoreVolumes(fade)
+    for cvar in pairs(lowered) do
+        RestoreVolume(cvar, fade and cvar ~= DIALOG_VOLUME and FADE_UP or nil)
+    end
 end
 
 local function SetDialogVolume()
@@ -285,7 +364,9 @@ end
 
 local function LowerOtherSounds()
     if not SM.GetJournalLowerOthers() then return end
-    for cvar, share in pairs(OTHER_SOUNDS) do HoldVolume(cvar, Volume(cvar) * share) end
+    for cvar, share in pairs(OTHER_SOUNDS) do
+        HoldVolume(cvar, function(original) return original * share end, FADE_DOWN)
+    end
 end
 
 function SM.SetJournalLowerOthers(on)
@@ -296,7 +377,7 @@ function SM.SetJournalLowerOthers(on)
     if on then
         LowerOtherSounds()
     else
-        for cvar in pairs(OTHER_SOUNDS) do RestoreVolume(cvar) end
+        for cvar in pairs(OTHER_SOUNDS) do RestoreVolume(cvar, FADE_UP) end
     end
 end
 
@@ -417,7 +498,7 @@ function Voice:Finish()
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
     self.sound = nil
-    RestoreVolumes()
+    RestoreVolumes(true)
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
 end
