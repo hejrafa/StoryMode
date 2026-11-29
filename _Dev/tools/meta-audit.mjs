@@ -1,5 +1,7 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { unescapeLuaString } from "./locale-utils.mjs";
+import { extractString, walkDataFiles } from "./story-data-utils.mjs";
 
 const root = process.argv[2] || process.cwd();
 const cacheDir = path.join(root, ".meta-audit-cache");
@@ -46,26 +48,6 @@ async function mapLimit(items, limit, worker) {
   });
   await Promise.all(runners);
   return results;
-}
-
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out = [];
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...await walk(full));
-    else if (entry.name.endsWith("Data.lua")) out.push(full);
-  }
-  return out;
-}
-
-function unescapeLuaString(value) {
-  return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
-}
-
-function extractString(text, key) {
-  const match = text.match(new RegExp(`${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`));
-  return match ? unescapeLuaString(match[1]) : null;
 }
 
 function stripLineComment(line) {
@@ -178,7 +160,7 @@ function commentExpectedName(comment) {
     .trim();
 }
 
-const files = await walk(dataRoot);
+const files = await walkDataFiles(root);
 
 const allAchievementUses = new Map();
 const allNamedAchievementUses = new Map();

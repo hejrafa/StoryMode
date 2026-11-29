@@ -13,6 +13,7 @@ import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import { createGunzip } from "node:zlib";
 import path from "node:path";
+import { escapeLuaString, unescapeLuaString } from "./locale-utils.mjs";
 
 const BROWSER_HEADERS = { "User-Agent": "Mozilla/5.0" };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -297,8 +298,7 @@ export async function wowheadObjective(questID, locale = "enUS") {
 // Story data: who gives each quest and the models the stories know
 // ---------------------------------------------------------------------------
 
-const luaString = (value) => `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-const unescapeLua = (value) => value.replace(/\\(["\\])/g, "$1");
+const luaString = (value) => `"${escapeLuaString(value)}"`;
 
 // Every story table in Data: its key (SM.<key>), file and npcDisplayIDs.
 export async function storyTables(root) {
@@ -311,7 +311,7 @@ export async function storyTables(root) {
       const text = await readFile(full, "utf8");
       for (const match of text.matchAll(/^SM\.(\w+) = \{\n([\s\S]*?)^\}/gm)) {
         const block = match[2].match(/^ {4}npcDisplayIDs = \{\n([\s\S]*?)^ {4}\},?$/m)?.[1] || "";
-        const models = new Map([...block.matchAll(/\["((?:[^"\\]|\\.)+)"\] = (\d+)/g)].map((m) => [unescapeLua(m[1]), Number(m[2])]));
+        const models = new Map([...block.matchAll(/\["((?:[^"\\]|\\.)+)"\] = (\d+)/g)].map((m) => [unescapeLuaString(m[1]), Number(m[2])]));
         tables.set(match[1], { file: full, models });
       }
     }

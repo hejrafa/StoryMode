@@ -1,48 +1,10 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { escapeRegex, extractLocaleEntries, extractLocaleEntryRecords, unescapeLuaString } from "./locale-utils.mjs";
+import { walkDataFiles } from "./story-data-utils.mjs";
 
 const root = process.argv[2] || process.cwd();
 const localeFiles = ["deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"];
-
-function extractLocaleEntries(text) {
-  const entries = new Map();
-  for (const record of extractLocaleEntryRecords(text)) {
-    entries.set(record.key, record.value);
-  }
-  return entries;
-}
-
-function extractLocaleEntryRecords(text) {
-  const records = [];
-  const re = /L\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g;
-  let match;
-  while ((match = re.exec(text))) {
-    records.push({
-      key: unescapeLuaString(match[1]),
-      value: unescapeLuaString(match[2]),
-      rawValue: match[2],
-    });
-  }
-  return records;
-}
-
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out = [];
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...await walk(full));
-    else if (entry.name.endsWith("Data.lua")) out.push(full);
-  }
-  return out;
-}
-
-function unescapeLuaString(value) {
-  return value
-    .replace(/\\n/g, "\n")
-    .replace(/\\"/g, '"')
-    .replace(/\\\\/g, "\\");
-}
 
 function extractDataStrings(text) {
   const strings = new Set();
@@ -61,10 +23,6 @@ function specs(value) {
     .sort((a, b) => a[0] - b[0])
     .map(([position, type]) => `${position}:${type}`)
     .join(",");
-}
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 const protectedTerms = ["Story Mode", "Dialogue UI", "Warcraft", "WoW"];
@@ -108,7 +66,7 @@ const enEntries = extractLocaleEntries(enText);
 const contentStart = enText.indexOf("-- BEGIN CONTENT STRINGS");
 const contentEntries = extractLocaleEntries(contentStart >= 0 ? enText.slice(contentStart) : "");
 const sourceKeys = new Set(enEntries.keys());
-const dataFiles = await walk(`${root}/Data`);
+const dataFiles = await walkDataFiles(root);
 const dataKeysMissingFromEnglish = new Set();
 // Quest names that only WoW Forever lines use: the game supplies their
 // translation (SM.UseClientQuestTitle), since Blizzard publishes none.

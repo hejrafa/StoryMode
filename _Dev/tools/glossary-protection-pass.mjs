@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { escapeLuaString, escapeRegex, extractLocaleEntries, extractLocaleEntryRecords } from "./locale-utils.mjs";
 import { loadDatasets } from "./story-data-utils.mjs";
 
 const root = process.argv[2] || process.cwd();
@@ -8,7 +9,6 @@ const locales = ["deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU",
 const nonLatinApplyLocales = new Set(["koKR", "ruRU", "zhCN", "zhTW"]);
 const reportPath = path.join(root, ".localization-cache", "glossary-protection-candidates.json");
 const dictionaryPath = "/usr/share/dict/words";
-const luaByteDecoder = new TextDecoder("utf-8");
 
 const genericNameWords = new Set([
   "a", "an", "and", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with",
@@ -21,82 +21,6 @@ const genericNameWords = new Set([
   "gem", "hand", "journal", "mound", "orb", "page", "relic", "remains", "scroll", "shard", "tablet", "tablets",
   "tome", "totem",
 ]);
-
-function unescapeLuaString(value) {
-  let output = "";
-  let byteRun = [];
-  const flushBytes = () => {
-    if (byteRun.length === 0) return;
-    output += luaByteDecoder.decode(Uint8Array.from(byteRun));
-    byteRun = [];
-  };
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char !== "\\") {
-      flushBytes();
-      output += char;
-      continue;
-    }
-    const next = value[index + 1];
-    if (next === undefined) {
-      flushBytes();
-      output += "\\";
-      continue;
-    }
-    if (/\d/.test(next)) {
-      let digits = next;
-      index += 1;
-      while (digits.length < 3 && /\d/.test(value[index + 1] || "")) {
-        digits += value[index + 1];
-        index += 1;
-      }
-      byteRun.push(Number(digits));
-      continue;
-    }
-    flushBytes();
-    index += 1;
-    if (next === "n") output += "\n";
-    else if (next === "r") output += "\r";
-    else if (next === "t") output += "\t";
-    else if (next === '"') output += '"';
-    else if (next === "\\") output += "\\";
-    else output += next;
-  }
-  flushBytes();
-  return output;
-}
-
-function escapeLuaString(value) {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/\r/g, "")
-    .replace(/\n/g, "\\n")
-    .replace(/"/g, '\\"');
-}
-
-function extractLocaleEntryRecords(text) {
-  const records = [];
-  const re = /L\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g;
-  let match;
-  while ((match = re.exec(text))) {
-    records.push({
-      start: match.index,
-      end: re.lastIndex,
-      raw: match[0],
-      key: unescapeLuaString(match[1]),
-      value: unescapeLuaString(match[2]),
-    });
-  }
-  return records;
-}
-
-function extractLocaleEntries(text) {
-  return new Map(extractLocaleEntryRecords(text).map((record) => [record.key, record.value]));
-}
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
 
 async function loadEnglishWords() {
   try {

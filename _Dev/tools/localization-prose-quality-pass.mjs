@@ -1,11 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { extractLocaleEntryRecords } from "./locale-utils.mjs";
 
 const root = process.argv[2] || process.cwd();
 const reportOnly = process.argv.includes("--report-only");
 const localeFiles = ["deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"];
 const reportPath = path.join(root, ".localization-cache", "prose-quality-candidates.json");
-const luaByteDecoder = new TextDecoder("utf-8");
 
 const englishStopWords = new Set(
   "a an and are as at be been but by can could did do does for from had has have he her his if in into is it its not of on or she so that the their them then there they this through to was were what when where while who will with you your"
@@ -61,64 +61,6 @@ const allowedSourceTitlePhrases = new Set([
   "The Light",
   "The Void",
 ]);
-
-function unescapeLuaString(value) {
-  let output = "";
-  let byteRun = [];
-  const flushBytes = () => {
-    if (byteRun.length === 0) return;
-    output += luaByteDecoder.decode(Uint8Array.from(byteRun));
-    byteRun = [];
-  };
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char !== "\\") {
-      flushBytes();
-      output += char;
-      continue;
-    }
-    const next = value[index + 1];
-    if (next === undefined) {
-      flushBytes();
-      output += "\\";
-      continue;
-    }
-    if (/\d/.test(next)) {
-      let digits = next;
-      index += 1;
-      while (digits.length < 3 && /\d/.test(value[index + 1] || "")) {
-        digits += value[index + 1];
-        index += 1;
-      }
-      byteRun.push(Number(digits));
-      continue;
-    }
-    flushBytes();
-    index += 1;
-    if (next === "n") output += "\n";
-    else if (next === "r") output += "\r";
-    else if (next === "t") output += "\t";
-    else if (next === '"') output += '"';
-    else if (next === "\\") output += "\\";
-    else output += next;
-  }
-  flushBytes();
-  return output;
-}
-
-function extractLocaleEntryRecords(text) {
-  const records = [];
-  const re = /L\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g;
-  let match;
-  while ((match = re.exec(text))) {
-    records.push({
-      line: text.slice(0, match.index).split("\n").length,
-      key: unescapeLuaString(match[1]),
-      value: unescapeLuaString(match[2]),
-    });
-  }
-  return records;
-}
 
 function splitChunks(value) {
   return value

@@ -1,5 +1,7 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { unescapeLuaString } from "./locale-utils.mjs";
+import { extractString, walkDataFiles } from "./story-data-utils.mjs";
 
 const root = process.argv.find((arg, index) => index > 1 && !arg.startsWith("--")) || process.cwd();
 const showAllFindings = process.argv.includes("--all-findings");
@@ -17,26 +19,6 @@ async function readExceptions() {
   }
 }
 
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out = [];
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...await walk(full));
-    else if (entry.name.endsWith("Data.lua")) out.push(full);
-  }
-  return out;
-}
-
-function unescapeLua(value) {
-  return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
-}
-
-function stringField(text, key) {
-  const match = text.match(new RegExp(`${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`));
-  return match ? unescapeLua(match[1]) : null;
-}
-
 function slug(value) {
   return String(value || "")
     .toLowerCase()
@@ -45,8 +27,8 @@ function slug(value) {
 }
 
 function parseLuaData(rel, text) {
-  const title = stringField(text, "title") || rel;
-  const explicitID = stringField(text, "id") || stringField(text, "storyID");
+  const title = extractString(text, "title") || rel;
+  const explicitID = extractString(text, "id") || extractString(text, "storyID");
   const id = explicitID || slug(title);
   const quests = [];
   const npcLocations = new Set();
@@ -56,7 +38,7 @@ function parseLuaData(rel, text) {
   let table = "";
 
   for (const line of text.split(/\r?\n/)) {
-    const chapterName = stringField(line, "chapter");
+    const chapterName = extractString(line, "chapter");
     if (chapterName) chapter = chapterName;
 
     if (/npcLocations\s*=\s*\{/.test(line)) table = "locations";
@@ -66,7 +48,7 @@ function parseLuaData(rel, text) {
 
     const tableKey = line.match(/\["((?:[^"\\]|\\.)+)"\]\s*=/);
     if (tableKey) {
-      const key = unescapeLua(tableKey[1]);
+      const key = unescapeLuaString(tableKey[1]);
       if (table === "locations") npcLocations.add(key);
       else if (table === "npcDisplayIDs") npcDisplayIDs.add(key);
       else if (table === "chapterDisplayIDs") chapterDisplayIDs.add(key);
@@ -74,9 +56,9 @@ function parseLuaData(rel, text) {
 
     const questMatch = line.match(/\bid\s*=\s*(\d+)/);
     if (!questMatch) continue;
-    const name = stringField(line, "name");
-    const npc = stringField(line, "npc");
-    const location = stringField(line, "location");
+    const name = extractString(line, "name");
+    const npc = extractString(line, "npc");
+    const location = extractString(line, "location");
     quests.push({ id: Number(questMatch[1]), name, npc, location, chapter, line: line.trim() });
   }
 
@@ -90,7 +72,7 @@ function tocDataFiles(text) {
     .filter((line) => line.startsWith("Data/") && line.endsWith("Data.lua")));
 }
 
-const files = await walk(dataRoot);
+const files = await walkDataFiles(root);
 const datasets = [];
 for (const file of files) {
   const rel = path.relative(root, file).replace(/\\/g, "/");

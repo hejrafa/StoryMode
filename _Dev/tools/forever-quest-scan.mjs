@@ -65,6 +65,7 @@
 
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { unescapeLuaString } from "./locale-utils.mjs";
 import { parseDataFile } from "./story-data-utils.mjs";
 import {
   WOWHEAD_LOCALES, addStoryModels, cmangosModel, loadCmangos, storyTables, wowheadFactsSnippet, wowheadModelSnippet, wowheadNpcs, wowheadObjective,
@@ -337,7 +338,7 @@ async function readScanTitles() {
       for (const match of block.matchAll(entry)) {
         const id = match[1] ? Number(match[1]) : ++position;
         if (match[2] === "nil") continue;
-        titles.set(id, match[2] === "false" ? false : match[3].replace(/\\"/g, '"').replace(/\\\\/g, "\\"));
+        titles.set(id, match[2] === "false" ? false : unescapeLuaString(match[3]));
       }
       break;
     }
@@ -748,9 +749,8 @@ const NOT_IN_QUEST_TABLES = new Set([
 ]);
 
 function readTextFile(text) {
-  const unescapeLua = (value) => value.replace(/\\(n|"|\\)/g, (_, c) => (c === "n" ? "\n" : c));
   const lines = new Map();
-  for (const match of text.matchAll(/^\s*\[(\d+)\] = "((?:[^"\\]|\\.)*)",$/gm)) lines.set(Number(match[1]), unescapeLua(match[2]));
+  for (const match of text.matchAll(/^\s*\[(\d+)\] = "((?:[^"\\]|\\.)*)",$/gm)) lines.set(Number(match[1]), unescapeLuaString(match[2]));
   return lines;
 }
 

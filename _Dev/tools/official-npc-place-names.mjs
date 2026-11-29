@@ -14,6 +14,7 @@
 
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { escapeLuaString, escapeRegex, extractLocaleEntries, unescapeLuaString } from "./locale-utils.mjs";
 import { WOWHEAD_LOCALES, loadCmangos, wowheadNpcs } from "./forever-lookups.mjs";
 
 const args = process.argv.slice(2);
@@ -24,14 +25,11 @@ const cacheDir = path.join(root, ".localization-cache");
 const LOCALES = ["deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const unescapeLua = (value) => value.replace(/\\(n|"|\\)/g, (_, c) => (c === "n" ? "\n" : c));
-const escapeLua = (value) => value.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/"/g, '\\"');
-const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const ENTRY = /^L\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)"/gm;
 
 async function readLocale(locale) {
   const text = await readFile(path.join(root, "Locales", `${locale}.lua`), "utf8");
-  return new Map([...text.matchAll(ENTRY)].map((m) => [unescapeLua(m[1]), unescapeLua(m[2])]));
+  return extractLocaleEntries(text);
 }
 
 async function cached(name, compute) {
@@ -55,8 +53,8 @@ async function storyNpcNames() {
       if (entry.isDirectory()) { await walk(full); continue; }
       if (!entry.name.endsWith(".lua")) continue;
       const text = await readFile(full, "utf8");
-      for (const m of text.matchAll(/\bnpc = "((?:[^"\\]|\\.)*)"/g)) names.add(unescapeLua(m[1]));
-      for (const m of text.matchAll(/^\s+\["((?:[^"\\]|\\.)*)"\] = \{ mapID/gm)) names.add(unescapeLua(m[1]));
+      for (const m of text.matchAll(/\bnpc = "((?:[^"\\]|\\.)*)"/g)) names.add(unescapeLuaString(m[1]));
+      for (const m of text.matchAll(/^\s+\["((?:[^"\\]|\\.)*)"\] = \{ mapID/gm)) names.add(unescapeLuaString(m[1]));
     }
   }
   await walk(path.join(root, "Data"));
@@ -215,7 +213,7 @@ async function retailStrings() {
       const versions = header.match(/gameVersions\s*=\s*\{([^}]*)\}/)?.[1] || "";
       const classicSide = /\b(classicEra|tbc|forever)\s*=\s*true/.test(versions) || /ClassQuests|[\\/]Forever[\\/]/.test(full);
       if (classicSide) continue;
-      for (const m of text.matchAll(/"((?:[^"\\]|\\.)*)"/g)) used.add(unescapeLua(m[1]));
+      for (const m of text.matchAll(/"((?:[^"\\]|\\.)*)"/g)) used.add(unescapeLuaString(m[1]));
     }
   }
   await walk(path.join(root, "Data"));
@@ -303,12 +301,12 @@ if (apply) {
     const swaps = (phrases.get(locale) || []).sort((a, b) => b[0].length - a[0].length);
     let changed = 0;
     const out = text.replace(ENTRY, (raw, rawKey, rawValue) => {
-      const key = unescapeLua(rawKey);
-      let value = direct.get(key) ?? unescapeLua(rawValue);
+      const key = unescapeLuaString(rawKey);
+      let value = direct.get(key) ?? unescapeLuaString(rawValue);
       if (!direct.has(key) && key !== value && !retailUsed.has(key)) {
         for (const [from, to] of swaps) value = value.replace(new RegExp(escapeRegex(from), "g"), to);
       }
-      const line = `L["${rawKey}"] = "${escapeLua(value)}"`;
+      const line = `L["${rawKey}"] = "${escapeLuaString(value)}"`;
       if (line !== raw) changed++;
       return line;
     });

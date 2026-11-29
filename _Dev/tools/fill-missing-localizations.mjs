@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { escapeLuaString, extractLocaleEntries } from "./locale-utils.mjs";
 
 const root = process.argv[2] || process.cwd();
 const localeTargets = {
@@ -18,76 +19,6 @@ const separator = "\n⟦STORY_MODE_LOCALE_SEPARATOR⟧\n";
 const maxChunkChars = 3200;
 const cacheDir = path.join(root, ".localization-cache");
 const cachePath = path.join(cacheDir, "google-translate-cache.json");
-const luaByteDecoder = new TextDecoder("utf-8");
-
-function unescapeLuaString(value) {
-  let output = "";
-  let byteRun = [];
-  const flushBytes = () => {
-    if (byteRun.length === 0) return;
-    output += luaByteDecoder.decode(Uint8Array.from(byteRun));
-    byteRun = [];
-  };
-  for (let index = 0; index < value.length; index += 1) {
-    const char = value[index];
-    if (char !== "\\") {
-      flushBytes();
-      output += char;
-      continue;
-    }
-    const next = value[index + 1];
-    if (next === undefined) {
-      flushBytes();
-      output += "\\";
-      continue;
-    }
-    if (/\d/.test(next)) {
-      let digits = next;
-      index += 1;
-      while (digits.length < 3 && /\d/.test(value[index + 1] || "")) {
-        digits += value[index + 1];
-        index += 1;
-      }
-      byteRun.push(Number(digits));
-      continue;
-    }
-    flushBytes();
-    index += 1;
-    if (next === "n") output += "\n";
-    else if (next === "r") output += "\r";
-    else if (next === "t") output += "\t";
-    else if (next === '"') output += '"';
-    else if (next === "\\") output += "\\";
-    else output += next;
-  }
-  flushBytes();
-  return output;
-}
-
-function escapeLuaString(value) {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/\r/g, "")
-    .replace(/\n/g, "\\n")
-    .replace(/"/g, '\\"');
-}
-
-function extractLocaleEntryRecords(text) {
-  const records = [];
-  const re = /L\["((?:[^"\\]|\\.)*)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g;
-  let match;
-  while ((match = re.exec(text))) {
-    records.push({
-      key: unescapeLuaString(match[1]),
-      value: unescapeLuaString(match[2]),
-    });
-  }
-  return records;
-}
-
-function extractLocaleEntries(text) {
-  return new Map(extractLocaleEntryRecords(text).map((record) => [record.key, record.value]));
-}
 
 function protectFormats(value) {
   const tokens = [];

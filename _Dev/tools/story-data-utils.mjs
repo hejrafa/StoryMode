@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { unescapeLuaString } from "./locale-utils.mjs";
 
 export async function walkDataFiles(root, scope = "") {
   const dataRoot = path.join(root, "Data");
@@ -14,10 +15,6 @@ export async function walkDataFiles(root, scope = "") {
     return out;
   }
   return (await walk(dataRoot)).filter((file) => !scope || path.relative(root, file).includes(scope));
-}
-
-export function unescapeLuaString(value) {
-  return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
 }
 
 export function extractString(text, key) {

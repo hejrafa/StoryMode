@@ -1,5 +1,7 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { unescapeLuaString } from "./locale-utils.mjs";
+import { extractNumber, extractString, walkDataFiles } from "./story-data-utils.mjs";
 
 const positionalArgs = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const root = positionalArgs[0] || process.cwd();
@@ -56,17 +58,6 @@ async function mapLimit(items, limit, worker) {
   return results;
 }
 
-async function walk(dir) {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const out = [];
-  for (const entry of entries) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...await walk(full));
-    else if (entry.name.endsWith("Data.lua")) out.push(full);
-  }
-  return out;
-}
-
 async function readExceptions() {
   try {
     const parsed = JSON.parse(await readFile(exceptionsPath, "utf8"));
@@ -74,20 +65,6 @@ async function readExceptions() {
   } catch {
     return [];
   }
-}
-
-function unescapeLuaString(value) {
-  return value.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
-}
-
-function extractString(line, key) {
-  const match = line.match(new RegExp(`${key}\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"`));
-  return match ? unescapeLuaString(match[1]) : null;
-}
-
-function extractNumber(line, key) {
-  const match = line.match(new RegExp(`${key}\\s*=\\s*([0-9.]+)`));
-  return match ? Number(match[1]) : null;
 }
 
 function parseDataFile(file, text) {
@@ -339,7 +316,7 @@ function distance(a, b) {
   return Math.hypot(ax - bx, ay - by);
 }
 
-const files = (await walk(dataRoot))
+const files = (await walkDataFiles(root))
   .filter((file) => !scope || path.relative(root, file).includes(scope));
 const exceptions = await readExceptions();
 

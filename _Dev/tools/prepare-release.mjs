@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { escapeRegex } from "./locale-utils.mjs";
 
 const args = process.argv.slice(2);
 const version = args.find((arg) => !arg.startsWith("--"));
@@ -25,10 +26,6 @@ function writeIfChanged(rel, next) {
   if (current === next) return false;
   fs.writeFileSync(full, next);
   return true;
-}
-
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function bumpTocVersions() {
