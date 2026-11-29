@@ -91,6 +91,11 @@ SM.ClassicBlacksmithingData = {
     chapters = {
         {
             chapter = "Joys of Omosh",
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62015, 63999 },  -- Journeyman Blacksmith (150)
+            },
             faction = "Horde",
             requiredLevel = 32,
             summary = "Twenty generations of Omosh have held the hammer Orokk Omosh holds now, in Orgrimmar's Valley of Honor, and he has no heir for the family recipes. Bring your best bronze work and show him you could carry them on.",
@@ -106,6 +111,11 @@ SM.ClassicBlacksmithingData = {
         {
             chapter = "Galvan the Ancient",
             requiredLevel = 40,
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62016, 64000 },  -- Expert Blacksmith (225)
+            },
             summaryAlliance = "Hank the Hammer, in Stormwind's Dwarven District, was trained by a dwarf named Galvan, who made Hank promise to teach any smith with the will to go further. For six golden scale bracers, Hank will show you where smithing comes from.",
             summaryHorde = "Aturk the Anvil, in Orgrimmar's Valley of Honor, remembers the days of crushed skulls and has little use for peacetime. Bring four steel breastplates and four steel helms, and he will give you a taste of war.",
             recapAlliance = "Hank the Hammer learned the trade from Galvan, a dwarf who left for Booty Bay years ago. For six golden scale bracers, Hank taught me where smithing comes from. It never comes from here, I was told, twice, and only from here. I still couldn't tell you which here was which.\n\nThen Hank gave me an insignia to take to McGavan at the Booty Bay smithy. McGavan kept it and swore by Blackhoof's back hair that I was worthy of the Mithril Order. What I got back was a pin to show Galvan, far to the north.\n\nGalvan teaches mining before smithing, so every lesson started with forty bars of mithril. Truesilver got a lecture to itself. He calls it the great silver deceiver, and spent more than ten years in the Alterac Mountains learning why. When my arms worked again, he sent me on to Gadgetzan.",
@@ -138,6 +148,11 @@ SM.ClassicBlacksmithingData = {
         {
             chapter = "Armorsmith or Weaponsmith",
             requiredLevel = 40,
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62017, 64001 },  -- Artisan Blacksmith (300)
+            },
             summaryAlliance = "At the Great Forge in Ironforge, Grumnus Steelshaper trains armorsmiths and Ironus Coldsteel trains weaponsmiths. You can follow only one of them, so hear both out. From level 50, weaponsmiths can seek out three masters in Everlook, in Winterspring.",
             summaryHorde = "In Orgrimmar's Valley of Honor, Okothos Ironrager trains armorsmiths and Borgosh Corebender trains weaponsmiths. You can follow only one of them, so hear both out. From level 50, weaponsmiths can seek out three masters in Everlook, in Winterspring.",
             recapAlliance = "At the Great Forge there are two trainers who will take a smith further, and each thinks the other went wrong. Grumnus Steelshaper calls armor the smart decision. Ironus Coldsteel says weaponsmiths are the ones with all the gold, and was stacking coins into neat piles while saying it.\n\nBoth wanted a pile of finished work before they'd teach a thing, and a smith only gets to pick one of them. I made my choice and the work to go with it. Which one I took is between me and my anvil.\n\nUp in Everlook, three masters each teach a single weapon to weaponsmiths who bring them a trophy from a dungeon. Picking one of them closes the other two doors for good.",

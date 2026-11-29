@@ -73,6 +73,12 @@ SM.ClassicLeatherworkingData = {
         {
             chapter = "Wild Leather Armor",
             requiredLevel = 30,
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62024, 64008 },  -- Journeyman Leatherworker (150)
+                { 62025, 64009 },  -- Expert Leatherworker (225)
+            },
             summaryAlliance = "Pratt McGrubben, at Feathermoon Stronghold in Feralas, thinks you're getting good with leather. He knows how to work wildvines into armor and will teach you, though you'll be working for him a while, and he wants ten pieces of thick leather to start.",
             summaryHorde = "Word of your leatherwork has reached Jangdor Swiftstrider at Camp Mojache in Feralas. He knows how to work wildvines into armor and will teach you, though you'll be working for him a while, and he wants ten pieces of thick leather to start.",
             recapAlliance = "Pratt McGrubben teaches Wild Leather at Feathermoon Stronghold, and warned me up front that I'd be working for him while I learned. I pictured sweeping the shop. He meant armor, made by me and handed to him in pairs of turtle scale and nightscape, with a wildvine tucked into every order.\n\nThe wildvines are the trick. They're potent and chaotic, so whatever you stitch one into comes out strong in ways you can't call in advance. Pratt calls the result second to none, guaranteed.\n\nWith every pattern paid for but one, Pratt wrote a letter and sent me to his own teacher, Telonis, in Darnassus. Telonis read it and allowed that Pratt reminds him of a night elf sometimes, which I took to be the warmest thing Darnassus says about a human. Then the cloak pattern was mine. Few in the world know it, Telonis says.",
@@ -99,6 +105,11 @@ SM.ClassicLeatherworkingData = {
         {
             chapter = "The Three Arts",
             requiredLevel = 40,
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62026, 64010 },  -- Artisan Leatherworker (300)
+            },
             summaryAlliance = "The leatherworking trade has three high arts, and you may learn only one. Peter Galen in Azshara teaches dragonscale. Sarah Tanner in Searing Gorge teaches elemental leatherworking, and Caryssia Moonhunter at Thalanaar in Feralas teaches tribal. Each has a price for taking you on.",
             summaryHorde = "The leatherworking trade has three high arts, and you may learn only one. Thorkaf Dragoneye in the Badlands teaches dragonscale. Brumn Winterhoof in the Arathi Highlands teaches elemental leatherworking, and Se'Jib in Stranglethorn Vale teaches tribal. Each has a price for taking you on.",
             recap = "At the top, the leatherworking trade splits three ways, and each way has a master of its own. Every one of them asks for the same promise before teaching you a thing. Learn this art and the other two are closed to you for good.\n\nI thought it over longer than I'd admit to a customer. Then I made up my mind, gathered what my new master wanted, and went to make the promise.",

@@ -59,8 +59,8 @@ local dTrackLeftBtn, dTrackLeftTex, dTrackRightBtn, dTrackRightTex
 local dChapterTitle, dChapterSummary, dChapterNote, dMarkViewedBtn, dChapterAchievement
 -- Full-size achievement card for chapters that have no quest list.
 local dChapterAchievementCard
--- WoW Forever: the Legacy challenge card after a chapter's quests (QuestCard.lua), made when first needed.
-local dLegacyChallengeCard
+-- WoW Forever: the Legacy challenge cards after a chapter's quests (QuestCard.lua), made when first needed.
+local dLegacyChallengeCards = {}
 local dTrackNodes = {}
 local dTrackArrows = {}
 local dQuestCards = {}
@@ -764,28 +764,38 @@ LayoutSelectedChapter = function()
         end
     end
 
-    -- WoW Forever: a chapter that ends a chain with a Legacy challenge
-    -- (legacyChallenge) shows the challenge's own card after its quests.
-    local legacyID = SM.ForeverWindow and SM.GetLegacyChallengeID(ch.legacyChallenge) or nil
-    if legacyID then
-        dLegacyChallengeCard = dLegacyChallengeCard or SM.CreateLegacyChallengeCard(detailChild)
-        dLegacyChallengeCard:SetLegacyChallenge(legacyID)
-        dLegacyChallengeCard:ClearAllPoints()
-        dLegacyChallengeCard:SetWidth(CARD_W)
-        if prevCard then
-            dLegacyChallengeCard:SetPoint("TOP", prevCard, "BOTTOM", 0, -cardGap)
-        else
-            local anchor = dChapterNote:IsShown() and dChapterNote
-                        or dChapterSummary:IsShown() and dChapterSummary
-                        or dChapterTitle
-            dLegacyChallengeCard:SetPoint("TOP", anchor, "BOTTOM", 0, -20)
+    -- WoW Forever: a chapter tied to Legacy challenges shows each challenge's
+    -- own card after its quests: legacyChallenge for one (a chain's end), or
+    -- legacyChallenges for several (a profession's skill milestones). A
+    -- challenge is its IDs, as Forever can list one under two.
+    local challenges = ch.legacyChallenges or (ch.legacyChallenge and { ch.legacyChallenge }) or {}
+    local shownChallenges = 0
+    for _, ids in ipairs(SM.ForeverWindow and challenges or {}) do
+        local legacyID = SM.GetLegacyChallengeID(ids)
+        if legacyID then
+            shownChallenges = shownChallenges + 1
+            local card = dLegacyChallengeCards[shownChallenges]
+            if not card then
+                card = SM.CreateLegacyChallengeCard(detailChild)
+                dLegacyChallengeCards[shownChallenges] = card
+            end
+            card:SetLegacyChallenge(legacyID)
+            card:ClearAllPoints()
+            card:SetWidth(CARD_W)
+            if prevCard then
+                card:SetPoint("TOP", prevCard, "BOTTOM", 0, -cardGap)
+            else
+                local anchor = dChapterNote:IsShown() and dChapterNote
+                            or dChapterSummary:IsShown() and dChapterSummary
+                            or dChapterTitle
+                card:SetPoint("TOP", anchor, "BOTTOM", 0, -20)
+            end
+            card:SetPoint("LEFT", detailChild, "CENTER", -CARD_W / 2, 0)
+            card:Show()
+            prevCard = card
         end
-        dLegacyChallengeCard:SetPoint("LEFT", detailChild, "CENTER", -CARD_W / 2, 0)
-        dLegacyChallengeCard:Show()
-        prevCard = dLegacyChallengeCard
-    elseif dLegacyChallengeCard then
-        dLegacyChallengeCard:Hide()
     end
+    for i = shownChallenges + 1, #dLegacyChallengeCards do dLegacyChallengeCards[i]:Hide() end
 
     -- Update scroll height.
     -- For achievement-card-only chapters (no quest cards), the card sits below a
@@ -825,7 +835,7 @@ function SM.HideChapterTrack()
     for _, node in ipairs(dTrackNodes) do node:Hide() end
     for _, arrow in ipairs(dTrackArrows) do arrow:Hide() end
     for _, card in ipairs(dQuestCards) do card:Hide() end
-    if dLegacyChallengeCard then dLegacyChallengeCard:Hide() end
+    for _, card in ipairs(dLegacyChallengeCards) do card:Hide() end
 end
 
 -- Makes the track's frames on the detail page (parent), padding is the

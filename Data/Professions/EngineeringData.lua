@@ -76,6 +76,13 @@ SM.ClassicEngineeringData = {
         {
             chapter = "Show Your Work",
             requiredLevel = 30,
+            -- WoW Forever's Legacy challenges for the skill reached along the way
+            -- (each under two IDs; the one Forever lists is shown).
+            legacyChallenges = {
+                { 62021, 64005 },  -- Journeyman Engineer (150)
+                { 62022, 64006 },  -- Expert Engineer (225)
+                { 62023, 64007 },  -- Artisan Engineer (300)
+            },
             summary = "Your engineering trainer has a manual for you, and an opinion to go with it. From here the craft splits into a gnome school and a goblin school, and you can only join one. Read the manual before you choose.",
             recap = "Engineering only goes so far before it splits in two, gnome and goblin, and you have to pick. My trainer gave me a manual on it and made plain which school I ought to join. Gnomes build things to make life easier, says the manual, and some of them even work. Goblins build bombs and guns, which have the opposite problem. Join one school and the other keeps its schemata from you for good. The manual says so twice.\n\nBefore I learned a single schematic there was a pledge of lifelong secrecy to sign. I was told to think it over carefully. I read every line and signed.\n\nLast came the samples, because a master wants to see your work before handing over the good schemata. I spent a few long evenings at the bench. Mine passed, and I was given a membership card.",
             quests = {
