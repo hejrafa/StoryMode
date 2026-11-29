@@ -182,6 +182,19 @@ function SM.GetJournalVolumeChoices()
     return choices
 end
 
+-- Text to speech: the journal's speakers, on unless the player turned
+-- them off (the Forever start page's switch, which its options sit under).
+-- Off, a reading stops and the speakers go away.
+function SM.GetJournalReadAloud()
+    return not (StoryModeDB and StoryModeDB.journalReadAloudOff)
+end
+
+function SM.SetJournalReadAloud(on)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalReadAloudOff = not on or nil
+    if not on then Voice:Stop() end
+end
+
 -- Stop on leaving: the reading stops when the player leaves the journal
 -- (another tab or story, or closing the window), unless turned off.
 function SM.GetJournalStopOnLeaving()
@@ -872,7 +885,7 @@ local function LayoutJournalPages(data, contentW)
     end
 
     if pages.layout and pages.layout.data ~= data then pages.current = 1 end
-    pages.layout = { data = data, shown = shown, contentW = contentW, canReadAloud = SM.CanReadJournalAloud() }
+    pages.layout = { data = data, shown = shown, contentW = contentW, canReadAloud = SM.CanReadJournalAloud() and SM.GetJournalReadAloud() }
 
     if #shown == 0 then
         -- Nothing to tell yet: one page with the empty message.
@@ -953,7 +966,7 @@ function SM.LayoutJournalTab(data, w, contentW, visibleContentW)
         local quest = SM.FindNextQuest(data)
         local done = SM.GetCampaignProgress(data)
         local lastAnchor = sJournalHeader
-        local canReadAloud = SM.CanReadJournalAloud()
+        local canReadAloud = SM.CanReadJournalAloud() and SM.GetJournalReadAloud()
         local shown = {}
         if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
 

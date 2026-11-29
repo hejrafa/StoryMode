@@ -361,8 +361,13 @@ local START = {
     -- between sections.
     bulletIndent = 14, bulletGap = 4, sectionGap = 14,
     seal = { file = "Interface\\AddOns\\StoryMode\\Art\\Decor\\wax_seal", size = 84, x = 64, y = 72, byX = 56, byY = -4, turn = -0.14 }, -- _Dev/art/wax-seal.py
-    headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 280,
+    -- splitH: the settings list and the rule beside it, tall enough for
+    -- seven rows (Text to speech with its four options among them).
+    headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 310,
     rowH = 38, rowInset = 10,
+    -- An option that belongs to the row above: its label this much further
+    -- in, behind an inked tree line from the row above, treeAlpha strong.
+    indent = 26, treeW = 2, treeX = 6, treeAlpha = 0.55,
     backplate = "spellbook-item-backplate", backplateIdle = 0.25, backplateHover = 1, -- SpellBookItem's
     switchW = 120, arrowSize = 16, segmentGap = 4, segmentH = 3, segmentDim = 0.22, arrowOff = 0.25,
     -- The dropdown: the backplate darkened, in layers (it's a faint wash
@@ -406,6 +411,11 @@ local function QuestModeExplanation()
         .. L["Quest Mode Explorer"] .. "\n" .. L["Quest Mode Explorer Text"]
 end
 
+-- The read-aloud options show while Text to speech is on.
+local function ReadAloudOn()
+    return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalReadAloud and SM.GetJournalReadAloud() or false
+end
+
 local SETTINGS = {
     {
         label = "Setting Quest Cards", kind = "switch",
@@ -416,33 +426,42 @@ local SETTINGS = {
         set = function(value) SM.SetQuestCardMode(value) end,
         explain = QuestModeExplanation,
     },
+    -- Text to speech, and the options that belong to it indented under it
+    -- (as DialogueUI marks a section's options), shown while it is on.
     {
-        label = "Journal Voice Menu Title", kind = "dropdown",
-        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalVoiceChoices ~= nil end,
-        choices = function() return SM.GetJournalVoiceChoices() end,
-        get = function() return SM.GetJournalVoice() end,
-        set = function(value) SM.SetJournalVoice(value) end,
+        label = "Journal Voice Menu Title", kind = "check", relayout = true,
+        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalReadAloud ~= nil end,
+        get = function() return SM.GetJournalReadAloud() end,
+        set = function(value) SM.SetJournalReadAloud(value) end,
         explain = function() return L["Setting Journal Voice Text"] end,
     },
     {
-        label = "Journal Volume", kind = "switch", wrap = false,
-        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalVolumeChoices ~= nil end,
+        label = "Setting Journal Voice", kind = "dropdown", indent = true,
+        available = function() return ReadAloudOn() and SM.GetJournalVoiceChoices ~= nil end,
+        choices = function() return SM.GetJournalVoiceChoices() end,
+        get = function() return SM.GetJournalVoice() end,
+        set = function(value) SM.SetJournalVoice(value) end,
+        explain = function() return L["Setting Journal Voice Choice Text"] end,
+    },
+    {
+        label = "Journal Volume", kind = "switch", wrap = false, indent = true,
+        available = function() return ReadAloudOn() and SM.GetJournalVolumeChoices ~= nil end,
         choices = function() return SM.GetJournalVolumeChoices() end,
         get = function() return SM.GetJournalVolume() end,
         set = function(value) SM.SetJournalVolume(value) end,
         explain = function() return L["Setting Journal Volume Text"] end,
     },
     {
-        label = "Journal Stop On Leaving", kind = "check",
-        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalStopOnLeaving ~= nil end,
+        label = "Journal Stop On Leaving", kind = "check", indent = true,
+        available = function() return ReadAloudOn() and SM.GetJournalStopOnLeaving ~= nil end,
         get = function() return SM.GetJournalStopOnLeaving() end,
         set = function(value) SM.SetJournalStopOnLeaving(value) end,
         explain = function() return L["Setting Journal Stop On Leaving Text"] end,
     },
     {
         -- Only where a voice pack has recordings in the character's voice.
-        label = "Journal Recorded Voices", kind = "check",
-        available = function() return SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() end,
+        label = "Journal Recorded Voices", kind = "check", indent = true,
+        available = function() return ReadAloudOn() and SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() end,
         get = function() return SM.GetJournalRecordedVoices() end,
         set = function(value) SM.SetJournalRecordedVoices(value) end,
         explain = function() return L["Setting Journal Recorded Voices Text"] end,
@@ -608,10 +627,14 @@ local function RefreshRow(row)
     if startPage.focus == row then ShowExplanation() end
 end
 
+local LayoutRows  -- below, with the start page's layout
+
 local function Choose(row, value)
     PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
     row.def.set(value)
     RefreshRow(row)
+    -- Text to speech shows or hides its options.
+    if row.def.relayout and LayoutRows then LayoutRows() end
 end
 
 -- A switch steps by delta (1 or -1); its arrows stop at the ends, a click
@@ -735,8 +758,20 @@ local function CreateRow(parent, def)
     row.backplate:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 8, -4)
     row.backplate:SetAlpha(START.backplateIdle)
     row.label = InkedText(row, "SystemFont_Med3")
-    row.label:SetPoint("LEFT", row, "LEFT", START.rowInset, 0)
+    row.label:SetPoint("LEFT", row, "LEFT", START.rowInset + (def.indent and START.indent or 0), 0)
     row.label:SetText(L[def.label])
+    if def.indent then
+        -- Down from the gap above to the row's middle, then across to the label.
+        local x = START.rowInset + START.treeX
+        local down = row:CreateTexture(nil, "ARTWORK")
+        down:SetColorTexture(Ink(START.treeAlpha))
+        down:SetSize(START.treeW, START.rowH / 2 + 6)
+        down:SetPoint("BOTTOMLEFT", row, "LEFT", x, -START.treeW / 2)
+        local across = row:CreateTexture(nil, "ARTWORK")
+        across:SetColorTexture(Ink(START.treeAlpha))
+        across:SetSize(START.indent - START.treeX - 6, START.treeW)
+        across:SetPoint("BOTTOMLEFT", down, "BOTTOMLEFT", 0, 0)
+    end
     if def.kind == "switch" then BuildSwitch(row)
     elseif def.kind == "dropdown" then BuildDropdown(row)
     else BuildCheck(row) end
@@ -1180,6 +1215,31 @@ end
 
 -- Lays the start page out on parent (the detail page), padding in from its
 -- sides. Returns page 1's last element, for the detail page to fit to.
+-- The settings rows that are available, one under another, in the list.
+LayoutRows = function()
+    local list = startPage.list
+    if not list then return end
+    local above, firstShown
+    for _, row in ipairs(startPage.rows) do
+        local shown = not row.def.available or row.def.available()
+        row:SetShown(shown)
+        if shown then
+            row:ClearAllPoints()
+            if above then
+                row:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -6)
+                row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", 0, -6)
+            else
+                row:SetPoint("TOPLEFT", list, "TOPLEFT", 0, 0)
+                row:SetPoint("TOPRIGHT", list, "TOPRIGHT", 0, 0)
+            end
+            RefreshRow(row)
+            above, firstShown = row, firstShown or row
+        end
+    end
+    if not (startPage.focus and startPage.focus:IsShown()) and firstShown then SetFocus(firstShown) end
+    ShowExplanation()
+end
+
 function window.LayoutStartPage(parent, padding)
     if not startPage.frame then BuildStartPage(parent) end
     local width = (parent:GetWidth() or 0) - padding * 2
@@ -1237,25 +1297,7 @@ function window.LayoutStartPage(parent, padding)
     startPage.panelText:SetPoint("TOPLEFT", list, "TOPLEFT", panelLeft, -6)
     startPage.panelText:SetWidth(width - panelLeft)
 
-    local above, firstShown
-    for _, row in ipairs(startPage.rows) do
-        local shown = not row.def.available or row.def.available()
-        row:SetShown(shown)
-        if shown then
-            row:ClearAllPoints()
-            if above then
-                row:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -6)
-                row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", 0, -6)
-            else
-                row:SetPoint("TOPLEFT", list, "TOPLEFT", 0, 0)
-                row:SetPoint("TOPRIGHT", list, "TOPRIGHT", 0, 0)
-            end
-            RefreshRow(row)
-            above, firstShown = row, firstShown or row
-        end
-    end
-    if not (startPage.focus and startPage.focus:IsShown()) and firstShown then SetFocus(firstShown) end
-    ShowExplanation()
+    LayoutRows()
 
     -- The hidden pages. The credits: the title and subline as page 1's
     -- header, then each role and its names, centred down the page.
