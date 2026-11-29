@@ -65,6 +65,8 @@ Voice.serial = 0
 
 local PARAGRAPH_PAUSE = 0.35
 local CHAPTER_PAUSE = 0.9
+local DIALOG_WATCH = 0.2    -- seconds between looks at the Dialog channel
+local RESUME_PAUSE = 0.6    -- before a held recording plays again
 local IDLE_ALPHA = 0.55
 -- The chat frame's voice button art (chatframe-button-icon-voicechat), a
 -- speaker and its sound lines, without its drop shadow: Art/Icons/
@@ -457,6 +459,12 @@ function SM.CanReadJournalAloud()
     return C_VoiceChat and C_VoiceChat.SpeakText and C_VoiceChat.GetTtsVoices and C_TTSSettings and true or false
 end
 
+-- Whether the Dialog channel, which recordings play on, can be heard at
+-- all: the game's sound and the channel are both switched on.
+local function DialogChannelOn()
+    return tonumber(GetCVar("Sound_EnableAllSound")) ~= 0 and tonumber(GetCVar("Sound_EnableDialog")) ~= 0
+end
+
 -- Whether the accessibility voice reads the lines without a recording.
 local function CanSpeakText()
     return SM.CanReadJournalAloud() and SM.GetJournalTextToSpeech()
@@ -497,7 +505,7 @@ function Voice:Finish()
     self.serial = self.serial + 1
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
-    self.sound = nil
+    self.sound, self.dialogWasOn = nil, nil
     RestoreVolumes(true)
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
@@ -527,7 +535,12 @@ function Voice:SpeakSegment()
     if Voice.onSegment then Voice.onSegment(segment) end
     self.serial = self.serial + 1
     local serial = self.serial
-    if segment.clip and self:PlayClip(segment.clip, serial) then return end
+    if segment.clip then
+        -- The Dialog channel went off after the reading started: hold the
+        -- recordings rather than reading the line out instead.
+        if self.dialogWasOn and not DialogChannelOn() then return self:WaitForDialog() end
+        if self:PlayClip(segment.clip, serial) then return end
+    end
     self.speaking, self.utterance, self.utterance2 = true, nil, nil
     self:RegisterEvent("VOICE_CHAT_TTS_PLAYBACK_STARTED")
     self:RegisterEvent("VOICE_CHAT_TTS_PLAYBACK_FINISHED")
@@ -553,10 +566,38 @@ function Voice:PlayClip(clip, serial)
     if not willPlay then return false end
     self.sound = sound
     Voice.UpdateButtons()
+    self:WatchDialog(serial)
     C_Timer.After(clip.length, function()
         if self.serial == serial then self:Advance() end
     end)
     return true
+end
+
+-- Another addon can switch the Dialog channel off mid-reading: Spoken does
+-- while its quest voices speak, so the NPC's own voice doesn't talk over
+-- them, and a recording playing then goes silent. The reading holds, and
+-- once the channel is back it plays that paragraph again from its start.
+-- (Off before the reading started, the channel is the player's choice, and
+-- the lines are read out instead, as for a missing recording.)
+function Voice:WatchDialog(serial)
+    C_Timer.After(DIALOG_WATCH, function()
+        if self.serial ~= serial or not self.sound then return end
+        if DialogChannelOn() then return self:WatchDialog(serial) end
+        local sound = self.sound
+        self.sound = nil
+        if StopSound then StopSound(sound) end
+        self.serial = self.serial + 1   -- the recording's own end no longer counts
+        self:WaitForDialog()
+    end)
+end
+
+function Voice:WaitForDialog()
+    local serial = self.serial
+    C_Timer.After(DIALOG_WATCH, function()
+        if self.serial ~= serial then return end
+        if not DialogChannelOn() then return self:WaitForDialog() end
+        self:SpeakNext(RESUME_PAUSE)
+    end)
 end
 
 function Voice:SpeakNext(delay)
@@ -635,6 +676,7 @@ function Voice:Play(data, shown, index)
     local wasSpeaking = self.speaking or self.sound
     self:Stop()
     self.segments, self.pos, self.data = segments, 1, data
+    self.dialogWasOn = DialogChannelOn()
     LowerOtherSounds()
     self.chapter = segments[1].chapter
     Voice.UpdateButtons()
