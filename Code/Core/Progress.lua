@@ -135,11 +135,26 @@ function SM.IsQuestForPlayer(q)
     return true
 end
 
+-- Whether the player knows a spell the quest's branch teaches (branchSpells:
+-- a profession specialization, such as Tribal Leatherworking).
+local function KnowsBranchSpell(q)
+    if not (q.branchSpells and IsPlayerSpell) then return false end
+    for _, spellID in ipairs(q.branchSpells) do
+        if IsPlayerSpell(spellID) then return true end
+    end
+    return false
+end
+
 -- A branch the player didn't take (showIf / hideIf) hides, but never a
 -- quest in the log: the player is on it, whichever branch it belongs to
--- (Valley of Bones players can start both clans' paths).
+-- (Valley of Bones players can start both clans' paths). Nor does the
+-- branch whose spell the player knows: that is the one they took, whatever
+-- the other branches' quests report. WoW Forever reports every quest of an
+-- exclusive choice done once the player has done one of them, which would
+-- hide the taken branch along with the rest.
 function SM.ShouldHideQuest(q)
     if (q.showIf or q.hideIf) and SM.IsQuestEntryInLog(q) then return false end
+    if KnowsBranchSpell(q) then return false end
     if q.showIf then
         if not SM.IsQuestComplete(q.showIf) then return true end
     elseif q.hideIf then
