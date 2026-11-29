@@ -387,21 +387,27 @@ local function ShowSpeakerLines(button, shown)
     button.icon:SetTexCoord(0, SPEAKER_ART * part, 0, SPEAKER_ART)
 end
 
+-- Speakers outside the journal, such as the start page letter's
+-- (SM.CreateReadAloudButton).
+Voice.extraButtons = {}
+
+local function UpdateButton(button)
+    local reading = Voice.segments and button.chapter and button.chapter == Voice.chapter
+    ShowSpeakerLines(button, reading)
+    if reading then
+        if not button.pulse:IsPlaying() then button.pulse:Play() end
+    else
+        button.pulse:Stop()
+        button.icon:SetAlpha(button:IsMouseOver() and 1 or IDLE_ALPHA)
+    end
+end
+
 function Voice.UpdateButtons()
     local entries = SM.DetailUI and SM.DetailUI.sJournalEntries
     for _, entry in ipairs(entries or {}) do
-        local button = entry.voice
-        if button then
-            local reading = Voice.segments and button.chapter and button.chapter == Voice.chapter
-            ShowSpeakerLines(button, reading)
-            if reading then
-                if not button.pulse:IsPlaying() then button.pulse:Play() end
-            else
-                button.pulse:Stop()
-                button.icon:SetAlpha(button:IsMouseOver() and 1 or IDLE_ALPHA)
-            end
-        end
+        if entry.voice then UpdateButton(entry.voice) end
     end
+    for _, button in ipairs(Voice.extraButtons) do UpdateButton(button) end
 end
 
 -- Resets without touching the speech: never stop speech from inside the
@@ -513,7 +519,10 @@ function Voice:Play(data, shown, index)
     local segments = {}
     for i = index, #shown do
         local item = shown[i]
-        segments[#segments + 1] = { chapter = item.chapter, entry = i, paragraph = 0, text = SpeechText(item.title or ""), pause = CHAPTER_PAUSE }
+        local title = SpeechText(item.title or "")
+        if title ~= "" then
+            segments[#segments + 1] = { chapter = item.chapter, entry = i, paragraph = 0, text = title, pause = CHAPTER_PAUSE }
+        end
         for p, paragraph in ipairs(SplitParagraphs(item.recap)) do
             for line in paragraph:gmatch("[^\n]+") do
                 local text = SpeechText(line)
@@ -722,10 +731,35 @@ local function GetVoiceButton(entry, parent)
     -- stops the reading, unless Stop on leaving is off.
     button:SetScript("OnHide", function(self)
         if Voice.pageTurning or not SM.GetJournalStopOnLeaving() then return end
+        if self.keepReading and self.keepReading() then return end
         if Voice.segments and Voice.chapter == self.chapter then Voice:Stop() end
     end)
     entry.voice = button
     return button
+end
+
+-- A speaker for text outside the journal, such as the start page's letter.
+-- Its owner sets what it reads as a journal speaker's: chapter (whatever
+-- marks this reading), data, journal ({ { chapter, title, recap } }) and
+-- index. home is the page it belongs to: with Stop on leaving on, the
+-- reading stops when home hides, not when only the speaker does (turning
+-- to another of home's pages).
+function SM.CreateReadAloudButton(parent, home)
+    local button = GetVoiceButton({}, parent)
+    if home then
+        button.keepReading = function() return home:IsVisible() end
+        home:HookScript("OnHide", function()
+            if Voice.pageTurning or not SM.GetJournalStopOnLeaving() then return end
+            if Voice.segments and Voice.chapter == button.chapter then Voice:Stop() end
+        end)
+    end
+    Voice.extraButtons[#Voice.extraButtons + 1] = button
+    return button
+end
+
+-- Whether text ({ title, recap }) gets a speaker, as a journal entry would.
+function SM.CanReadJournalEntry(item)
+    return EntryCanBeRead(item)
 end
 
 -- ── Pages (WoW Forever) ─────────────────────────────────────────────

@@ -654,10 +654,35 @@ end
 
 local LayoutRows  -- below, with the start page's layout
 
+-- The letter reads aloud as a journal chapter does: its speaker sits at the
+-- greeting's right end while Narration has something to read it with.
+-- Turning to the settings page keeps the reading going; leaving the start
+-- page stops it, as leaving the journal does.
+local function UpdateLetterSpeaker()
+    local entry = startPage.letterEntry
+    if not entry then return end
+    local speaker = startPage.speaker
+    if not (SM.CanReadJournalEntry and SM.CanReadJournalEntry(entry)) then
+        if speaker then speaker:Hide() end
+        return
+    end
+    if not speaker then
+        speaker = SM.CreateReadAloudButton(startPage.first, startPage.frame)
+        startPage.speaker = speaker
+    end
+    speaker.chapter, speaker.data, speaker.journal, speaker.index = startPage, startPage, { entry }, 1
+    speaker:ClearAllPoints()
+    speaker:SetPoint("RIGHT", startPage.greeting, "RIGHT", 0, 0)
+    speaker.icon:SetVertexColor(startPage.greeting:GetTextColor())
+    speaker:Show()
+end
+
 local function Choose(row, value)
     PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
     row.def.set(value)
     RefreshRow(row)
+    -- Narration and its voices decide whether the letter has a speaker.
+    UpdateLetterSpeaker()
     -- Text to speech shows or hides its options.
     if row.def.relayout and LayoutRows then LayoutRows() end
 end
@@ -1283,7 +1308,10 @@ function window.LayoutStartPage(parent, padding)
     startPage.greeting:SetText(SM.ApplyGenderTokens(L["Welcome Letter Greeting"]))
     Span(startPage.greeting, startPage.subtitle, START.headerGap)
     Span(startPage.text, startPage.greeting, START.textGap)
-    startPage.text:SetText(SM.ApplyGenderTokens(L["Welcome Letter"]) .. "\n\n" .. L["Welcome Letter Closing"])
+    local letter = SM.ApplyGenderTokens(L["Welcome Letter"]) .. "\n\n" .. L["Welcome Letter Closing"]
+    startPage.text:SetText(letter)
+    startPage.letterEntry = { chapter = startPage, title = startPage.greeting:GetText(), recap = letter }
+    UpdateLetterSpeaker()
     startPage.seal:ClearAllPoints()
     if startPage.pager then
         local spot = startPage.sealSpot
