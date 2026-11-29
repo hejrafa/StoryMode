@@ -183,9 +183,9 @@ function SM.GetJournalVolumeChoices()
     return choices
 end
 
--- Text to speech: the journal's speakers, on unless the player turned
--- them off (the Forever start page's switch, which its options sit under).
--- Off, a reading stops and the speakers go away.
+-- Narration: the journal's speakers, on unless the player turned them off
+-- (the Forever start page's switch, which its options sit under). Off, a
+-- reading stops and the speakers go away.
 function SM.GetJournalReadAloud()
     return not (StoryModeDB and StoryModeDB.journalReadAloudOff)
 end
@@ -194,6 +194,19 @@ function SM.SetJournalReadAloud(on)
     StoryModeDB = StoryModeDB or {}
     StoryModeDB.journalReadAloudOff = not on or nil
     if not on then Voice:Stop() end
+end
+
+-- Accessibility voice: the computer's text to speech, which reads the
+-- lines that have no recording. On unless the player turned it off; off,
+-- only recordings play, and a line it was reading stops.
+function SM.GetJournalTextToSpeech()
+    return not (StoryModeDB and StoryModeDB.journalTextToSpeechOff)
+end
+
+function SM.SetJournalTextToSpeech(on)
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB.journalTextToSpeechOff = not on or nil
+    if not on and Voice.speaking then Voice:Stop() end
 end
 
 -- Stop on leaving: the reading stops when the player leaves the journal
@@ -358,8 +371,14 @@ local function SpeechText(text)
     return strtrim(text)
 end
 
+-- Whether the client has text to speech at all.
 function SM.CanReadJournalAloud()
     return C_VoiceChat and C_VoiceChat.SpeakText and C_VoiceChat.GetTtsVoices and C_TTSSettings and true or false
+end
+
+-- Whether the accessibility voice reads the lines without a recording.
+local function CanSpeakText()
+    return SM.CanReadJournalAloud() and SM.GetJournalTextToSpeech()
 end
 
 local function ShowSpeakerLines(button, shown)
@@ -468,6 +487,25 @@ local function SplitParagraphs(text)
     return paragraphs
 end
 
+-- Whether a journal entry ({ title, recap }) has a recording in the
+-- character's voice, for its title or any of its lines.
+local function EntryHasRecording(item)
+    if not item then return false end
+    if SM.GetVoiceClip(SpeechText(item.title or "")) then return true end
+    for _, paragraph in ipairs(SplitParagraphs(item.recap or "")) do
+        for line in paragraph:gmatch("[^\n]+") do
+            if SM.GetVoiceClip(SpeechText(line)) then return true end
+        end
+    end
+    return false
+end
+
+-- Whether an entry gets a speaker: Narration on, and something to read it
+-- with, the accessibility voice or a recording of one of its lines.
+local function EntryCanBeRead(item)
+    return SM.GetJournalReadAloud() and (CanSpeakText() or EntryHasRecording(item))
+end
+
 -- shown: the journal's entries in order ({ chapter, title, recap }). Each
 -- line knows its entry and paragraph (0 for the title), so the journal's
 -- pages can follow the reading.
@@ -488,16 +526,18 @@ function Voice:Play(data, shown, index)
     if #segments == 0 then return end
     -- Lines recorded in the character's voice play their recording. Once any
     -- line has one, a chapter title without one is left out rather than read
-    -- in a second voice.
+    -- in a second voice. With the accessibility voice off, only recordings
+    -- play.
     local recorded = false
     for _, segment in ipairs(segments) do
         segment.clip = SM.GetVoiceClip(segment.text)
         recorded = recorded or segment.clip ~= nil
     end
-    if recorded then
+    local speak = CanSpeakText()
+    if recorded or not speak then
         local kept = {}
         for _, segment in ipairs(segments) do
-            if segment.clip or segment.paragraph > 0 then kept[#kept + 1] = segment end
+            if segment.clip or (speak and segment.paragraph > 0) then kept[#kept + 1] = segment end
         end
         segments = kept
     end
@@ -526,18 +566,9 @@ Voice:SetScript("OnEvent", function(self, event, arg1, arg2)
     end
 end)
 
--- Whether the chapter beside this speaker plays a recording (its title or
--- any of its lines has one in the character's voice).
+-- Whether the chapter beside this speaker plays a recording.
 local function ChapterHasRecording(button)
-    local item = button.journal and button.index and button.journal[button.index]
-    if not item then return false end
-    if SM.GetVoiceClip(SpeechText(item.title or "")) then return true end
-    for _, paragraph in ipairs(SplitParagraphs(item.recap or "")) do
-        for line in paragraph:gmatch("[^\n]+") do
-            if SM.GetVoiceClip(SpeechText(line)) then return true end
-        end
-    end
-    return false
+    return EntryHasRecording(button.journal and button.index and button.journal[button.index])
 end
 
 -- Styled like the minimap button's: a title, then plain lines.
@@ -605,27 +636,32 @@ local function ShowVoiceMenu(owner)
     local sex = CharacterSex()
     local language = ClientLanguage()
     MenuUtil.CreateContextMenu(owner, function(_, root)
-        -- Volume, a submenu of its steps, and Stop on leaving.
+        -- Narration's options in the Forever start page's order: the
+        -- recorded voices first (when a voice pack has this voice), then how
+        -- the reading sounds and stops, then the accessibility voice.
+        if SM.HasVoiceClipsForCharacter() then
+            root:CreateCheckbox(L["Journal Recorded Voices"],
+                function() return SM.GetJournalRecordedVoices() end,
+                function() SM.SetJournalRecordedVoices(not SM.GetJournalRecordedVoices()) end)
+        end
         local volume = root:CreateButton(L["Journal Volume"])
         for _, choice in ipairs(SM.GetJournalVolumeChoices()) do
             volume:CreateRadio(choice.text,
                 function() return SM.GetJournalVolume() == choice.value end,
                 function() SM.SetJournalVolume(choice.value) end)
         end
-        root:CreateCheckbox(L["Journal Stop On Leaving"],
-            function() return SM.GetJournalStopOnLeaving() end,
-            function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
         root:CreateCheckbox(L["Journal Lower Others"],
             function() return SM.GetJournalLowerOthers() end,
             function() SM.SetJournalLowerOthers(not SM.GetJournalLowerOthers()) end)
-        -- Recorded voices, when a voice pack has recordings in this voice.
-        if SM.HasVoiceClipsForCharacter() then
-            root:CreateCheckbox(L["Journal Recorded Voices"],
-                function() return SM.GetJournalRecordedVoices() end,
-                function() SM.SetJournalRecordedVoices(not SM.GetJournalRecordedVoices()) end)
-        end
+        root:CreateCheckbox(L["Journal Stop On Leaving"],
+            function() return SM.GetJournalStopOnLeaving() end,
+            function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
+        if not SM.CanReadJournalAloud() then return end
         root:CreateDivider()
-        root:CreateTitle(L["Journal Voice Menu Title"])
+        root:CreateCheckbox(L["Journal Accessibility Voice"],
+            function() return SM.GetJournalTextToSpeech() end,
+            function() SM.SetJournalTextToSpeech(not SM.GetJournalTextToSpeech()) end)
+        root:CreateTitle(L["Setting Journal Voice"])
         root:CreateRadio(L["Journal Voice Automatic"],
             function() return SavedVoiceName(sex) == nil end,
             function() ChooseVoice(sex, nil) end)
@@ -840,7 +876,7 @@ local function ShowPage(n)
             entry.title:SetText(item.title)
             entry.title:Show()
             foreverWindow.PlaceJournalDivider(block.entry, entry.title, contentW)
-            local voice = layout.canReadAloud and GetVoiceButton(entry, detailChild)
+            local voice = EntryCanBeRead(item) and GetVoiceButton(entry, detailChild)
             if voice then
                 voice.chapter, voice.data, voice.journal, voice.index = item.chapter, layout.data, layout.shown, block.entry
                 voice:ClearAllPoints()
@@ -944,7 +980,7 @@ local function LayoutJournalPages(data, contentW)
     end
 
     if pages.layout and pages.layout.data ~= data then pages.current = 1 end
-    pages.layout = { data = data, shown = shown, contentW = contentW, canReadAloud = SM.CanReadJournalAloud() and SM.GetJournalReadAloud() }
+    pages.layout = { data = data, shown = shown, contentW = contentW }
 
     if #shown == 0 then
         -- Nothing to tell yet: one page with the empty message.
@@ -1025,7 +1061,6 @@ function SM.LayoutJournalTab(data, w, contentW, visibleContentW)
         local quest = SM.FindNextQuest(data)
         local done = SM.GetCampaignProgress(data)
         local lastAnchor = sJournalHeader
-        local canReadAloud = SM.CanReadJournalAloud() and SM.GetJournalReadAloud()
         local shown = {}
         if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
 
@@ -1085,7 +1120,7 @@ function SM.LayoutJournalTab(data, w, contentW, visibleContentW)
                 entry.body:Show()
 
                 shown[journalIdx] = { chapter = ch, title = ch.chapter, recap = recap }
-                local voice = canReadAloud and GetVoiceButton(entry, detailChild)
+                local voice = EntryCanBeRead(shown[journalIdx]) and GetVoiceButton(entry, detailChild)
                 if voice then
                     voice.chapter, voice.data, voice.journal, voice.index = ch, data, shown, journalIdx
                     voice:ClearAllPoints()

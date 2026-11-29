@@ -362,9 +362,9 @@ local START = {
     bulletIndent = 14, bulletGap = 4, sectionGap = 14,
     seal = { file = "Interface\\AddOns\\StoryMode\\Art\\Decor\\wax_seal", size = 84, x = 64, y = 72, byX = 56, byY = -4, turn = -0.14 }, -- _Dev/art/wax-seal.py
     -- splitH: the settings list and the rule beside it, tall enough for
-    -- eight rows (Text to speech with its five options among them).
+    -- nine rows (Narration with its six options among them).
     headingTop = 30, splitGap = 16, listShare = 2 / 3, columnGap = 20, splitH = 350,
-    rowH = 38, rowInset = 10,
+    rowH = 35, rowGap = 4, rowInset = 10,
     -- An option that belongs to the row above: its label this much further
     -- in, behind the inked branch (branchSize across, branchAlpha strong),
     -- as DialogueUI marks a section's options.
@@ -413,9 +413,17 @@ local function QuestModeExplanation()
         .. L["Quest Mode Explorer"] .. "\n" .. L["Quest Mode Explorer Text"]
 end
 
--- The read-aloud options show while Text to speech is on.
-local function ReadAloudOn()
-    return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalReadAloud and SM.GetJournalReadAloud() or false
+-- Narration: the journal read aloud. Its options sit indented under it,
+-- shown while it is on, the recorded voices first, as the part the stories
+-- are made for; the accessibility voice, the computer's text to speech for
+-- whatever has no recording, last, with its voice indented under it.
+local function HasClips()
+    return SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() or false
+end
+
+local function NarrationOn()
+    return SM.GetJournalReadAloud and SM.GetJournalReadAloud()
+        and (SM.CanReadJournalAloud and SM.CanReadJournalAloud() or HasClips()) or false
 end
 
 local SETTINGS = {
@@ -428,52 +436,56 @@ local SETTINGS = {
         set = function(value) SM.SetQuestCardMode(value) end,
         explain = QuestModeExplanation,
     },
-    -- Text to speech, and the options that belong to it indented under it
-    -- (as DialogueUI marks a section's options), shown while it is on.
     {
-        label = "Journal Voice Menu Title", kind = "check", relayout = true,
-        available = function() return SM.CanReadJournalAloud and SM.CanReadJournalAloud() and SM.GetJournalReadAloud ~= nil end,
+        label = "Journal Narration", kind = "check", relayout = true,
+        available = function() return SM.GetJournalReadAloud ~= nil and (SM.CanReadJournalAloud() or HasClips()) end,
         get = function() return SM.GetJournalReadAloud() end,
         set = function(value) SM.SetJournalReadAloud(value) end,
-        explain = function() return L["Setting Journal Voice Text"] end,
+        explain = function() return L["Setting Journal Narration Text"] end,
     },
     {
-        label = "Setting Journal Voice", kind = "dropdown", indent = true,
-        available = function() return ReadAloudOn() and SM.GetJournalVoiceChoices ~= nil end,
-        choices = function() return SM.GetJournalVoiceChoices() end,
-        get = function() return SM.GetJournalVoice() end,
-        set = function(value) SM.SetJournalVoice(value) end,
-        explain = function() return L["Setting Journal Voice Choice Text"] end,
+        label = "Journal Recorded Voices", kind = "check", indent = 1,
+        available = function() return NarrationOn() and HasClips() end,
+        get = function() return SM.GetJournalRecordedVoices() end,
+        set = function(value) SM.SetJournalRecordedVoices(value) end,
+        explain = function() return L["Setting Journal Recorded Voices Text"] end,
     },
     {
-        label = "Journal Volume", kind = "switch", wrap = false, indent = true,
-        available = function() return ReadAloudOn() and SM.GetJournalVolumeChoices ~= nil end,
+        label = "Journal Volume", kind = "switch", wrap = false, indent = 1,
+        available = NarrationOn,
         choices = function() return SM.GetJournalVolumeChoices() end,
         get = function() return SM.GetJournalVolume() end,
         set = function(value) SM.SetJournalVolume(value) end,
         explain = function() return L["Setting Journal Volume Text"] end,
     },
     {
-        label = "Journal Stop On Leaving", kind = "check", indent = true,
-        available = function() return ReadAloudOn() and SM.GetJournalStopOnLeaving ~= nil end,
-        get = function() return SM.GetJournalStopOnLeaving() end,
-        set = function(value) SM.SetJournalStopOnLeaving(value) end,
-        explain = function() return L["Setting Journal Stop On Leaving Text"] end,
-    },
-    {
-        label = "Journal Lower Others", kind = "check", indent = true,
-        available = function() return ReadAloudOn() and SM.GetJournalLowerOthers ~= nil end,
+        label = "Journal Lower Others", kind = "check", indent = 1,
+        available = NarrationOn,
         get = function() return SM.GetJournalLowerOthers() end,
         set = function(value) SM.SetJournalLowerOthers(value) end,
         explain = function() return L["Setting Journal Lower Others Text"] end,
     },
     {
-        -- Only where a voice pack has recordings in the character's voice.
-        label = "Journal Recorded Voices", kind = "check", indent = true,
-        available = function() return ReadAloudOn() and SM.HasVoiceClipsForCharacter and SM.HasVoiceClipsForCharacter() end,
-        get = function() return SM.GetJournalRecordedVoices() end,
-        set = function(value) SM.SetJournalRecordedVoices(value) end,
-        explain = function() return L["Setting Journal Recorded Voices Text"] end,
+        label = "Journal Stop On Leaving", kind = "check", indent = 1,
+        available = NarrationOn,
+        get = function() return SM.GetJournalStopOnLeaving() end,
+        set = function(value) SM.SetJournalStopOnLeaving(value) end,
+        explain = function() return L["Setting Journal Stop On Leaving Text"] end,
+    },
+    {
+        label = "Journal Accessibility Voice", kind = "check", indent = 1, relayout = true,
+        available = function() return NarrationOn() and SM.CanReadJournalAloud() end,
+        get = function() return SM.GetJournalTextToSpeech() end,
+        set = function(value) SM.SetJournalTextToSpeech(value) end,
+        explain = function() return L["Setting Journal Accessibility Voice Text"] end,
+    },
+    {
+        label = "Setting Journal Voice", kind = "dropdown", indent = 2,
+        available = function() return NarrationOn() and SM.CanReadJournalAloud() and SM.GetJournalTextToSpeech() end,
+        choices = function() return SM.GetJournalVoiceChoices() end,
+        get = function() return SM.GetJournalVoice() end,
+        set = function(value) SM.SetJournalVoice(value) end,
+        explain = function() return L["Setting Journal Voice Choice Text"] end,
     },
     {
         label = "Setting Minimap Button", kind = "check",
@@ -767,14 +779,15 @@ local function CreateRow(parent, def)
     row.backplate:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 8, -4)
     row.backplate:SetAlpha(START.backplateIdle)
     row.label = InkedText(row, "SystemFont_Med3")
-    row.label:SetPoint("LEFT", row, "LEFT", START.rowInset + (def.indent and START.indent or 0), 0)
+    local level = def.indent or 0
+    row.label:SetPoint("LEFT", row, "LEFT", START.rowInset + level * START.indent, 0)
     row.label:SetText(L[def.label])
-    if def.indent then
+    if level > 0 then
         -- The branch's stroke turns at the row's middle (it runs across 72%
         -- of the way down the cell) and stops just short of the label.
         local branch = ControlCell(row, "branch", START.branchSize)
         branch:SetVertexColor(Ink(START.branchAlpha))
-        branch:SetPoint("BOTTOMRIGHT", row, "LEFT", START.rowInset + START.indent - 3, -START.branchSize * 0.28)
+        branch:SetPoint("BOTTOMRIGHT", row, "LEFT", START.rowInset + level * START.indent - 3, -START.branchSize * 0.28)
     end
     if def.kind == "switch" then BuildSwitch(row)
     elseif def.kind == "dropdown" then BuildDropdown(row)
@@ -1230,8 +1243,8 @@ LayoutRows = function()
         if shown then
             row:ClearAllPoints()
             if above then
-                row:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -6)
-                row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", 0, -6)
+                row:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -START.rowGap)
+                row:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", 0, -START.rowGap)
             else
                 row:SetPoint("TOPLEFT", list, "TOPLEFT", 0, 0)
                 row:SetPoint("TOPRIGHT", list, "TOPRIGHT", 0, 0)
