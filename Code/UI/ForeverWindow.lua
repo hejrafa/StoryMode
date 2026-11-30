@@ -303,9 +303,11 @@ end
 -- frame), which SharedButtonSmallTemplate uses, at the size it shows.
 local RED_BUTTON = { template = "SharedButtonSmallTemplate", fallback = "UIPanelButtonTemplate", height = 26 }
 
-function window.CreateRedButton(parent, width)
+-- extraTemplate: another template it inherits too (an action button's).
+function window.CreateRedButton(parent, width, extraTemplate)
     local template = C_XMLUtil and C_XMLUtil.GetTemplateInfo and C_XMLUtil.GetTemplateInfo(RED_BUTTON.template)
         and RED_BUTTON.template or RED_BUTTON.fallback
+    if extraTemplate then template = template .. "," .. extraTemplate end
     local button = CreateFrame("Button", nil, parent, template)
     button:SetSize(width, RED_BUTTON.height)
     return button

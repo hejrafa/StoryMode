@@ -21,9 +21,9 @@ local function EnsureTrivialQuestsVisible()
 end
 
 -- On WoW Forever the player decides whether Story Mode marks the map: it
--- adds a waypoint, makes a quest the tracked one or turns on trivial quest
--- tracking only while the world map's Quest Objectives filter is on.
--- Track Quest still watches the quest.
+-- adds a waypoint, makes a quest the tracked one, turns on trivial quest
+-- tracking or opens the map on the quest only while the world map's Quest
+-- Objectives filter is on. Track Quest still watches the quest.
 local function MapPinsWanted()
     if not (SM.Client and SM.Client.isForever) then return true end
     local value = GetCVar and GetCVar("questPOI")
@@ -338,6 +338,61 @@ function SM.SetWaypointForQuest(data, quest)
         OpenStoryMap(startMapID)
     end
     return TrackResult("no_location", qid, nil, false, guidanceQuest)
+end
+
+-- Where Story Mode may not open the world map (SM.MapIsRestricted), the
+-- game can: its /mappin command sets a waypoint, opens the map on its zone
+-- and pings it, all in Blizzard's own code when a macro runs it. A quest
+-- card and its Track Quest button are action buttons that run this macro
+-- after the click has tracked the quest (QuestCard.lua). It's nil where the
+-- map isn't restricted (Story Mode opens it there), without map pins (the
+-- Quest Objectives filter is off), and without a spot a waypoint can go.
+function SM.GetMapPinMacro(result)
+    local loc = type(result) == "table" and result.location
+    if not (loc and loc.mapID and loc.x and loc.y) then return nil end
+    if not (SM.MapIsRestricted() and MapPinsWanted()) then return nil end
+    local command = SLASH_MAPPIN1
+    if type(command) ~= "string" or not (SlashCmdList and SlashCmdList.MAPPIN) then return nil end
+    if not (C_Map and C_Map.CanSetUserWaypointOnMap and C_Map.CanSetUserWaypointOnMap(loc.mapID)) then return nil end
+    return ("%s %d %.2f %.2f"):format(command, loc.mapID, loc.x * 100, loc.y * 100)
+end
+
+-- A quest in the log is followed itself, so the waypoint /mappin set for it
+-- only marks the map while it's open. Once the map has opened and closed
+-- again, it goes, and the waypoint the player had before comes back. One
+-- the player set meanwhile (ctrl-clicking the map) stays.
+local mapPinWatch
+function SM.ClearMapPinAfterMap(result)
+    local loc = type(result) == "table" and result.location
+    if not (loc and C_Map and C_Map.GetUserWaypoint and WorldMapFrame) then return end
+    if mapPinWatch then mapPinWatch:Cancel() end
+    local previous = C_Map.GetUserWaypoint()
+    local opened, waited = false, 0
+    local watch
+    watch = C_Timer.NewTicker(0.25, function()
+        if WorldMapFrame:IsShown() then
+            opened = true
+            return
+        end
+        waited = waited + 1
+        -- The map never opened (the macro didn't run): leave things be.
+        if not opened and waited < 8 then return end
+        watch:Cancel()
+        if mapPinWatch == watch then mapPinWatch = nil end
+        if not opened then return end
+        local current = C_Map.GetUserWaypoint()
+        local pos = current and current.position
+        if not (pos and current.uiMapID == loc.mapID
+            and math.abs(pos.x - loc.x) < 0.001 and math.abs(pos.y - loc.y) < 0.001) then
+            return
+        end
+        if previous and C_Map.SetUserWaypoint then
+            C_Map.SetUserWaypoint(previous)
+        elseif C_Map.ClearUserWaypoint then
+            C_Map.ClearUserWaypoint()
+        end
+    end)
+    mapPinWatch = watch
 end
 
 local function GetZoneName(mapID)

@@ -256,7 +256,8 @@ end
 -- itself, the pins kept its taint, and a later click on one (a shift-click
 -- to untrack, say) was blocked with "StoryMode has been blocked from an
 -- action only available to the Blizzard UI". There Story Mode never opens
--- or draws on the map.
+-- or draws on the map from its own code: a quest card's click has the game
+-- open it instead, through its own /mappin command (SM.GetMapPinMacro).
 function SM.MapIsRestricted()
     return issecretvalue ~= nil
 end

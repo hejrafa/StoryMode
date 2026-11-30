@@ -7,22 +7,78 @@ local C_DIM = SM.UIColors.dim
 
 local QCARD_H = 44 + 8
 
-function SM.ExecuteTrackButton(data, quest)
-    if not data or not quest then return end
-    local result = SM.SetWaypointForQuest(data, quest)
-    SM.PrintTrackResult(result, quest, data)
+-- ── Map buttons ─────────────────────────────────────────────────────────
+-- Where Story Mode may not open the world map itself (SM.MapIsRestricted),
+-- a quest card and its Track Quest button are the game's action buttons
+-- (InsecureActionButtonTemplate), which out of combat run a macro in
+-- Blizzard's own code. Their click script runs first, as PreClick, and
+-- tracks the quest; with the map's Quest Objectives filter on it then hands
+-- the button the game's /mappin command for the quest's spot
+-- (SM.GetMapPinMacro), and the game opens the map there, marked and pinged.
+-- The window closes after that, in PostClick.
+local MAP_BUTTON_TEMPLATE = "InsecureActionButtonTemplate"
+
+local function SetMapMacro(button, macro)
+    button:SetAttribute("type", macro and "macro" or nil)
+    button:SetAttribute("macrotext", macro)
+end
+
+local function CloseStoryWindow()
     local storyFrame = SM.GetStoryModeFrame and SM.GetStoryModeFrame()
     if storyFrame then storyFrame:Hide() end
 end
 
--- WoW Forever hides Lua errors unless scriptErrors is on, so a button that
--- fails there just seems to do nothing. There its errors go to chat too.
-function SM.RunTrackButton(data, quest)
-    if not SM.Client.isForever then
-        SM.ExecuteTrackButton(data, quest)
+-- The template list for a button that may open the map, and whether it can.
+local function MapButtonTemplate(template)
+    if not (SM.MapIsRestricted and SM.MapIsRestricted()) then return template, false end
+    if not (C_XMLUtil and C_XMLUtil.GetTemplateInfo and C_XMLUtil.GetTemplateInfo(MAP_BUTTON_TEMPLATE)) then
+        return template, false
+    end
+    return template and (template .. "," .. MAP_BUTTON_TEMPLATE) or MAP_BUTTON_TEMPLATE, true
+end
+
+local function SetUpMapButton(button)
+    button.opensMap = true
+    -- Act on the mouse button's release, like a plain button, not on its
+    -- press as the game's ActionButtonUseKeyDown option has action buttons do.
+    button:SetAttribute("useOnKeyDown", false)
+    button:SetScript("PostClick", function(self)
+        if not self:GetAttribute("type") then return end
+        SetMapMacro(self, nil)
+        CloseStoryWindow()
+    end)
+end
+
+-- A button's click handler: PreClick on a map button, so the game's own
+-- OnClick runs the macro after it.
+local function SetClickScript(button, handler)
+    button:SetScript(button.opensMap and "PreClick" or "OnClick", handler)
+end
+
+-- Tracks a quest and closes the window. button: the card or Track Quest
+-- button clicked. A map button opens the map on the quest after this (see
+-- Map buttons), and the window closes then.
+function SM.ExecuteTrackButton(data, quest, button)
+    if not data or not quest then return end
+    local result = SM.SetWaypointForQuest(data, quest)
+    SM.PrintTrackResult(result, quest, data)
+    local macro = button and button.opensMap and SM.GetMapPinMacro and SM.GetMapPinMacro(result)
+    if macro then
+        SetMapMacro(button, macro)
+        if result.kind == "supertracked" then SM.ClearMapPinAfterMap(result) end
         return
     end
-    local ok, err = pcall(SM.ExecuteTrackButton, data, quest)
+    CloseStoryWindow()
+end
+
+-- WoW Forever hides Lua errors unless scriptErrors is on, so a button that
+-- fails there just seems to do nothing. There its errors go to chat too.
+function SM.RunTrackButton(data, quest, button)
+    if not SM.Client.isForever then
+        SM.ExecuteTrackButton(data, quest, button)
+        return
+    end
+    local ok, err = pcall(SM.ExecuteTrackButton, data, quest, button)
     if not ok then
         print(L["Addon Prefix"] .. tostring(err))
         geterrorhandler()(err)
@@ -581,7 +637,9 @@ end
 
 local function CreateLegacyQuestCard(parent)
     local SetAtlas = SM.ForeverWindow.SetAtlas
-    local card = CreateFrame("Button", nil, parent)
+    local template, opensMap = MapButtonTemplate(nil)
+    local card = CreateFrame("Button", nil, parent, template)
+    if opensMap then SetUpMapButton(card) end
     card:EnableMouse(true)
     card:SetSize(SM.LegacyQuestCardWidth, SM.LegacyQuestCardHeight)
     card.isLegacyCard = true
@@ -689,14 +747,17 @@ local function CreateLegacyQuestCard(parent)
     card.footer:SetJustifyH("LEFT")
     card.footer:SetWordWrap(false)
     -- The same red button as Add New Friend and the start page's choice.
-    card.trackButton = SM.ForeverWindow.CreateRedButton and SM.ForeverWindow.CreateRedButton(card, 120)
-        or CreateFrame("Button", nil, card, "UIPanelButtonTemplate")
+    local trackOpensMap = select(2, MapButtonTemplate(nil))
+    card.trackButton = SM.ForeverWindow.CreateRedButton
+        and SM.ForeverWindow.CreateRedButton(card, 120, trackOpensMap and MAP_BUTTON_TEMPLATE or nil)
+        or CreateFrame("Button", nil, card, MapButtonTemplate("UIPanelButtonTemplate"))
+    if trackOpensMap then SetUpMapButton(card.trackButton) end
     card.trackButton:SetText(TRACK_QUEST or "Track Quest")
     local trackLabel = card.trackButton:GetFontString()
     card.trackButton:SetSize(math.max(120, (trackLabel and trackLabel:GetStringWidth() or 0) + 40), CARD.footerHeight)
-    card.trackButton:SetScript("OnClick", function(self)
+    SetClickScript(card.trackButton, function(self)
         local owner = self:GetParent()
-        SM.RunTrackButton(owner.storyData, owner.questEntry)
+        SM.RunTrackButton(owner.storyData, owner.questEntry, self)
     end)
     card.footer:Hide()
     card.trackButton:Hide()
@@ -1001,7 +1062,9 @@ function SM.CreateQuestCard(parent)
         SM.AttachQuestCardScripts(card)
         return card
     end
-    local card = CreateFrame("Button", nil, parent, (SM.IsMainlineClient()) and nil or "BackdropTemplate")
+    local template, opensMap = MapButtonTemplate((SM.IsMainlineClient()) and nil or "BackdropTemplate")
+    local card = CreateFrame("Button", nil, parent, template)
+    if opensMap then SetUpMapButton(card) end
     card:EnableMouse(true)
     card:SetHeight(QCARD_H)
     if SM.IsClassicClient() then
@@ -1096,7 +1159,7 @@ function SM.AttachQuestCardScripts(card)
         end
         SMTooltip:Hide()
     end)
-    card:SetScript("OnClick", function(self, button)
+    SetClickScript(card, function(self, button)
         if not self.questEntry or self.undiscovered then return end
 
         local questName = self.tooltipTitle or self.questEntry.name or L["Quest"]
@@ -1123,6 +1186,6 @@ function SM.AttachQuestCardScripts(card)
             return
         end
 
-        SM.ExecuteTrackButton(self.storyData, self.questEntry)
+        SM.ExecuteTrackButton(self.storyData, self.questEntry, self)
     end)
 end
