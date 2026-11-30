@@ -268,7 +268,8 @@ local DATA_INSTANCE_TAGS = {
 }
 -- Where the quest's dungeon or raid is known (Data/Forever/
 -- ForeverQuestInstances.lua: quest ID -> its area), the card names it
--- ("Uldaman") in the client's language instead of saying "Dungeon".
+-- ("Uldaman") in the client's language instead of saying "Dungeon", and
+-- the story list's search finds the quest by it.
 local function GetInstanceName(quest)
     local areas = SM.ForeverQuestInstances
     if not (areas and C_Map and C_Map.GetAreaInfo) then return nil end
@@ -280,6 +281,7 @@ local function GetInstanceName(quest)
     local name = area and C_Map.GetAreaInfo(area)
     return name ~= "" and name or nil
 end
+SM.GetQuestInstanceName = GetInstanceName
 
 local function GetInstanceQuestTag(quest)
     if not quest then return nil end

@@ -27,9 +27,10 @@ end
 -- The Forever window has a search box and a status filter above the list,
 -- as Legacy's challenge list does. The search also finds a story by its zone,
 -- chapters, and the quests the player can see (all of them in Guided mode,
--- the revealed ones in Explorer mode) by title or giver; a story found by a
--- quest opens on that quest's card. The filter shows how many stories each
--- choice holds, and the list says so when nothing matches.
+-- the revealed ones in Explorer mode) by title, giver, or the dungeon or raid
+-- they're done in; a story found by a quest opens on that quest's card. The
+-- filter shows how many stories each choice holds, and the list says so when
+-- nothing matches.
 local STATUS_ALL, STATUS_IN_PROGRESS, STATUS_NOT_STARTED, STATUS_COMPLETE = "all", "inProgress", "notStarted", "complete"
 -- Begun and left, with no quest in the log: no filter of its own, so such a
 -- story shows under All stories only.
@@ -103,6 +104,19 @@ local function QuestTextOf(q)
     return text
 end
 
+-- A quest's words with the dungeon or raid it's done in, as its card names it.
+-- An attunement quest (Onyxia's) leaves its raid out: it isn't done there,
+-- and the search should find the quest that is.
+local placeTextCache = setmetatable({}, { __mode = "k" })
+local function QuestPlaceTextOf(q)
+    local text = placeTextCache[q]
+    if text then return text end
+    local instance = not q.attunement and SM.GetQuestInstanceName and SM.GetQuestInstanceName(q)
+    text = instance and (QuestTextOf(q) .. "\n" .. instance:lower()) or QuestTextOf(q)
+    placeTextCache[q] = text
+    return text
+end
+
 local function HasAllWords(text, words)
     for _, word in ipairs(words) do
         if not text:find(word, 1, true) then return false end
@@ -110,10 +124,25 @@ local function HasAllWords(text, words)
     return true
 end
 
+-- How well a quest answers the search: 1, its title or giver holds every
+-- word; 2, they do with the dungeon or raid it's done in ("deadmines" finds
+-- Destruction in Deadmines before Red Silk Bandanas, a quest in there too);
+-- 3 and 4, the same for the words the story's name, zone and chapters lack
+-- (missing). nil when it doesn't answer it.
+local function QuestMatchRank(q, words, missing)
+    local text = QuestTextOf(q)
+    if HasAllWords(text, words) then return 1 end
+    local placeText = QuestPlaceTextOf(q)
+    if placeText ~= text and HasAllWords(placeText, words) then return 2 end
+    if #missing == 0 then return nil end
+    if HasAllWords(text, missing) then return 3 end
+    if placeText ~= text and HasAllWords(placeText, missing) then return 4 end
+    return nil
+end
+
 -- Whether the search finds a story, and the quest it found there. The
--- story's own name or zone wins; then a quest whose title or giver holds
--- every word (a chapter is often named after its quest); then one that
--- holds the words the story's name, zone and chapters lack. Only quests the
+-- story's own name or zone wins; then the first quest with the best rank
+-- (QuestMatchRank; a chapter is often named after its quest). Only quests the
 -- player can see count: every quest with a card in Guided mode, in Explorer
 -- mode just the ones it has revealed.
 local function SearchStory(data, words)
@@ -129,22 +158,21 @@ local function SearchStory(data, words)
         local nextQuest = SM.FindNextQuest(data)
         nextQuestID = nextQuest and nextQuest.id
     end
-    local partial, partialChapter
+    local best, bestChapter, bestRank
     for chapterIndex, ch in ipairs(SM.GetAllChapters(data)) do
         if not ch.replayable then
             for questIndex, q in ipairs(ch.quests or {}) do
-                local text = QuestTextOf(q)
-                local full = HasAllWords(text, words)
-                if (full or (not partial and #missing > 0 and HasAllWords(text, missing)))
+                local rank = QuestMatchRank(q, words, missing)
+                if rank and (not bestRank or rank < bestRank)
                     and SM.IsQuestForPlayer(q) and not SM.ShouldHideQuest(q)
                     and (not explorer or SM.IsQuestDiscovered(questIndex, ch.quests, nextQuestID)) then
-                    if full then return true, q, chapterIndex end
-                    partial, partialChapter = q, chapterIndex
+                    if rank == 1 then return true, q, chapterIndex end
+                    best, bestChapter, bestRank = q, chapterIndex, rank
                 end
             end
         end
     end
-    if partial then return true, partial, partialChapter end
+    if best then return true, best, bestChapter end
     return #missing == 0
 end
 
