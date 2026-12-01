@@ -197,9 +197,13 @@ function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
         end
     end
 
+    -- A later quest done means this one was passed. An optional side quest
+    -- listed after the main chain says nothing about it, though: turning in
+    -- the Vivian Lagrave breadcrumb marked all of The Warchief's Rescue done.
     for i = questIndex + 1, #chapterQuests do
         local laterQuest = chapterQuests[i]
-        if laterQuest and not laterQuest.parallel and SM.IsQuestForPlayer(laterQuest) and not SM.ShouldHideQuest(laterQuest)
+        if laterQuest and not laterQuest.parallel and not (laterQuest.optional and not q.optional)
+            and SM.IsQuestForPlayer(laterQuest) and not SM.ShouldHideQuest(laterQuest)
             and SM.IsQuestEntryComplete(laterQuest) then
             return true
         end
