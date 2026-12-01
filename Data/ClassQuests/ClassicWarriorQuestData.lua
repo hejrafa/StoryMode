@@ -26,6 +26,8 @@ SM.ClassicWarriorQuestData = {
     chapterIcons = {
         ["Defensive Stance"] = 132341,
         ["Whirlwind Weapon"] = 132408,
+        ["Warrior's Armor"] = "Interface\\Icons\\inv_chest_chain_07",  -- the Brutal Hauberk
+        ["Voodoo Feathers"] = "Interface\\Icons\\inv_helmet_01",  -- the Fury Visor, one of the hero's rewards
     },
 
     npcDisplayIDs = {
@@ -47,6 +49,17 @@ SM.ClassicWarriorQuestData = {
         ["Marshal Haggard"] = 1689,
         ["Mathiel"] = 5083,
         ["Coleman Farthing"] = 3516,
+        -- Added givers' models from the cmangos Classic database.
+        ["Yorus Barleybrew"] = 4944,
+        ["Furen Longbeard"] = 4997,
+        ["Grimand Elmore"] = 4998,
+        ["Klockmort Spannerspan"] = 4999,
+        ["Sorek"] = 1375,
+        ["Ruga Ragetotem"] = 5373,
+        ["Ula'elek"] = 5370,
+        ["Orm Stonehoof"] = 5372,
+        ["Velora Nitely"] = 5235,
+        ["Fallen Hero of the Horde"] = 6775,
     },
 
     chapters = {
@@ -90,6 +103,48 @@ SM.ClassicWarriorQuestData = {
             },
         },
         {
+            -- A suit of armor earned by trial, from smith to smith: Yorus Barleybrew's
+            -- gauntlet and Furen Longbeard's mail for the Alliance (then a second piece
+            -- from a smith of the warrior's own race), Ruga Ragetotem's trial and
+            -- Thun'grim Firegaze's Brutal Armor for the Horde.
+            chapter = "Warrior's Armor",
+            requiredLevel = 20,
+            summaryAlliance = "Your trainer passes on a challenge: Yorus Barleybrew, at the inn in Lakeshire, promises a grand reward to any warrior of the Alliance who can pass his trial.",
+            summaryHorde = "Ruga Ragetotem has a trial for warriors of growing renown. Your trainer sends you to Camp Taurajo in the Barrens to answer it.",
+            recapAlliance = "Yorus Barleybrew runs his trial out of the inn at Lakeshire. First you drink a mug of his family's Barleybrew Scalder. Then you run into the Rethban Caverns, through more gnolls than I'd like, to the first fork and back inside the hour, without dying. I passed, mostly on rage.\n\nThe prize was a shield, and it was in Stormwind, with a shieldsmith named Furen Longbeard who owed Yorus a favor. Furen liked what I'd done, so he offered me mail too, if I fetched the materials. They were hard to find, and Furen admitted he'd figured the chimaeras would eat me, but it was worth it.\n\nFuren learned something making that mail and sent his notes to another smith, and I carried them. That smith wanted to try the trick on a piece of their own, so I fetched for that one too and walked off with a second piece.",
+            recapHorde = "Ruga Ragetotem's trial was a race. Down to the Field of Giants, kill the new bugs crawling around there, and bring back their antennae while they're still twitching. They were still twitching when I got back, so I passed.\n\nThen an orc smith named Thun'grim Firegaze sent for me. Wanted to make me a suit of armor, and handed me a list of what it needed, written with near-blind eyes: smoky iron, azurite, iron bars, phlogiston. Thun'grim made the first piece and sent me round the Horde's best smiths for the rest.\n\nA troll in Sen'jin wanted satyr hooves. A tauren in Thunder Bluff sent me to kill a chimaera matriarch for her horn. An armorsmith in the Undercity wanted Dragonmaw shinbones, the sturdy kind, and told me jokes the whole time. None of them landed, and she knew it.",
+            quests = {
+                { id = 1698, name = "Yorus Barleybrew", npc = "Wu Shen", faction = "Alliance", mapID = 1453, x = 0.7880, y = 0.4540, location = "Wu Shen, Stormwind" },
+                { id = 1699, name = "The Rethban Gauntlet", npc = "Yorus Barleybrew", faction = "Alliance", mapID = 1433, x = 0.2660, y = 0.4440, location = "Yorus Barleybrew, Redridge Mountains" },
+                { id = 1702, name = "The Shieldsmith", npc = "Yorus Barleybrew", faction = "Alliance", mapID = 1433, x = 0.2660, y = 0.4440, location = "Yorus Barleybrew, Redridge Mountains" },
+                { id = 1701, name = "Fire Hardened Mail", npc = "Furen Longbeard", faction = "Alliance", mapID = 1453, x = 0.5740, y = 0.1660, location = "Furen Longbeard, Stormwind" },
+                { id = 1782, name = "Furen's Armor", npc = "Furen Longbeard", faction = "Alliance", mapID = 1453, x = 0.5740, y = 0.1660, location = "Furen Longbeard, Stormwind" },
+                { id = 1700, name = "Grimand Elmore", npc = "Furen Longbeard", race = "Human", faction = "Alliance", mapID = 1453, x = 0.5740, y = 0.1660, location = "Furen Longbeard, Stormwind" },
+                { id = 1705, name = "Burning Blood", npc = "Grimand Elmore", race = "Human", faction = "Alliance", mapID = 1453, x = 0.5160, y = 0.1220, location = "Grimand Elmore, Stormwind" },
+                { id = 1706, name = "Grimand's Armor", npc = "Grimand Elmore", race = "Human", faction = "Alliance", mapID = 1453, x = 0.5160, y = 0.1220, location = "Grimand Elmore, Stormwind" },
+                { id = 1704, name = "Klockmort Spannerspan", npc = "Furen Longbeard", race = { "Dwarf", "Gnome" }, faction = "Alliance", mapID = 1453, x = 0.5740, y = 0.1660, location = "Furen Longbeard, Stormwind" },
+                { id = 1708, name = "Iron Coral", npc = "Klockmort Spannerspan", race = { "Dwarf", "Gnome" }, faction = "Alliance", mapID = 1455, x = 0.6800, y = 0.4680, location = "Klockmort Spannerspan, Ironforge" },
+                { id = 1709, name = "Klockmort's Creation", npc = "Klockmort Spannerspan", race = { "Dwarf", "Gnome" }, faction = "Alliance", mapID = 1455, x = 0.6800, y = 0.4680, location = "Klockmort Spannerspan, Ironforge" },
+                { id = 1703, name = "Mathiel", npc = "Furen Longbeard", race = "NightElf", faction = "Alliance", mapID = 1453, x = 0.5740, y = 0.1660, location = "Furen Longbeard, Stormwind" },
+                { id = 1710, name = "Sunscorched Shells", npc = "Mathiel", race = "NightElf", faction = "Alliance", mapID = 1457, x = 0.5920, y = 0.4540, location = "Mathiel, Darnassus" },
+                { id = 1711, name = "Mathiel's Armor", npc = "Mathiel", race = "NightElf", faction = "Alliance", mapID = 1457, x = 0.5920, y = 0.4540, location = "Mathiel, Darnassus" },
+                { id = 1823, name = "Speak with Ruga", npc = "Sorek", faction = "Horde", mapID = 1454, x = 0.7980, y = 0.3260, location = "Sorek, Orgrimmar" },
+                { id = 1824, name = "Trial at the Field of Giants", npc = "Ruga Ragetotem", faction = "Horde", mapID = 1413, x = 0.4460, y = 0.5940, location = "Ruga Ragetotem, The Barrens" },
+                { id = 1825, name = "Speak with Thun'grim", npc = "Ruga Ragetotem", faction = "Horde", mapID = 1413, x = 0.4460, y = 0.5940, location = "Ruga Ragetotem, The Barrens" },
+                { id = 1838, name = "Brutal Armor", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+                { id = 1839, name = "Ula'elek and the Brutal Gauntlets", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+                { id = 1842, name = "Satyr Hooves", npc = "Ula'elek", faction = "Horde", mapID = 1411, x = 0.5620, y = 0.7440, location = "Ula'elek, Durotar" },
+                { id = 1843, name = "Brutal Gauntlets", npc = "Ula'elek", faction = "Horde", mapID = 1411, x = 0.5620, y = 0.7440, location = "Ula'elek, Durotar" },
+                { id = 1840, name = "Orm Stonehoof and the Brutal Helm", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+                { id = 1844, name = "Chimaeric Horn", npc = "Orm Stonehoof", faction = "Horde", mapID = 1456, x = 0.3880, y = 0.5660, location = "Orm Stonehoof, Thunder Bluff" },
+                { id = 1845, name = "Brutal Helm", npc = "Orm Stonehoof", faction = "Horde", mapID = 1456, x = 0.3880, y = 0.5660, location = "Orm Stonehoof, Thunder Bluff" },
+                { id = 1841, name = "Velora Nitely and the Brutal Legguards", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+                { id = 1846, name = "Dragonmaw Shinbones", npc = "Velora Nitely", faction = "Horde", mapID = 1458, x = 0.6240, y = 0.3920, location = "Velora Nitely, Undercity" },
+                { id = 1847, name = "Brutal Legguards", npc = "Velora Nitely", faction = "Horde", mapID = 1458, x = 0.6240, y = 0.3920, location = "Velora Nitely, Undercity" },
+                { id = 1848, name = "Brutal Hauberk", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+            },
+        },
+        {
             chapter = "Whirlwind Weapon",
             requiredLevel = 30,
             -- WoW Forever's Legacy challenges for the level reached along the way
@@ -109,6 +164,22 @@ SM.ClassicWarriorQuestData = {
                 { id = 1714, name = "Essence of the Exile", npc = "Bath'rah's Cauldron", mapID = 25, x = 0.7826, y = 0.0689, location = "Bath'rah's Cauldron, Alterac Mountains" },
                 { id = 1713, name = "The Summoning", npc = "Bath'rah the Windwatcher", mapID = 25, x = 0.8050, y = 0.6692, location = "Bath'rah the Windwatcher, Ravenholdt Manor, Hillsbrad Foothills" },
                 { id = 1792, name = "Whirlwind Weapon", npc = "Bath'rah the Windwatcher", mapID = 25, x = 0.8050, y = 0.6692, location = "Bath'rah the Windwatcher, Ravenholdt Manor, Hillsbrad Foothills" },
+            },
+        },
+        {
+            -- The warrior's Sunken Temple quest: a dead hero of the Horde at the edge
+            -- of the Blasted Lands, given by any city's warrior trainer (Wu Shen and
+            -- Sorek shown).
+            chapter = "Voodoo Feathers",
+            requiredLevel = 50,
+            summary = "Your trainer has heard of a troubled spirit at the entrance to the Blasted Lands, once a great hero of the Horde. A warrior's honor outlives the body, and it would serve you well to speak with this one.",
+            recap = "There's a ghost at the edge of the Blasted Lands, once a hero of the Horde, and it hurts. The ghost wished I could just strike it down and be done, but it's not that simple.\n\nFirst it had to see if I could hit hard. Rexxar used to test his blades on helboars, so I killed seven of them. Then the Shadowsworn, whose rituals hurt it even dead. I hurt them back, plenty.\n\nThe last job took me down into the Sunken Temple after six troll guardians and their magic feathers. The feathers gave the ghost a body again for a moment, long enough to hand me the weapons and armor it wore in life. Said it could feel cold steel again. I'd call that a fair trade.",
+            quests = {
+                { id = 8417, name = "A Troubled Spirit", npc = "Wu Shen", faction = "Alliance", mapID = 1453, x = 0.7880, y = 0.4540, location = "Wu Shen, Stormwind" },
+                { id = 8417, name = "A Troubled Spirit", npc = "Sorek", faction = "Horde", mapID = 1454, x = 0.7980, y = 0.3260, location = "Sorek, Orgrimmar" },
+                { id = 8423, name = "Warrior Kinship", npc = "Fallen Hero of the Horde", mapID = 1435, x = 0.3420, y = 0.6600, location = "Fallen Hero of the Horde, Swamp of Sorrows" },
+                { id = 8424, name = "War on the Shadowsworn", npc = "Fallen Hero of the Horde", mapID = 1435, x = 0.3420, y = 0.6600, location = "Fallen Hero of the Horde, Swamp of Sorrows" },
+                { id = 8425, name = "Voodoo Feathers", npc = "Fallen Hero of the Horde", instance = "dungeon", mapID = 1435, x = 0.3420, y = 0.6600, location = "Fallen Hero of the Horde, Swamp of Sorrows" },
             },
         },
     },
