@@ -24,7 +24,8 @@ if (headerIndex < 0) {
 const nextHeaderIndex = changelog.indexOf("\n## ", headerIndex + header.length);
 const sectionEnd = nextHeaderIndex >= 0 ? nextHeaderIndex : changelog.length;
 const section = changelog.slice(headerIndex, sectionEnd).trimEnd() + "\n";
-const outPath = path.join(root, outFile);
+// resolve, not join: an absolute outFile stays where it points.
+const outPath = path.resolve(root, outFile);
 
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, section);
