@@ -25,7 +25,7 @@ local function GenderTokens(text)
     end))
 end
 
--- As JournalTab.lua's SpeechText.
+-- As ReadAloud.lua's SpeechText.
 local function SpeechText(text)
     text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
     text = text:gsub("|T.-|t", ""):gsub("|A.-|a", ""):gsub("|H.-|h(.-)|h", "%1")

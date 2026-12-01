@@ -116,6 +116,7 @@ Code\UI\FactionCards.lua
 Code\UI\QuestCard.lua
 Code\UI\LeftContextPanel.lua
 Code\UI\StoryTab.lua
+Code\UI\ReadAloud.lua
 Code\UI\JournalTab.lua
 Code\UI\ScarletTab.lua
 Code\UI\ProgressTab.lua

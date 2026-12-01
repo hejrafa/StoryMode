@@ -171,6 +171,7 @@ Restart WoW or run `/reload`, then open Story Mode with `/sm`.
 - `Code/Core/Registry.lua` owns story registration, category assignment, and character/client filtering.
 - `Code/Core/Tracking.lua` owns quest tracking, map guidance, and ping behavior.
 - `Code/UI/` contains focused UI modules such as the story list, tooltip, minimap button, banners, and loading-screen browser.
+- `Code/UI/JournalTab.lua` lays out the journal; `Code/UI/ReadAloud.lua` reads it aloud (text to speech and a voice pack's recordings) and owns the speakers and their settings.
 - `Data/` contains questline datasets grouped by story type.
 - `Locales/` contains English source strings and supported locale overrides.
 - `Art/` contains addon-owned icons, hero art, masks, and UI assets.
