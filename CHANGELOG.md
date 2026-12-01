@@ -1,5 +1,50 @@
 # Changelog
 
+## 2.2.0
+
+### Narration
+- The Journal can play recorded narration. A voice pack, an addon of its own, brings recordings of the Journal's lines, and a line without one is read with text to speech as before
+- The Journal's reading has two sections: Narration, a voice pack's recordings, and Text to speech, the computer's voice. Each has its own Voice, Volume, Turn other sounds down and Stop on leaving, on WoW Forever's start page and in the speaker's right-click menu. Without a voice pack, Text to speech is the only section
+- Voice picks whose recordings read the Journal: your character's, or any voice an installed pack has
+- Volume sets how loud the Journal is read. Turn other sounds down fades the music, ambience and sound effects down while it reads and back up after. Stop on leaving ends the reading when you leave the Journal
+- A reading holds while another addon, such as Spoken, mutes the game's dialog sound, and picks up again after
+- On WoW Forever the start page letter is your character's first Journal entry, with a speaker to read it aloud, and a second letter waits for the day every story is done. A reading that turns the Journal's page plays the spellbook's page-turn sound
+
+### Class stories
+- Every class story now follows its class quests from the first trainer to the Sunken Temple
+- Benediction (priest) starts with each race's first robe and own prayers, adds Blood of Morphaz, and now shows on WoW Forever
+- Tabetha's Lessons (mage) opens with each race's first errand and adds both factions' robe chains, Celestial Power and Destroy Morphaz
+- The Binding (warlock) adds the Imp, Love's Gift (the Orc succubus), The Orb of Soran'ruk, A Noble Brew, the Enchanted Gold Bloodrobe, The Orb of Orahil, Inferno, Trolls of a Feather and the Ritual of Doom
+- Honor Among Thieves, the rogue story that was The Road to Ravenholdt, opens with each race's first jobs and adds Pick Lock and The Azure Key
+- The Warrior's Trials adds Warrior's Armor and Voodoo Feathers, and The Tome of Valor adds The Tome of Divinity, The Tome of Nobility and Forging the Mightstone
+- The Hunter's Path adds The Green Drake and each race's first trainer quest, The Cenarion Path adds A Better Ingredient, and Call of the Elements adds the Horde's Death Knight Darkreaver
+- A chapter for another race, class or faction no longer shows as 0 / 0 quests, and where several trainers give the same quest, you see your own
+
+### Stories
+- The Hakkari Trail shows the Mallet of Zul'Farrak, which rings Gahz'rilla's gong: take the Sacred Mallet from Qiaga the Keeper and use it atop Jintha'Alor
+- Tracking a quest you're already on says what's left to do, or that it's ready to turn in
+- Another story, or the start page, opens at the top instead of where the last page was scrolled
+
+### WoW Forever
+- Begin Story, Continue Story, quest cards and Track Quest open the world map on the quest when the map's Quest Objectives filter is on. A quest you're on opens with its objectives, as a click in the objective tracker does
+- The class and profession stories show their Legacy challenges for level and skill, and The Drakefire Amulet ends with Conqueror of the Lair
+- The story search also finds stories by the dungeon or raid their quests are done in, such as Stratholme
+- A profession specialization you took stays shown: The Three Arts no longer shows 0 / 0 quests for a tribal leatherworker
+- The class stories' cards show their new level ranges
+- A place shown on its own starts with a capital letter, and a step that is an item shows the item's icon
+
+### Fixes
+- STORY COMPLETE and CHAPTER COMPLETE show even when the game is slow to mark your last quest done
+- Combat can no longer block Story Mode's window with "Interface action failed because of an AddOn"
+- On Classic Era and Burning Crusade Classic, The Binding sends Alliance warlocks to Gakin the Darkbinder for Seeking Strahad, as the game does
+- WoW Forever's quest text shows its line breaks instead of a backslash and an n
+
+### Localization
+- All new text is in every client language, with the game's own names for quests, people, places and items
+
+### Maintenance
+- Bumped addon metadata to `2.2.0`
+
 ## 2.1.1
 
 ### Stories
