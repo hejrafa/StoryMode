@@ -25,6 +25,7 @@ SM.ClassicHunterQuestData = {
     chapterIcons = {
         ["Taming the Beast"] = 132164,
         ["Rhok'delar"] = 135489,
+        ["The Green Drake"] = "Interface\\Icons\\inv_spear_02",  -- the Hunting Spear, one of Ogtinc's gifts
     },
 
     npcDisplayIDs = {
@@ -42,6 +43,13 @@ SM.ClassicHunterQuestData = {
         ["Vartrus the Ancient"] = 14567,
         ["Stoma the Ancient"] = 14567,
         ["Hastat the Ancient"] = 14567,
+        -- Added givers' models from the cmangos Classic database.
+        ["Lanka Farshot"] = 3810,
+        ["Ayanna Everstride"] = 1723,
+        ["Regnus Thundergranite"] = 3073,
+        ["Olmin Burningbeard"] = 3072,
+        ["Xor'juul"] = 4239,
+        ["Ogtinc"] = 1012,
     },
 
     chapters = {
@@ -57,6 +65,10 @@ SM.ClassicHunterQuestData = {
             summary = "Your trainer says a hunter shouldn't hunt alone, and knows who has a taming rod for you. There are beasts to try it on, and none of them asked to be tamed. Whether any of them follows you home is up to you.",
             recap = "Every hunter starts the same way. Your trainer hands you a rod, points at something with teeth and tells you to go and make friends.\n\nThe Taming Rod does half the talking. You get close, you hold steady, and if you've got it right the beast stops trying to eat you and starts following you about instead. Then you work together a while, so you both learn the job. I did that three times, with three different beasts, and handed the rod back each time with all my fingers.\n\nAfter that I was sent to a proper trainer to learn how to keep a beast of my own. I've had a partner at my side ever since. Finds the trail, takes the first bite, holds them still while I shoot. I get paid. It gets fed. Best bargain either of us ever made.",
             quests = {
+                { id = 6066, name = "The Hunter's Path", npc = "Lanka Farshot", race = "Tauren", faction = "Horde", optional = true, mapID = 1412, x = 0.4420, y = 0.7580, location = "Lanka Farshot, Mulgore" },
+                { id = 6070, name = "The Hunter's Path", npc = "Sian'dur", race = { "Orc", "Troll" }, faction = "Horde", optional = true, mapID = 1454, x = 0.6740, y = 0.1840, location = "Sian'dur, Orgrimmar" },
+                { id = 6072, name = "The Hunter's Path", npc = "Ayanna Everstride", race = "NightElf", faction = "Alliance", optional = true, mapID = 1438, x = 0.5860, y = 0.4040, location = "Ayanna Everstride, Teldrassil" },
+                { id = 6075, name = "The Hunter's Path", npc = "Regnus Thundergranite", race = "Dwarf", faction = "Alliance", optional = true, mapID = 1455, x = 0.6980, y = 0.8340, location = "Regnus Thundergranite, Ironforge" },
                 { id = 94792, name = "Taming the Beast", npc = "Josephine Carson", race = "Human", faction = "Alliance", location = "Josephine Carson, Elwynn Forest", gameVersions = { forever = true } },
                 { id = 94863, name = "Taming the Beast", npc = "Josephine Carson", race = "Human", faction = "Alliance", location = "Josephine Carson, Elwynn Forest", gameVersions = { forever = true } },
                 { id = 94864, name = "Taming the Beast", npc = "Josephine Carson", race = "Human", faction = "Alliance", location = "Josephine Carson, Elwynn Forest", gameVersions = { forever = true } },
@@ -90,6 +102,22 @@ SM.ClassicHunterQuestData = {
             },
         },
         {
+            -- The hunter's Sunken Temple quest: Ogtinc's hunter's charm. Any city's
+            -- hunter trainer passes on the call (Olmin Burningbeard and Xor'juul
+            -- shown).
+            chapter = "The Green Drake",
+            requiredLevel = 50,
+            summary = "Ogtinc, a furbolg hunter who left his tribe to aid the Cenarion Circle, has sent out a call for seasoned hunters. Your trainer says you'll find him atop the cliffs of Azshara, northeast of the Ruins of Eldarath.",
+            recap = "Ogtinc is a furbolg who doesn't hunt anymore, only teaches, up on a cliff in Azshara. The lesson was a hunter's charm, trophies from three hunts, and Ogtinc would keep the charm and give me something else for it.\n\nFirst, a pair of perfect courser antlers. Most coursers chip their points goring whatever bothers them, so it took patience and a sharp eye, and my pet did most of the chasing. Then wavethrasher scales off the coast, which is a fight that gets much harder once they're back in the water.\n\nThe last was Morphaz, the green drake deep in the Sunken Temple. Ogtinc said not to go alone, that the tooth stands for what a hunter finds in good company. I didn't go alone, and I brought back the tooth. Ogtinc gave me a gift from the old days in return.",
+            quests = {
+                { id = 8151, name = "The Hunter's Charm", npc = "Olmin Burningbeard", faction = "Alliance", mapID = 1455, x = 0.7000, y = 0.8460, location = "Olmin Burningbeard, Ironforge" },
+                { id = 8151, name = "The Hunter's Charm", npc = "Xor'juul", faction = "Horde", mapID = 1454, x = 0.6700, y = 0.1920, location = "Xor'juul, Orgrimmar" },
+                { id = 8153, name = "Courser Antlers", npc = "Ogtinc", mapID = 1447, x = 0.4240, y = 0.4260, location = "Ogtinc, Azshara" },
+                { id = 8231, name = "Wavethrashing", npc = "Ogtinc", mapID = 1447, x = 0.4240, y = 0.4260, location = "Ogtinc, Azshara" },
+                { id = 8232, name = "The Green Drake", npc = "Ogtinc", instance = "dungeon", mapID = 1447, x = 0.4240, y = 0.4260, location = "Ogtinc, Azshara" },
+            },
+        },
+        {
             chapter = "Rhok'delar",
             requiredLevel = 60,
             -- WoW Forever's Legacy challenges for the level reached along the way
@@ -101,6 +129,7 @@ SM.ClassicHunterQuestData = {
             recap = "Out of Molten Core, if you're lucky, comes a leaf. Ancient Petrified Leaf. Looks like nothing. Its owner turned out to be Vartrus, an ancient up in Felwood, and Vartrus wanted four demons dead.\n\nThey weren't hard to kill. They were hard to find, because they were living among ordinary folk under friendly names. Artorius the Amiable, for one. Very amiable. Less so after the first arrow.\n\nIt had to be done alone, the ancients said. My pet and I agreed the pet didn't count. The pet did most of the tracking, so that seemed only fair.\n\nThe other two ancients wanted sinew from a grown black dragon and a grown blue one. Neither dragon was in a giving mood. What I got for it all was Rhok'delar, the longbow of the Ancient Keepers. My pet still hasn't forgiven me for not getting one too.",
             quests = {
                 { id = 7632, name = "The Ancient Leaf", npc = "Ancient Petrified Leaf", mapID = 77, x = 0.4800, y = 0.2400, location = "Irontree Woods, Felwood" },
+                { id = 7633, name = "An Introduction", npc = "Vartrus the Ancient", mapID = 1448, x = 0.4880, y = 0.2420, location = "Vartrus the Ancient, Felwood", gameVersions = { classicEra = true, tbc = true, forever = false } },
                 { id = 7636, name = "Stave of the Ancients", foreverOptional = true, npc = "Vartrus the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Vartrus the Ancient, Irontree Woods, Felwood" },
                 { id = 7635, name = "A Proper String", foreverOptional = true, npc = "Stoma the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Stoma the Ancient, Irontree Woods, Felwood" },
                 { id = 7634, name = "Ancient Sinew Wrapped Lamina", foreverOptional = true, npc = "Hastat the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Hastat the Ancient, Irontree Woods, Felwood" },
