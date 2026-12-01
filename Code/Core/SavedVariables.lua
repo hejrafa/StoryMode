@@ -67,6 +67,13 @@ function SM.ApplySavedVariableDefaults()
     end
     -- Voices had an Off choice; Narration turns the recordings off now.
     StoryModeDB.journalRecordedVoicesOff = nil
+    -- Narration was one switch for the whole reading. Narration (the
+    -- recordings) and Text to speech each have their own now: off, it
+    -- turns both off.
+    if StoryModeDB.journalReadAloudOff then
+        StoryModeDB.journalNarrationOff, StoryModeDB.journalTextToSpeechOff = true, true
+        StoryModeDB.journalReadAloudOff = nil
+    end
 end
 
 function SM.IsLoreChapterViewed(storylineTitle, chapterName)

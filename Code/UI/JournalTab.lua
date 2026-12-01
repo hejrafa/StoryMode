@@ -56,9 +56,9 @@ end
 -- text-to-speech: a system voice of the character's sex that speaks the
 -- client's language, or the one picked from the speaker's right-click menu.
 -- The speaker beside a chapter title reads from that chapter to the end of
--- the journal, a paragraph at a time; clicking it again stops. A line with a
--- recording in the character's voice (a voice pack, Code/Core/VoicePacks.lua)
--- plays that instead.
+-- the journal, a paragraph at a time; clicking it again stops. With a voice
+-- pack (Code/Core/VoicePacks.lua) and its Narration on, a line with a
+-- recording in the narrator's voice plays that instead.
 
 local Voice = CreateFrame("Frame")
 Voice.serial = 0
@@ -165,12 +165,42 @@ local function SettingsVoiceID(kind)
     return C_TTSSettings.GetVoiceOptionID and C_TTSSettings.GetVoiceOptionID(id)
 end
 
--- Volume: how loud the journal is read, 10% to 100%, whatever the game's
--- own volumes are set to (only its Master volume still applies).
+-- The journal is read two ways, each with a section of its own in the
+-- settings and the speaker's menu, with the same options: Narration, the
+-- recordings of an installed voice pack (only there with one), and Text to
+-- speech, the computer's voice. Each has its own switch, Voice, Volume,
+-- Turn other sounds down and Stop on leaving. A reading with any recording
+-- in it follows Narration's Turn other sounds down and Stop on leaving;
+-- the lines text to speech reads in it keep its own voice and volume.
+local NARRATION, SPEECH = "narration", "speech"
+SM.JOURNAL_NARRATION, SM.JOURNAL_SPEECH = NARRATION, SPEECH
+
+-- Each section's saved settings, kept as StoryModeDB.<key>. Text to speech
+-- keeps the keys the journal's single set of settings had.
+local SECTION_KEYS = {
+    [NARRATION] = { off = "journalNarrationOff", volume = "journalNarrationVolume",
+        keepOthers = "journalNarrationKeepOtherSounds", keepReading = "journalNarrationKeepReading" },
+    [SPEECH] = { off = "journalTextToSpeechOff", volume = "journalVolume",
+        keepOthers = "journalKeepOtherSounds", keepReading = "journalKeepReading" },
+}
+
+local function Saved(section, field)
+    local keys = SECTION_KEYS[section] or SECTION_KEYS[SPEECH]
+    return StoryModeDB and StoryModeDB[keys[field]]
+end
+
+local function SetSaved(section, field, value)
+    local keys = SECTION_KEYS[section] or SECTION_KEYS[SPEECH]
+    StoryModeDB = StoryModeDB or {}
+    StoryModeDB[keys[field]] = value
+end
+
+-- Volume: how loud the section reads, 10% to 100%, whatever the game's own
+-- volumes are set to (only its Master volume still applies).
 local VOLUME_STEPS = { 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1 }
 
-function SM.GetJournalVolume()
-    local volume = StoryModeDB and tonumber(StoryModeDB.journalVolume)
+function SM.GetJournalVolume(section)
+    local volume = tonumber(Saved(section, "volume"))
     for _, step in ipairs(VOLUME_STEPS) do
         if volume == step then return step end
     end
@@ -185,53 +215,57 @@ function SM.GetJournalVolumeChoices()
     return choices
 end
 
--- Narration: the journal's speakers, on unless the player turned them off
--- (the Forever start page's switch, which its options sit under). Off, a
--- reading stops and the speakers go away.
-function SM.GetJournalReadAloud()
-    return not (StoryModeDB and StoryModeDB.journalReadAloudOff)
+-- Narration: the voice pack's recordings, on unless the player turned them
+-- off. Off, a recording playing stops, and the journal reads with text to
+-- speech alone.
+function SM.GetJournalNarration()
+    return not Saved(NARRATION, "off")
 end
 
-function SM.SetJournalReadAloud(on)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalReadAloudOff = not on or nil
-    if not on then Voice:Stop() end
+function SM.SetJournalNarration(on)
+    SetSaved(NARRATION, "off", not on or nil)
+    if not on and Voice.sound then Voice:Stop() end
 end
 
--- Accessibility voice: the computer's text to speech, which reads the
--- lines that have no recording. On unless the player turned it off; off,
--- only recordings play, and a line it was reading stops.
+-- Text to speech: the computer's voice, for everyone, and with Narration on
+-- for the lines that have no recording. On unless the player turned it off;
+-- off, a line it was reading stops.
 function SM.GetJournalTextToSpeech()
-    return not (StoryModeDB and StoryModeDB.journalTextToSpeechOff)
+    return not Saved(SPEECH, "off")
 end
 
 function SM.SetJournalTextToSpeech(on)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalTextToSpeechOff = not on or nil
+    SetSaved(SPEECH, "off", not on or nil)
     if not on and Voice.speaking then Voice:Stop() end
 end
 
 -- Stop on leaving: the reading stops when the player leaves the journal
 -- (another tab or story, or closing the window), unless turned off.
-function SM.GetJournalStopOnLeaving()
-    return not (StoryModeDB and StoryModeDB.journalKeepReading)
+function SM.GetJournalStopOnLeaving(section)
+    return not Saved(section, "keepReading")
 end
 
-function SM.SetJournalStopOnLeaving(on)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalKeepReading = not on or nil
+function SM.SetJournalStopOnLeaving(section, on)
+    SetSaved(section, "keepReading", not on or nil)
+end
+
+-- Whether the reading going on now stops on leaving, by its section's
+-- setting.
+local function StopsOnLeaving()
+    return SM.GetJournalStopOnLeaving(Voice.section or SPEECH)
 end
 
 local function SpeechRateAndVolume()
     local rate = C_TTSSettings.GetSpeechRate and C_TTSSettings.GetSpeechRate() or 0
-    return rate, math.floor(100 * SM.GetJournalVolume() + 0.5)
+    return rate, math.floor(100 * SM.GetJournalVolume(SPEECH) + 0.5)
 end
 
 -- Volumes the reading sets, each a game setting the client saves: the
--- Dialog channel to the journal's Volume while recordings play (they play
+-- Dialog channel to Narration's Volume while recordings play (they play
 -- there, and a sound file has no volume of its own), up or down from the
 -- player's own level, and with Turn other sounds down the music, ambience
--- and sound effects turned down to Spoken's levels for the whole reading.
+-- and sound effects turned down to Spoken's levels for the whole reading
+-- (the reading's section's Turn other sounds down).
 -- Those fade, down as the reading starts and back up when it ends; a
 -- reading that starts while they fade back up turns them round. Each value
 -- is written down before it is changed and put back when the reading ends,
@@ -356,26 +390,25 @@ local function RestoreVolumes(fade)
 end
 
 local function SetDialogVolume()
-    HoldVolume(DIALOG_VOLUME, SM.GetJournalVolume())
+    HoldVolume(DIALOG_VOLUME, SM.GetJournalVolume(NARRATION))
 end
 
 -- Turn other sounds down: on unless the player turned it off.
-function SM.GetJournalLowerOthers()
-    return not (StoryModeDB and StoryModeDB.journalKeepOtherSounds)
+function SM.GetJournalLowerOthers(section)
+    return not Saved(section, "keepOthers")
 end
 
 local function LowerOtherSounds()
-    if not SM.GetJournalLowerOthers() then return end
+    if not SM.GetJournalLowerOthers(Voice.section or SPEECH) then return end
     for cvar, share in pairs(OTHER_SOUNDS) do
         HoldVolume(cvar, function(original) return original * share end, FADE_DOWN)
     end
 end
 
-function SM.SetJournalLowerOthers(on)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalKeepOtherSounds = not on or nil
-    -- A reading now follows at once.
-    if not Voice.segments then return end
+function SM.SetJournalLowerOthers(section, on)
+    SetSaved(section, "keepOthers", not on or nil)
+    -- A reading of that section now follows at once.
+    if not Voice.segments or (Voice.section or SPEECH) ~= section then return end
     if on then
         LowerOtherSounds()
     else
@@ -403,11 +436,11 @@ volumeEvents:SetScript("OnEvent", function(_, event)
     if StoryModeDB then StoryModeDB.loweredVolumes, StoryModeDB.loweredDialogVolume = nil, nil end
 end)
 
-function SM.SetJournalVolume(volume)
-    StoryModeDB = StoryModeDB or {}
-    StoryModeDB.journalVolume = volume ~= 1 and volume or nil
-    -- A recording playing now takes the new volume.
-    if lowered[DIALOG_VOLUME] or Voice.sound then
+function SM.SetJournalVolume(section, volume)
+    SetSaved(section, "volume", volume ~= 1 and volume or nil)
+    -- A recording playing now takes Narration's new volume (text to speech
+    -- takes its own from the next line).
+    if section == NARRATION and (lowered[DIALOG_VOLUME] or Voice.sound) then
         RestoreVolume(DIALOG_VOLUME)
         if Voice.sound then SetDialogVolume() end
     end
@@ -465,9 +498,16 @@ local function DialogChannelOn()
     return tonumber(GetCVar("Sound_EnableAllSound")) ~= 0 and tonumber(GetCVar("Sound_EnableDialog")) ~= 0
 end
 
--- Whether the accessibility voice reads the lines without a recording.
+-- Whether Text to speech reads: everything, or with Narration the lines
+-- without a recording.
 local function CanSpeakText()
     return SM.CanReadJournalAloud() and SM.GetJournalTextToSpeech()
+end
+
+-- Whether Narration plays recordings: a voice pack is installed and
+-- Narration is on.
+local function CanPlayRecordings()
+    return SM.HasVoicePacks() and SM.GetJournalNarration()
 end
 
 local function ShowSpeakerLines(button, shown)
@@ -505,7 +545,7 @@ function Voice:Finish()
     self.serial = self.serial + 1
     self.segments, self.pos, self.data, self.chapter = nil, nil, nil, nil
     self.speaking, self.utterance, self.utterance2 = nil, nil, nil
-    self.sound, self.dialogWasOn = nil, nil
+    self.sound, self.dialogWasOn, self.section = nil, nil, nil
     RestoreVolumes(true)
     self:UnregisterAllEvents()
     Voice.UpdateButtons()
@@ -615,10 +655,10 @@ local function SplitParagraphs(text)
     return paragraphs
 end
 
--- Whether a journal entry ({ title, recap }) has a recording in the
--- character's voice, for its title or any of its lines.
+-- Whether a journal entry ({ title, recap }) has a recording Narration
+-- plays, in the narrator's voice, for its title or any of its lines.
 local function EntryHasRecording(item)
-    if not item then return false end
+    if not item or not CanPlayRecordings() then return false end
     if SM.GetVoiceClip(SpeechText(item.title or "")) then return true end
     for _, paragraph in ipairs(SplitParagraphs(item.recap or "")) do
         for line in paragraph:gmatch("[^\n]+") do
@@ -628,10 +668,10 @@ local function EntryHasRecording(item)
     return false
 end
 
--- Whether an entry gets a speaker: Narration on, and something to read it
--- with, the accessibility voice or a recording of one of its lines.
+-- Whether an entry gets a speaker: Text to speech is on, or Narration has
+-- a recording of one of its lines.
 local function EntryCanBeRead(item)
-    return SM.GetJournalReadAloud() and (CanSpeakText() or EntryHasRecording(item))
+    return CanSpeakText() or EntryHasRecording(item)
 end
 
 -- shown: the journal's entries in order ({ chapter, title, recap }). Each
@@ -655,13 +695,13 @@ function Voice:Play(data, shown, index)
         end
     end
     if #segments == 0 then return end
-    -- Lines recorded in the character's voice play their recording. Once any
-    -- line has one, a chapter title without one is left out rather than read
-    -- in a second voice. With the accessibility voice off, only recordings
-    -- play.
-    local recorded = false
+    -- With Narration on, lines recorded in the narrator's voice play their
+    -- recording. Once any line has one, a chapter title without one is left
+    -- out rather than read in a second voice. With Text to speech off, only
+    -- recordings play.
+    local recordings, recorded = CanPlayRecordings(), false
     for _, segment in ipairs(segments) do
-        segment.clip = SM.GetVoiceClip(segment.text)
+        segment.clip = recordings and SM.GetVoiceClip(segment.text) or nil
         recorded = recorded or segment.clip ~= nil
     end
     local speak = CanSpeakText()
@@ -676,6 +716,9 @@ function Voice:Play(data, shown, index)
     local wasSpeaking = self.speaking or self.sound
     self:Stop()
     self.segments, self.pos, self.data = segments, 1, data
+    -- A reading with recordings is Narration's, for its Turn other sounds
+    -- down and Stop on leaving.
+    self.section = recorded and NARRATION or SPEECH
     self.dialogWasOn = DialogChannelOn()
     LowerOtherSounds()
     self.chapter = segments[1].chapter
@@ -762,54 +805,63 @@ function SM.SetJournalVoice(name)
     ChooseVoice(CharacterSex(), name or nil)
 end
 
+-- A section's Voice as the settings take it: its choices ({ value, text }),
+-- the one chosen, and a setter. Narration's are the voice pack's voices
+-- (Code/Core/VoicePacks.lua), Text to speech's the computer's.
+function SM.GetJournalVoiceSetting(section)
+    if section == NARRATION then
+        return SM.GetRecordedVoiceChoices, SM.GetRecordedVoiceChoice, SM.SetRecordedVoiceChoice
+    end
+    return SM.GetJournalVoiceChoices, SM.GetJournalVoice, SM.SetJournalVoice
+end
+
+-- A section's options in the speaker's menu, in the Forever start page's
+-- order: Voice, Volume, Turn other sounds down, Stop on leaving.
+local function AddSectionOptions(menu, section)
+    local choices, get, set = SM.GetJournalVoiceSetting(section)
+    local voice = menu:CreateButton(L["Setting Journal Voice"])
+    for _, choice in ipairs(choices()) do
+        voice:CreateRadio(choice.text,
+            function() return get() == choice.value end,
+            function() set(choice.value) end)
+    end
+    if voice.SetScrollMode then voice:SetScrollMode(360) end
+    local volume = menu:CreateButton(L["Journal Volume"])
+    for _, choice in ipairs(SM.GetJournalVolumeChoices()) do
+        volume:CreateRadio(choice.text,
+            function() return SM.GetJournalVolume(section) == choice.value end,
+            function() SM.SetJournalVolume(section, choice.value) end)
+    end
+    menu:CreateCheckbox(L["Journal Lower Others"],
+        function() return SM.GetJournalLowerOthers(section) end,
+        function() SM.SetJournalLowerOthers(section, not SM.GetJournalLowerOthers(section)) end)
+    menu:CreateCheckbox(L["Journal Stop On Leaving"],
+        function() return SM.GetJournalStopOnLeaving(section) end,
+        function() SM.SetJournalStopOnLeaving(section, not SM.GetJournalStopOnLeaving(section)) end)
+end
+
 local function ShowVoiceMenu(owner)
     if not (MenuUtil and MenuUtil.CreateContextMenu) then return end
     if SM.Tooltip then SM.Tooltip:Hide() end
-    local sex = CharacterSex()
-    local language = ClientLanguage()
     MenuUtil.CreateContextMenu(owner, function(_, root)
-        -- Narration's options in the Forever start page's order: the
-        -- recorded voices first (when a voice pack is installed), then how
-        -- the reading sounds and stops, then the accessibility voice.
-        if SM.HasVoicePacks() then
-            local recorded = root:CreateButton(L["Journal Recorded Voices"])
-            for _, choice in ipairs(SM.GetRecordedVoiceChoices()) do
-                recorded:CreateRadio(choice.text,
-                    function() return SM.GetRecordedVoiceChoice() == choice.value end,
-                    function() SM.SetRecordedVoiceChoice(choice.value) end)
-            end
+        -- The start page's sections. Without a voice pack, Text to speech's
+        -- options alone (turning it off here would take the speaker away).
+        -- With one, Narration and then Text to speech: a click turns each on
+        -- or off, and its options open beside it.
+        local speech = SM.CanReadJournalAloud()
+        if not SM.HasVoicePacks() then
+            if speech then AddSectionOptions(root, SPEECH) end
+            return
         end
-        local volume = root:CreateButton(L["Journal Volume"])
-        for _, choice in ipairs(SM.GetJournalVolumeChoices()) do
-            volume:CreateRadio(choice.text,
-                function() return SM.GetJournalVolume() == choice.value end,
-                function() SM.SetJournalVolume(choice.value) end)
-        end
-        root:CreateCheckbox(L["Journal Lower Others"],
-            function() return SM.GetJournalLowerOthers() end,
-            function() SM.SetJournalLowerOthers(not SM.GetJournalLowerOthers()) end)
-        root:CreateCheckbox(L["Journal Stop On Leaving"],
-            function() return SM.GetJournalStopOnLeaving() end,
-            function() SM.SetJournalStopOnLeaving(not SM.GetJournalStopOnLeaving()) end)
-        if not SM.CanReadJournalAloud() then return end
-        -- Text to speech: a click turns it on or off, and its voices open
-        -- beside it, as Voices' and Volume's do.
-        local speech = root:CreateCheckbox(L["Journal Accessibility Voice"],
+        local narration = root:CreateCheckbox(L["Journal Narration"],
+            function() return SM.GetJournalNarration() end,
+            function() SM.SetJournalNarration(not SM.GetJournalNarration()) end)
+        AddSectionOptions(narration, NARRATION)
+        if not speech then return end
+        local textToSpeech = root:CreateCheckbox(L["Journal Accessibility Voice"],
             function() return SM.GetJournalTextToSpeech() end,
             function() SM.SetJournalTextToSpeech(not SM.GetJournalTextToSpeech()) end)
-        speech:CreateRadio(L["Journal Voice Automatic"],
-            function() return SavedVoiceName(sex) == nil end,
-            function() ChooseVoice(sex, nil) end)
-        for _, voice in ipairs(GetVoices()) do
-            local name = voice.name
-            local lang = name and VoiceLanguage(name)
-            if name and (lang == nil or lang == language or name == SavedVoiceName(sex)) then
-                speech:CreateRadio(name,
-                    function() return SavedVoiceName(sex) == name end,
-                    function() ChooseVoice(sex, name) end)
-            end
-        end
-        if speech.SetScrollMode then speech:SetScrollMode(360) end
+        AddSectionOptions(textToSpeech, SPEECH)
     end)
 end
 
@@ -853,7 +905,7 @@ local function GetVoiceButton(entry, parent)
     -- Leaving the journal (another tab or story, or closing the window)
     -- stops the reading, unless Stop on leaving is off.
     button:SetScript("OnHide", function(self)
-        if Voice.pageTurning or not SM.GetJournalStopOnLeaving() then return end
+        if Voice.pageTurning or not StopsOnLeaving() then return end
         if self.keepReading and self.keepReading() then return end
         if Voice.segments and Voice.chapter == self.chapter then Voice:Stop() end
     end)
@@ -872,7 +924,7 @@ function SM.CreateReadAloudButton(parent, home)
     if home then
         button.keepReading = function() return home:IsVisible() end
         home:HookScript("OnHide", function()
-            if Voice.pageTurning or not SM.GetJournalStopOnLeaving() then return end
+            if Voice.pageTurning or not StopsOnLeaving() then return end
             if Voice.segments and Voice.chapter == button.chapter then Voice:Stop() end
         end)
     end
@@ -990,7 +1042,7 @@ end
 -- and the reading stops (it would turn the journal's pages). ShowPage shows
 -- the text again.
 function SM.HideJournalPageText()
-    if SM.GetJournalStopOnLeaving() then Voice:Stop() end
+    if StopsOnLeaving() then Voice:Stop() end
     for _, body in ipairs(pageBodies) do body:Hide() end
 end
 
@@ -1091,7 +1143,7 @@ local function HookPageFrames(detailScroll, layer)
         if delta > 0 then pager:PreviousPage() else pager:NextPage() end
     end)
     layer:HookScript("OnHide", function()
-        if SM.GetJournalStopOnLeaving() then Voice:Stop() end
+        if StopsOnLeaving() then Voice:Stop() end
     end)
 end
 
@@ -1105,7 +1157,7 @@ local function LayoutJournalPages(data, contentW)
     pages.pager = pages.pager or foreverWindow.GetJournalPager(detailScroll, pageHost)
     HookPageFrames(detailScroll, layer)
 
-    if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
+    if Voice.data and Voice.data ~= data and StopsOnLeaving() then Voice:Stop() end
     if contentW <= 20 then contentW = (detailChild:GetWidth() or 0) - CP * 2 end
     if contentW <= 20 then contentW = 500 end
     local viewH = detailScroll:GetHeight() or 0
@@ -1222,7 +1274,7 @@ function SM.LayoutJournalTab(data, w, contentW, visibleContentW)
         local done = SM.GetCampaignProgress(data)
         local lastAnchor = sJournalHeader
         local shown = {}
-        if Voice.data and Voice.data ~= data and SM.GetJournalStopOnLeaving() then Voice:Stop() end
+        if Voice.data and Voice.data ~= data and StopsOnLeaving() then Voice:Stop() end
 
         -- Factions live in the contextual left panel on the Journal tab.
         FactionUI:HideAll()

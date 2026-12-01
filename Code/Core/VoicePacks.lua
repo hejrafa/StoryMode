@@ -17,14 +17,15 @@ local L = SM.L
 --       },
 --   })
 --
--- The journal plays a line's recording when the character's voice has one
--- for that exact text, and reads the rest with text-to-speech. A line that
+-- With Narration on, the journal plays a line's recording when the
+-- narrator's voice has one for that exact text, and reads the rest with
+-- text-to-speech. A line that
 -- was reworded after it was recorded no longer matches, so it is read out
 -- instead of playing the old wording, and other languages, whose lines
 -- read differently, keep text-to-speech. length is the recording's length
 -- in seconds: the game doesn't say when a sound file ends. Without a voice
--- pack the journal reads everything with text-to-speech, and the Voices
--- setting doesn't show. _Dev/tools/voice-pack.mjs makes the
+-- pack the journal reads everything with text-to-speech, and the Narration
+-- settings don't show. _Dev/tools/voice-pack.mjs makes the
 -- recordings and their entries.
 
 local clipsByVoice = {}
@@ -127,9 +128,9 @@ function SM.GetNarratorName()
     return voice and SM.GetVoiceName(voice) or nil
 end
 
--- Voices as one choice: Character (the character's own voice) or a voice
--- an installed pack has. short is what the setting's box shows. There's no
--- Off: Narration turns the recordings off with the rest of the reading.
+-- Narration's Voice: Character (the character's own voice) or a voice an
+-- installed pack has. short is what the setting's box shows. There's no
+-- Off: Narration's own switch turns the recordings off.
 function SM.GetRecordedVoiceChoices()
     local choices = { { value = "character", text = L["Journal Narrator Character"] } }
     for _, voice in ipairs(SM.GetVoicePackVoices()) do
