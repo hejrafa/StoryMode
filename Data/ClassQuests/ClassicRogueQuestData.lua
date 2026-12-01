@@ -6,8 +6,8 @@ local addonName, SM = ...
 -- =============================================================================
 
 SM.ClassicRogueQuestData = {
-    id = "poisons",  -- from its earlier title, "Poisons": saved progress and share links use it
-    title = "The Road to Ravenholdt",
+    id = "poisons",  -- from its first title, "Poisons": saved progress and share links use it
+    title = "Honor Among Thieves",
     description = "Master Mathias Shaw and Shenthul do not teach by lecture. They send rogues into guarded places, locked boxes, and situations where an antidote matters as much as a blade.\n\nBegin with your faction's poison work, then follow the hints that lead beyond city trainers into a wider trade of signals and reputation.",
     descriptionAlliance = "Master Mathias Shaw does not teach by lecture. SI:7 sends its rogues into guarded places, locked boxes, and situations where an antidote matters as much as a blade.\n\nBegin with the work Shaw hands you, then follow the hints that lead beyond city trainers into a wider trade of signals and reputation.",
     descriptionHorde = "Shenthul does not teach by lecture. The Shattered Hand sends its rogues into guarded places, locked boxes, and situations where an antidote matters as much as a blade.\n\nBegin with the work Shenthul hands you, then follow the hints that lead beyond city trainers into a wider trade of signals and reputation.",
