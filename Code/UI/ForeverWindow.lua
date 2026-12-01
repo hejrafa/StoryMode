@@ -421,7 +421,7 @@ end
 -- indented under its switch while that is on: Narration, an installed voice
 -- pack's recordings (only there with one), above Text to speech, the
 -- computer's voice (SM.JOURNAL_NARRATION and SM.JOURNAL_SPEECH,
--- JournalTab.lua).
+-- ReadAloud.lua).
 local function HasClips()
     return SM.HasVoicePacks and SM.HasVoicePacks() or false
 end
@@ -489,7 +489,7 @@ local SETTINGS = {
 }
 
 -- The journal's sections go under them once the start page is built
--- (JournalTab.lua, which has their settings, loads after this file).
+-- (ReadAloud.lua, which has their settings, loads after this file).
 local journalSettingsAdded = false
 local function AddJournalSettings()
     if journalSettingsAdded or not SM.GetJournalVoiceSetting then return end
