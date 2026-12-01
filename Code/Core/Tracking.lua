@@ -168,31 +168,29 @@ local function PingOnWorldMap(mapID, x, y)
 end
 
 -- Ask Blizzard where the quest's icon actually sits on the map. Works for
--- accepted quests (next-waypoint API) and for offered quests visible on the
--- given map (GetQuestsOnMap). Returns nil if the engine doesn't know.
+-- accepted quests (next-waypoint API, or the quest's icon on its own map)
+-- and for offered quests visible on the given map (GetQuestsOnMap). Returns
+-- nil if the engine doesn't know. live marks a spot the game gave.
+local function QuestOnMap(qid, mapID)
+    if not (mapID and mapID > 0 and C_QuestLog and C_QuestLog.GetQuestsOnMap) then return nil end
+    for _, q in ipairs(C_QuestLog.GetQuestsOnMap(mapID) or {}) do
+        if q.questID == qid and q.x and q.y then
+            return { mapID = mapID, x = q.x, y = q.y, live = true }
+        end
+    end
+    return nil
+end
+
 local function GetLiveQuestLocation(qid, mapHint)
     if not qid then return nil end
 
-    if C_QuestLog and C_QuestLog.GetQuestUiMapID then
-        local mapID = C_QuestLog.GetQuestUiMapID(qid)
-        if mapID and mapID > 0 and C_QuestLog.GetNextWaypointForMap then
-            local x, y = C_QuestLog.GetNextWaypointForMap(qid, mapID)
-            if x and y then return { mapID = mapID, x = x, y = y } end
-        end
+    local questMapID = C_QuestLog and C_QuestLog.GetQuestUiMapID and C_QuestLog.GetQuestUiMapID(qid)
+    if questMapID and questMapID > 0 and C_QuestLog.GetNextWaypointForMap then
+        local x, y = C_QuestLog.GetNextWaypointForMap(qid, questMapID)
+        if x and y then return { mapID = questMapID, x = x, y = y, live = true } end
     end
 
-    if mapHint and C_QuestLog and C_QuestLog.GetQuestsOnMap then
-        local quests = C_QuestLog.GetQuestsOnMap(mapHint)
-        if quests then
-            for _, q in ipairs(quests) do
-                if q.questID == qid and q.x and q.y then
-                    return { mapID = mapHint, x = q.x, y = q.y }
-                end
-            end
-        end
-    end
-
-    return nil
+    return QuestOnMap(qid, questMapID) or (mapHint ~= questMapID and QuestOnMap(qid, mapHint)) or nil
 end
 
 local function GetTrackedQuestID(quest)
@@ -341,16 +339,42 @@ function SM.SetWaypointForQuest(data, quest)
 end
 
 -- Where Story Mode may not open the world map (SM.MapIsRestricted), the
--- game can: its /mappin command sets a waypoint, opens the map on its zone
--- and pings it, all in Blizzard's own code when a macro runs it. A quest
--- card and its Track Quest button are action buttons that run this macro
--- after the click has tracked the quest (QuestCard.lua). It's nil where the
--- map isn't restricted (Story Mode opens it there), without map pins (the
--- Quest Objectives filter is off), and without a spot a waypoint can go.
+-- game can, in Blizzard's own code, when an action button acts after the
+-- click has tracked the quest (Map buttons, QuestCard.lua). Neither does
+-- where the map isn't restricted (Story Mode opens it there) or without map
+-- pins (the Quest Objectives filter is off).
+local function MapActionWanted()
+    return SM.MapIsRestricted() and MapPinsWanted()
+end
+
+-- A quest in the log opens on the map as a click on its line in the
+-- objective tracker does (QuestMapFrame_OpenToQuestDetails): the map turns
+-- to the quest, with its details and its objectives marked. This is that
+-- line's button, for the action button to click, or nil where the tracker
+-- doesn't show the quest (not watched until this click, collapsed, or out
+-- of room).
+local TRACKER_MODULES = { "QuestObjectiveTracker", "CampaignQuestObjectiveTracker" }
+function SM.GetTrackerQuestButton(result)
+    if type(result) ~= "table" or result.kind ~= "supertracked" or not result.questID then return nil end
+    if not MapActionWanted() then return nil end
+    for _, name in ipairs(TRACKER_MODULES) do
+        local module = _G[name]
+        local block = type(module) == "table" and module.GetExistingBlock and module:GetExistingBlock(result.questID)
+        local header = type(block) == "table" and block.HeaderButton
+        if header and header.Click then return header end
+    end
+    return nil
+end
+
+-- Otherwise the game's /mappin command sets a waypoint, opens the map on its
+-- zone and pings it. For a quest in the log only where the game says where
+-- it is (live): the spot in Story Mode's data is where the quest is given,
+-- not its objectives. nil without a spot a waypoint can go.
 function SM.GetMapPinMacro(result)
     local loc = type(result) == "table" and result.location
     if not (loc and loc.mapID and loc.x and loc.y) then return nil end
-    if not (SM.MapIsRestricted() and MapPinsWanted()) then return nil end
+    if result.kind == "supertracked" and not loc.live then return nil end
+    if not MapActionWanted() then return nil end
     local command = SLASH_MAPPIN1
     if type(command) ~= "string" or not (SlashCmdList and SlashCmdList.MAPPIN) then return nil end
     if not (C_Map and C_Map.CanSetUserWaypointOnMap and C_Map.CanSetUserWaypointOnMap(loc.mapID)) then return nil end

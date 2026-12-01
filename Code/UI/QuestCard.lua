@@ -11,17 +11,22 @@ local QCARD_H = 44 + 8
 -- Where Story Mode may not open the world map itself (SM.MapIsRestricted),
 -- a quest card, its Track Quest button and the Story tab's Begin or
 -- Continue Story button (StoryMode.lua) are the game's action buttons
--- (InsecureActionButtonTemplate), which out of combat run a macro in
--- Blizzard's own code. Their click script runs first, as PreClick, and
--- tracks the quest; with the map's Quest Objectives filter on it then hands
--- the button the game's /mappin command for the quest's spot
--- (SM.GetMapPinMacro), and the game opens the map there, marked and pinged.
--- The window closes after that, in PostClick.
+-- (InsecureActionButtonTemplate), which out of combat act in Blizzard's own
+-- code. Their click script runs first, as PreClick, and tracks the quest;
+-- with the map's Quest Objectives filter on it then gives the button its
+-- action. A quest in the log clicks its line in the objective tracker
+-- (SM.GetTrackerQuestButton), and the game opens the map on it as that click
+-- does, with its objectives. Any other quest runs the game's /mappin
+-- command for its spot (SM.GetMapPinMacro), and the game opens the map
+-- there, marked and pinged. The window closes after that, in PostClick.
 local MAP_BUTTON_TEMPLATE = "InsecureActionButtonTemplate"
 
-local function SetMapMacro(button, macro)
-    button:SetAttribute("type", macro and "macro" or nil)
-    button:SetAttribute("macrotext", macro)
+-- action: "click" (value: the button to click), "macro" (value: its text)
+-- or nil for none.
+local function SetMapAction(button, action, value)
+    button:SetAttribute("type", action)
+    button:SetAttribute("macrotext", action == "macro" and value or nil)
+    button:SetAttribute("clickbutton", action == "click" and value or nil)
 end
 
 local function CloseStoryWindow()
@@ -45,7 +50,7 @@ local function SetUpMapButton(button)
     button:SetAttribute("useOnKeyDown", false)
     button:SetScript("PostClick", function(self)
         if not self:GetAttribute("type") then return end
-        SetMapMacro(self, nil)
+        SetMapAction(self, nil)
         CloseStoryWindow()
     end)
 end
@@ -66,11 +71,18 @@ function SM.ExecuteTrackButton(data, quest, button)
     if not data or not quest then return end
     local result = SM.SetWaypointForQuest(data, quest)
     SM.PrintTrackResult(result, quest, data)
-    local macro = button and button.opensMap and SM.GetMapPinMacro and SM.GetMapPinMacro(result)
-    if macro then
-        SetMapMacro(button, macro)
-        if result.kind == "supertracked" then SM.ClearMapPinAfterMap(result) end
-        return
+    if button and button.opensMap then
+        local trackerButton = SM.GetTrackerQuestButton(result)
+        if trackerButton then
+            SetMapAction(button, "click", trackerButton)
+            return
+        end
+        local macro = SM.GetMapPinMacro(result)
+        if macro then
+            SetMapAction(button, "macro", macro)
+            if result.kind == "supertracked" then SM.ClearMapPinAfterMap(result) end
+            return
+        end
     end
     CloseStoryWindow()
 end
