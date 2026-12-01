@@ -310,9 +310,21 @@ function SM.GetAllChapters(data)
     local all = {}
     local playerFaction = GetPlayerFaction()
 
+    -- A chapter whose quests all belong to other races, classes or factions
+    -- (another starting race's first errand, say) has nothing for this
+    -- character. Chapters without quests (lore, replays) still show.
+    local function HasQuestForPlayer(ch)
+        if not ch.quests or #ch.quests == 0 then return true end
+        for _, q in ipairs(ch.quests) do
+            if SM.IsQuestForPlayer(q) then return true end
+        end
+        return false
+    end
+
     local function ShouldShowChapter(ch)
         if not SM.IsContentAvailableForClient(ch) then return false end
-        return not ch.faction or ch.faction == playerFaction
+        if ch.faction and ch.faction ~= playerFaction then return false end
+        return HasQuestForPlayer(ch)
     end
 
     if data.prereqs then
