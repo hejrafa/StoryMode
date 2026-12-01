@@ -176,6 +176,7 @@ Restart WoW or run `/reload`, then open Story Mode with `/sm`.
 - `Locales/` contains English source strings and supported locale overrides.
 - `Art/` contains addon-owned icons, hero art, masks, and UI assets.
 - `_Dev/tools/` contains local audit and release-maintenance scripts that are not loaded by WoW.
+- `_Dev/tools/authoring/` holds the Python scripts that add chapters and their strings in every language (see its README).
 - `DESCRIPTION.md` is the CurseForge-style addon listing copy.
 - `CHANGELOG.md` records release notes and maintenance history.
 

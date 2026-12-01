@@ -6,4 +6,6 @@
 .meta-audit-cache/
 .localization-cache/
 .forever-scan-cache/
+.authoring-cache/
+__pycache__/
 _Dev/reports/
