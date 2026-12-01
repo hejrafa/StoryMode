@@ -506,10 +506,15 @@ sIntro:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
 -- the click and runs the tracking calls (OpenWorldMap / AddQuestWatch /
 -- SetSuperTracked* / SetUserWaypoint) through its macro, away from
 -- Blizzard's quest-reward money-frame path.
+-- Where the world map is restricted, the button itself is also an action
+-- button that opens the map on the quest it tracks, as quest cards do
+-- (Map buttons, QuestCard.lua); the overlay, where it's used, sits on top.
 local sTrackBtnTemplate = C_XMLUtil and C_XMLUtil.GetTemplateInfo
     and C_XMLUtil.GetTemplateInfo("SharedButtonLargeTemplate")
     and "SharedButtonLargeTemplate" or "UIPanelButtonTemplate"
-local sTrackBtn = CreateFrame("Button", nil, detailChild, sTrackBtnTemplate)
+local sTrackBtnMapTemplate, sTrackBtnOpensMap = SM.MapButtonTemplate(sTrackBtnTemplate)
+local sTrackBtn = CreateFrame("Button", nil, detailChild, sTrackBtnMapTemplate)
+if sTrackBtnOpensMap then SM.SetUpMapButton(sTrackBtn) end
 sTrackBtn:SetSize(240, 40)
 sTrackBtn:SetText(L["Button Begin Story"])
 sTrackBtn:RegisterForClicks("AnyUp")

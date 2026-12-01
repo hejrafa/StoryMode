@@ -9,7 +9,8 @@ local QCARD_H = 44 + 8
 
 -- ── Map buttons ─────────────────────────────────────────────────────────
 -- Where Story Mode may not open the world map itself (SM.MapIsRestricted),
--- a quest card and its Track Quest button are the game's action buttons
+-- a quest card, its Track Quest button and the Story tab's Begin or
+-- Continue Story button (StoryMode.lua) are the game's action buttons
 -- (InsecureActionButtonTemplate), which out of combat run a macro in
 -- Blizzard's own code. Their click script runs first, as PreClick, and
 -- tracks the quest; with the map's Quest Objectives filter on it then hands
@@ -55,8 +56,11 @@ local function SetClickScript(button, handler)
     button:SetScript(button.opensMap and "PreClick" or "OnClick", handler)
 end
 
--- Tracks a quest and closes the window. button: the card or Track Quest
--- button clicked. A map button opens the map on the quest after this (see
+-- For the Story tab's button (StoryMode.lua, StoryTab.lua).
+SM.MapButtonTemplate, SM.SetUpMapButton, SM.SetMapClickScript = MapButtonTemplate, SetUpMapButton, SetClickScript
+
+-- Tracks a quest and closes the window. button: the card, Track Quest or
+-- Story tab button clicked. A map button opens the map on the quest after this (see
 -- Map buttons), and the window closes then.
 function SM.ExecuteTrackButton(data, quest, button)
     if not data or not quest then return end

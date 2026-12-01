@@ -71,7 +71,7 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
         if quest then
             if gateReason then
                 sTrackBtn:SetText(L["Button Story Locked"])
-                sTrackBtn:SetScript("OnClick", nil)
+                SM.SetMapClickScript(sTrackBtn, nil)
                 SM.SetSecureOverlayActive(false)
                 sTrackBtn:Disable()
                 sTrackBtn:SetAlpha(0.5)
@@ -81,11 +81,15 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
                 -- The action button overlay runs its action through /run. Clients
                 -- with user scripts off ignore that, and on WoW Forever the
                 -- overlay's click did nothing in game, so Forever always
-                -- takes the plain click, as Classic does.
+                -- takes the plain click, as Classic does. Where the world map
+                -- is restricted the button opens it on the quest after
+                -- tracking it, as a quest card does (Map buttons,
+                -- QuestCard.lua): its click is PreClick then, and the game's
+                -- own OnClick must stay.
                 if SM.IsClassicClient() or SM.Client.isForever or not SM.CanRunMacroScripts() then
                     SM.SetSecureOverlayActive(false)
-                    sTrackBtn:SetScript("OnClick", function()
-                        SM.RunTrackButton(data, quest)
+                    SM.SetMapClickScript(sTrackBtn, function(self)
+                        SM.RunTrackButton(data, quest, self)
                     end)
                 else
                     -- PreClick on the overlay queues the action BEFORE the
@@ -95,8 +99,8 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
                         SM.QueueSecureTrack(data, quest)
                     end)
                     SM.SetSecureOverlayActive(true)
-                    sTrackBtn:SetScript("OnClick", function()
-                        ExecuteTrackButton(data, quest)
+                    SM.SetMapClickScript(sTrackBtn, function(self)
+                        ExecuteTrackButton(data, quest, self)
                     end)
                 end
                 sTrackBtn:Enable()
@@ -105,7 +109,7 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
             end
         else
             sTrackBtn:SetText(L["Button Story Finished"])
-            sTrackBtn:SetScript("OnClick", nil)
+            SM.SetMapClickScript(sTrackBtn, nil)
             SM.SetSecureOverlayActive(false)
             sTrackBtn:Disable()
             sTrackBtn:SetAlpha(0.5)
