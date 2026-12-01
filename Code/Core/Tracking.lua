@@ -470,11 +470,48 @@ local function GetTrackingHintText(quest, printQuest)
     return printQuest.trackingHint
 end
 
+-- What's left of a quest in the log, as the objective tracker shows it:
+-- its objectives still to do, or once they're done, the game's line for
+-- where to turn it in ("Return to Marshal McBride."). nil when the game
+-- says neither.
+local function GetQuestNextStep(questID)
+    local logIndex = questID and SM.GetLogIndexForQuestID(questID)
+    if not logIndex then return nil end
+    local open, total = {}, 0
+    local objectives = SM.GetQuestObjectives(questID)
+    for _, objective in ipairs(type(objectives) == "table" and objectives or {}) do
+        if type(objective.text) == "string" and objective.text ~= "" then
+            total = total + 1
+            if not objective.finished then open[#open + 1] = objective.text end
+        end
+    end
+    local complete = (C_QuestLog and C_QuestLog.IsComplete and C_QuestLog.IsComplete(questID))
+        or (total > 0 and #open == 0)
+    if complete then
+        local text = GetQuestLogCompletionText and GetQuestLogCompletionText(logIndex)
+        if type(text) == "string" and text:find("%S") then return ColorTrackingLocation(text) end
+        return L["Tracking Ready To Turn In"]
+    end
+    if #open == 0 then return nil end
+    local list = table.concat(open, L["Tracking Objective Separator"])
+    return L["Tracking Still To Do Format"]:format(ColorTrackingLocation(list))
+end
+
 function SM.PrintTrackResult(result, quest, data)
     local resultKind = type(result) == "table" and result.kind or result
     local printQuest = type(result) == "table" and result.quest or nil
     printQuest = printQuest or quest
     local P = L["Addon Prefix"]
+    -- A quest in the log: what's left of it, rather than who gave it.
+    if resultKind == "supertracked" or resultKind == "classic_in_log" or resultKind == "classic_in_log_opened" then
+        local nextStep = GetQuestNextStep(type(result) == "table" and result.questID or nil)
+        if nextStep then
+            local format = resultKind == "supertracked" and L["Tracking Now Following Next Format"]
+                or L["Tracking In Log Next Format"]
+            print(P .. format:format(SM.GetQuestChatLink(printQuest, printQuest.name), nextStep))
+            return
+        end
+    end
     local trackingHint = GetTrackingHintText(quest, printQuest)
     if trackingHint then
         print(P .. trackingHint)
