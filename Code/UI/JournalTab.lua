@@ -159,7 +159,7 @@ local function BuildPages(entries, width, ref, firstTop, limit)
 end
 
 -- The text a chapter carries on to a later page lives on the journal page's
--- layer, which the start page shows too (ForeverWindow.lua): hidden there,
+-- layer, which the start page shows too (ForeverStartPage.lua): hidden there,
 -- and the reading stops (it would turn the journal's pages). ShowPage shows
 -- the text again.
 function SM.HideJournalPageText()

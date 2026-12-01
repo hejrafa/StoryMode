@@ -55,7 +55,7 @@ function run(command, commandArgs, input, stdoutOnly) {
   return stdoutOnly ? result.stdout : result.stdout + result.stderr;
 }
 
-// The start page's letter as it reads aloud (ForeverWindow.lua gives it to
+// The start page's letter as it reads aloud (ForeverStartPage.lua gives it to
 // the journal's voice as one chapter): the greeting, then each paragraph of
 // the letter and its closing. done: the letter for when every story is done.
 async function letterLines(done) {

@@ -1,5 +1,5 @@
 # Makes Art/Decor/wax_seal.tga, the seal under the start page's letter
-# (ForeverWindow.lua): red wax, a little dirty, catching a warm light,
+# (ForeverStartPage.lua): red wax, a little dirty, catching a warm light,
 # pressed by hand with the Story Mode rune, spread thin at its edge, with
 # drops and specks around it.
 # The rune comes out of the avatar icon (darker than the parchment around it).

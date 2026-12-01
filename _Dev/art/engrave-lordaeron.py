@@ -1,7 +1,7 @@
 # Makes Art/Decor/lordaeron.tga, the start page's settings decoration: the
 # graveyard gate in the Ruins of Lordaeron (lordaeron-gate.webp), turned into
 # ink lines that fade out from the bottom right corner. The ink is white; the
-# page tints it brown (ForeverWindow.lua, START.decor).
+# page tints it brown (ForeverStartPage.lua, START.decor).
 #   python3 _Dev/art/engrave-lordaeron.py <dir with PIL, or ""> _Dev/art/lordaeron-gate.webp Art/Decor/lordaeron.tga
 import sys, math, random
 if sys.argv[1]: sys.path.insert(0, sys.argv[1])

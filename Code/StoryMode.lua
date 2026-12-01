@@ -394,7 +394,7 @@ introText:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
 introText:SetText(L["Intro Text"])
 introText:Hide()
 
--- The Forever window draws its own start page (ForeverWindow.lua: a journal
+-- The Forever window draws its own start page (ForeverStartPage.lua: a journal
 -- page with the welcome and the settings) in place of the cover; introText
 -- stays hidden there and only holds the text it shows.
 local ownStartPage = SM.ForeverWindow and SM.ForeverWindow.HasStartPage and SM.ForeverWindow.HasStartPage() or false

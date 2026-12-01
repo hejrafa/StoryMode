@@ -730,7 +730,7 @@ end
 
 -- The voices that speak the client's language (or don't say), to pick one
 -- for this character's sex: { value, text } with Automatic (value false)
--- first. The start page's Journal voice row (ForeverWindow.lua) steps
+-- first. The start page's Journal voice row (ForeverStartPage.lua) steps
 -- through them.
 function SM.GetJournalVoiceChoices()
     local sex, language = CharacterSex(), ClientLanguage()
