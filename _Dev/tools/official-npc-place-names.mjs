@@ -16,6 +16,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { escapeLuaString, escapeRegex, extractLocaleEntries, unescapeLuaString } from "./locale-utils.mjs";
 import { WOWHEAD_LOCALES, loadCmangos, wowheadNpcs } from "./forever-lookups.mjs";
+import { wagoTable } from "./wago-tables.mjs";
 
 const args = process.argv.slice(2);
 const root = path.resolve(args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--cmangos") || process.cwd());
@@ -140,35 +141,10 @@ async function officialNpcNames(ids) {
 // Place names
 // ---------------------------------------------------------------------------
 
-function csvRows(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (c === '"') quoted = false;
-      else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
-    else field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  return rows;
-}
-
+// An area table: area ID -> its name in that language.
 async function areaNames(build, locale) {
-  return cached(`AreaTable-${build}-${locale}.json`, async () => {
-    const response = await fetch(`https://wago.tools/db2/AreaTable/csv?build=${build}&locale=${locale}`, {
-      headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(120000),
-    });
-    if (!response.ok) throw new Error(`AreaTable ${locale}: HTTP ${response.status}`);
-    const [header, ...rows] = csvRows(await response.text());
-    const id = header.indexOf("ID");
-    const name = header.indexOf("AreaName_lang");
-    return Object.fromEntries(rows.filter((row) => row[name]).map((row) => [row[id], row[name].replace(/[\u00A0\u202F]/g, " ")]));
-  });
+  const rows = await wagoTable(root, "AreaTable", build, locale);
+  return Object.fromEntries(rows.filter((row) => row.AreaName_lang).map((row) => [row.ID, row.AreaName_lang.replace(/[\u00A0\u202F]/g, " ")]));
 }
 
 // English area name → its official name in each language, when every area

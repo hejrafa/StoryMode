@@ -2,9 +2,10 @@
 # Looks up places (zones, towns, caves) by their English name in WoW
 # Forever's AreaTable in every client language, and keeps them in
 # .authoring-cache/places.json for add-translations.py's "NPC, Place"
-# lines. The tables come from wago.tools into .forever-scan-cache, as
-# forever-quest-instances.mjs keeps the English one; the build is that
-# table's unless --build names another.
+# lines. The tables come from wago.tools into .forever-scan-cache, named as
+# _Dev/tools/wago-tables.mjs names them for the Node tools, which share
+# them; the build is the cached English table's unless --build names
+# another.
 #
 #   python3 -I _Dev/tools/authoring/place-names.py [--build 1.60.1.70938] <place>...
 import csv

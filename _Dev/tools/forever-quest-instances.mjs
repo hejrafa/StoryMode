@@ -19,9 +19,9 @@
 // chapter belongs to (a Classic one only if the story marks it, instance =). Quests filed under a
 // city or a class (the Dungeon Set 2 starters) keep the game's plain tag.
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { wagoTable } from "./wago-tables.mjs";
 
 const args = process.argv.slice(2);
 const sqlFile = args.find((a) => !a.startsWith("--"));
@@ -29,33 +29,7 @@ const root = args.filter((a) => !a.startsWith("--"))[1] || ".";
 const build = args.includes("--build") ? args[args.indexOf("--build") + 1] : "1.60.1.70938";
 if (!sqlFile) throw new Error("usage: forever-quest-instances.mjs <quest_template.sql> [root] [--build x]");
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [], field = "", quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else quoted = false; } else field += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-    else if (c !== "\r") field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const [header, ...body] = rows;
-  return body.map((r) => Object.fromEntries(header.map((k, i) => [k, r[i]])));
-}
-
-async function db2(table) {
-  const cache = path.join(root, ".forever-scan-cache", `${table}-${build}.csv`);
-  if (!existsSync(cache)) {
-    const response = await fetch(`https://wago.tools/db2/${table}/csv?build=${build}`);
-    if (!response.ok) throw new Error(`${table}: ${response.status}`);
-    await mkdir(path.dirname(cache), { recursive: true });
-    await writeFile(cache, await response.text());
-  }
-  return parseCsv(await readFile(cache, "utf8"));
-}
+const db2 = (table) => wagoTable(root, table, build);
 
 // Dungeon and raid areas: the area a dungeon map names, and every area on it.
 const maps = await db2("Map");

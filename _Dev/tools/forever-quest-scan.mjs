@@ -70,6 +70,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { unescapeLuaString } from "./locale-utils.mjs";
 import { parseDataFile } from "./story-data-utils.mjs";
+import { wagoBuilds, wagoTable } from "./wago-tables.mjs";
 import {
   WOWHEAD_LOCALES, addStoryModels, cmangosModel, loadCmangos, storyTables, wowheadFactsSnippet, wowheadModelSnippet, wowheadNpcs, wowheadObjective,
 } from "./forever-lookups.mjs";
@@ -102,14 +103,8 @@ async function exists(file) {
 // wago.tools tables
 // ---------------------------------------------------------------------------
 
-async function fetchText(url) {
-  const response = await fetch(url, { headers: { "User-Agent": "StoryMode-dev-tools" } });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return response.text();
-}
-
 async function latestBuilds() {
-  const builds = JSON.parse(await fetchText("https://wago.tools/api/builds"));
+  const builds = await wagoBuilds();
   return {
     forever: option("build") || builds.wowf?.[0]?.version,
     classicEra: option("era-build") || builds.wow_classic_era?.[0]?.version,
@@ -117,18 +112,9 @@ async function latestBuilds() {
 }
 
 async function questIdsForBuild(build) {
-  const file = path.join(cacheDir, `QuestV2-${build}.csv`);
-  let csv;
-  if (await exists(file)) {
-    csv = await readFile(file, "utf8");
-  } else {
-    csv = await fetchText(`https://wago.tools/db2/QuestV2/csv?build=${build}`);
-    await mkdir(cacheDir, { recursive: true });
-    await writeFile(file, csv);
-  }
   const ids = new Set();
-  for (const line of csv.split(/\r?\n/).slice(1)) {
-    const id = Number(line.split(",")[0]);
+  for (const row of await wagoTable(root, "QuestV2", build)) {
+    const id = Number(row.ID);
     if (id > 0) ids.add(id);
   }
   return ids;
