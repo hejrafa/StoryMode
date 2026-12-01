@@ -26,6 +26,7 @@ SM.ClassicDruidQuestData = {
         ["Bear Form"] = 132276,
         ["Cure Poison"] = 136067,
         ["Aquatic Form"] = 132112,
+        ["A Better Ingredient"] = "Interface\\Icons\\inv_staff_28",  -- Moonshadow Stave
     },
 
     npcDisplayIDs = {
@@ -40,6 +41,8 @@ SM.ClassicDruidQuestData = {
         -- Quest givers' models from Wowhead's WoW Forever data.
         ["Urs'endris"] = 139269,
         ["Avatar of Saeyleenan"] = 146918,
+        -- Added givers' models from the cmangos Classic database.
+        ["Turak Runetotem"] = 2106,
     },
 
     chapters = {
@@ -125,6 +128,21 @@ SM.ClassicDruidQuestData = {
                 { id = 98738, name = "Blessings of the Great Windborne Cat Spirit", npc = "Avatar of Saeyleenan", race = "Skyborne", mapID = 1450, x = 0.4390, y = 0.7340, location = "Avatar of Saeyleenan, Moonglade", gameVersions = { forever = true } },
                 { id = 98397, name = "To Darnassus", npc = "Dendrite Starblaze", faction = "Alliance", mapID = 80, x = 0.5621, y = 0.3064, location = "Dendrite Starblaze, Nighthaven, Moonglade", gameVersions = { forever = true } },
                 { id = 98362, name = "To Thunder Bluff", npc = "Dendrite Starblaze", faction = "Horde", mapID = 80, x = 0.5621, y = 0.3064, location = "Dendrite Starblaze, Nighthaven, Moonglade", gameVersions = { forever = true } },
+            },
+        },
+        {
+            -- The druid's Sunken Temple quest (level 52): Torwa Pathfinder's toxin for
+            -- Un'Goro's devilsaurs. Any trainer passes on the call (one per faction shown).
+            chapter = "A Better Ingredient",
+            requiredLevel = 52,
+            summary = "A hunter named Torwa Pathfinder has asked for a druid's help, saying only a druid has the skills and the respect for nature he needs. He camps where the road from Tanaris enters Un'Goro Crater.",
+            recap = "Torwa Pathfinder is a hunter who doesn't want to kill anything he doesn't have to. The devilsaurs of Un'Goro make hunting there deadly, and killing one only lets another move into its ground, so he meant to calm them instead, with a toxin that wouldn't kill. I gathered bloodcap from the bloodpetal sprouts and stings from the Gorishi wasps in the south of the crater, and Torwa mixed them with the crater's soil.\n\nThen I had to stab a living devilsaur with a barb dipped in the stuff, which is not something I expected a druid's training to include, and the toxin proved too weak for anything that large. The stronger ingredient was a putrid vine from the guardian at the bottom of the Sunken Temple, so down we went, and I brought it back. Torwa said he wouldn't ask me to stab a devilsaur a second time, and I made no move to volunteer.",
+            quests = {
+                { id = 9063, name = "Torwa Pathfinder", npc = "Mathrengyl Bearwalker", faction = "Alliance", optional = true, mapID = 1457, x = 0.3480, y = 0.0740, location = "Mathrengyl Bearwalker, Darnassus" },
+                { id = 9063, name = "Torwa Pathfinder", npc = "Turak Runetotem", faction = "Horde", optional = true, mapID = 1456, x = 0.7640, y = 0.2740, location = "Turak Runetotem, Thunder Bluff" },
+                { id = 9052, name = "Bloodpetal Poison", npc = "Torwa Pathfinder", mapID = 1449, x = 0.7160, y = 0.7600, location = "Torwa Pathfinder, Un'Goro Crater" },
+                { id = 9051, name = "Toxic Test", npc = "Torwa Pathfinder", mapID = 1449, x = 0.7160, y = 0.7600, location = "Torwa Pathfinder, Un'Goro Crater" },
+                { id = 9053, name = "A Better Ingredient", npc = "Torwa Pathfinder", instance = "dungeon", mapID = 1449, x = 0.7160, y = 0.7600, location = "Torwa Pathfinder, Un'Goro Crater" },
             },
         },
     },
