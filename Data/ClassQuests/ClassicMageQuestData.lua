@@ -72,7 +72,8 @@ SM.ClassicMageQuestData = {
             chapter = "Boughs in the Wind",
             requiredLevel = 10,
             -- WoW Forever's Legacy challenges for the level reached along the way
-            -- (each under two IDs; the one Forever lists is shown).
+            -- (each under two IDs; the one Forever lists is shown). The Skyborne's
+            -- chapter: the other mages' is on The Invisible World.
             legacyChallenges = {
                 { 61994, 63978 },  -- Novice Mage (level 25)
             },
@@ -134,6 +135,12 @@ SM.ClassicMageQuestData = {
             -- trainers' summons are optional; Jennea and Anastasia give the rest.
             chapter = "The Invisible World",
             requiredLevel = 15,
+            -- WoW Forever's Legacy challenges for the level reached along the way
+            -- (each under two IDs; the one Forever lists is shown). For the mages
+            -- of the older races: the Skyborne's is on Boughs in the Wind.
+            legacyChallenges = {
+                { 61994, 63978 },  -- Novice Mage (level 25)
+            },
             summaryAlliance = "Your teachers think you're ready for your true lessons and a place in the secret war the mages wage. Jennea Cannon in Stormwind has a task that will open your first window into the invisible world.",
             summaryHorde = "The mages of the Undercity have detected a magical disturbance inside the city itself. Anastasia Hartwell wants a mage of the Horde to investigate it.",
             recapAlliance = "Jennea Cannon promised me my first window into the invisible world, and it turned out to be a tavern. Strange invisible creatures were wandering the Blue Recluse in Stormwind, and she feared a mana rift had formed there. I read the cantation of manifestation to make them visible, subdued them and caught three in containment coffers so she could work out how they slipped into our world. My value to the society of mages grows, she said, and I don't disagree.\n\nThen came my first wizard's robe. Wynne Larson of the Larson Clothiers needed linen, which is easy to find, and charged rift gems, which are only found in the dwarven miners' crates in the Silver Stream Mine of Loch Modan, which is less easy. I brought her both, and she wove the gems into a Manaweave Robe. When people ask where I got it, she wants me to mention her shop, though I plan to tell them I earned it.",
