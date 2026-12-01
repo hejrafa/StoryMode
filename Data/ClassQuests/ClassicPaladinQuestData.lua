@@ -34,6 +34,9 @@ SM.ClassicPaladinQuestData = {
         ["The Test of Righteousness"] = 132401,
         ["A Paladin's Steed"] = 136103,
         ["The Charger"] = 136103,
+        ["The Tome of Divinity"] = "Interface\\Icons\\spell_holy_resurrection",  -- Redemption
+        ["The Tome of Nobility"] = "Interface\\Icons\\spell_nature_swiftness",  -- Summon Warhorse
+        ["Forging the Mightstone"] = "Interface\\Icons\\inv_stone_15",  -- the Holy Mightstone
     },
 
     npcDisplayIDs = {
@@ -57,6 +60,20 @@ SM.ClassicPaladinQuestData = {
         ["Deathguard Billmuth"] = 7117,
         ["Deathguard Falgan"] = 1666,
         ["Lumina Windsinger"] = 131648,
+        -- Added givers' models from the cmangos Classic database.
+        ["Brother Wilhelm"] = 1299,
+        ["Brandur Ironhammer"] = 3087,
+        ["Stephanie Turner"] = 4888,
+        ["Gazin Tenorm"] = 4887,
+        ["Henze Faulk"] = 4886,
+        ["Azar Stronghammer"] = 1622,
+        ["Tiza Battleforge"] = 4892,
+        ["John Turner"] = 4889,
+        ["Muiredon Battleforge"] = 4891,
+        ["Narm Faulk"] = 4890,
+        ["Arthur the Faithful"] = 3284,
+        ["Commander Ashlam Valorfist"] = 10151,
+        ["High Priest Thel'danis"] = 11395,
     },
 
     chapters = {
@@ -108,6 +125,39 @@ SM.ClassicPaladinQuestData = {
                 { id = 94438, name = "A Lesson in Divinity", npc = "Deathguard Billmuth", faction = "Horde", location = "Deathguard Billmuth, Bandarion Keep, Tirisfal Glades", gameVersions = { forever = true } },
                 { id = 94440, name = "A Lesson in Divinity", npc = "Deathguard Falgan", faction = "Horde", location = "Deathguard Falgan, Venomweb Vale, Tirisfal Glades", gameVersions = { forever = true } },
                 { id = 94441, name = "A Lesson in Divinity", npc = "Deathguard Billmuth", faction = "Horde", location = "Deathguard Billmuth, Bandarion Keep, Tirisfal Glades", gameVersions = { forever = true } },
+            },
+        },
+        {
+            -- The Alliance paladin's Redemption: Duthorian Rall in Stormwind for
+            -- humans, Tiza Battleforge in Ironforge for dwarves. Any trainer's
+            -- breadcrumb leads there; one per race is shown, optional, as a
+            -- paladin takes only one.
+            chapter = "The Tome of Divinity",
+            requiredLevel = 12,
+            summary = "The senior paladins have been talking about you, and kindly. It's time you were tested on what the Tome of Divinity teaches. Seek Duthorian Rall in Stormwind's Cathedral of Light, or Tiza Battleforge in Ironforge's Hall of Mysteries.",
+            recap = "The Tome of Divinity says a paladin is measured by the good done, not just the evil smitten. Then they test you on it, which seems fair.\n\nFirst test: find someone who needs help. The Turners run an orphanage in Stormwind for children the Scourge left without families, and they were short of linen for clothes, so I brought linen. It isn't glorious, but somebody has to, and the children were pleased.\n\nThen they handed me the Symbol of Life and sent me after a paladin named Faulk, who'd held off the enemy so a friend could get away and hadn't gotten away himself. I called on the Light, and Faulk got back up, still set on the enemy's papers, so I fetched those too. Afterward I was taught to bring back the fallen on my own. It still amazes me a little.",
+            quests = {
+                { id = 2998, name = "Tome of Divinity", npc = "Brother Wilhelm", race = "Human", faction = "Alliance", optional = true, mapID = 1429, x = 0.4100, y = 0.6600, location = "Brother Wilhelm, Elwynn Forest" },
+                { id = 3681, name = "Tome of Divinity", npc = "Brandur Ironhammer", race = "Human", faction = "Alliance", optional = true, mapID = 1455, x = 0.2340, y = 0.0620, location = "Brandur Ironhammer, Ironforge" },
+                { id = 1642, name = "The Tome of Divinity", npc = "Duthorian Rall", race = "Human", faction = "Alliance", mapID = 1453, x = 0.3940, y = 0.3060, location = "Duthorian Rall, Stormwind" },
+                { id = 1643, name = "The Tome of Divinity", npc = "Duthorian Rall", race = "Human", faction = "Alliance", mapID = 1453, x = 0.3940, y = 0.3060, location = "Duthorian Rall, Stormwind" },
+                { id = 1644, name = "The Tome of Divinity", npc = "Stephanie Turner", race = "Human", faction = "Alliance", mapID = 1453, x = 0.5640, y = 0.6140, location = "Stephanie Turner, Stormwind" },
+                { id = 1780, name = "The Tome of Divinity", npc = "Stephanie Turner", race = "Human", faction = "Alliance", mapID = 1453, x = 0.5640, y = 0.6140, location = "Stephanie Turner, Stormwind" },
+                { id = 1781, name = "The Tome of Divinity", npc = "Duthorian Rall", race = "Human", faction = "Alliance", mapID = 1453, x = 0.3940, y = 0.3060, location = "Duthorian Rall, Stormwind" },
+                { id = 1786, name = "The Tome of Divinity", npc = "Gazin Tenorm", race = "Human", faction = "Alliance", mapID = 1453, x = 0.3860, y = 0.2660, location = "Gazin Tenorm, Stormwind" },
+                { id = 1787, name = "The Tome of Divinity", npc = "Henze Faulk", race = "Human", faction = "Alliance", mapID = 1429, x = 0.7240, y = 0.5140, location = "Henze Faulk, Elwynn Forest" },
+                { id = 1788, name = "The Tome of Divinity", npc = "Gazin Tenorm", race = "Human", faction = "Alliance", mapID = 1453, x = 0.3860, y = 0.2660, location = "Gazin Tenorm, Stormwind" },
+                { id = 2997, name = "Tome of Divinity", npc = "Azar Stronghammer", race = "Dwarf", faction = "Alliance", optional = true, mapID = 1426, x = 0.4740, y = 0.5200, location = "Azar Stronghammer, Dun Morogh" },
+                { id = 2999, name = "Tome of Divinity", npc = "Brandur Ironhammer", race = "Dwarf", faction = "Alliance", optional = true, mapID = 1455, x = 0.2340, y = 0.0620, location = "Brandur Ironhammer, Ironforge" },
+                { id = 3000, name = "Tome of Divinity", npc = "Lord Grayson Shadowbreaker", race = "Dwarf", faction = "Alliance", optional = true, mapID = 1453, x = 0.3720, y = 0.3300, location = "Lord Grayson Shadowbreaker, Stormwind" },
+                { id = 1646, name = "The Tome of Divinity", npc = "Tiza Battleforge", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2640, y = 0.1200, location = "Tiza Battleforge, Ironforge" },
+                { id = 1647, name = "The Tome of Divinity", npc = "Tiza Battleforge", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2640, y = 0.1200, location = "Tiza Battleforge, Ironforge" },
+                { id = 1648, name = "The Tome of Divinity", npc = "John Turner", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2120, y = 0.5380, location = "John Turner, Ironforge" },
+                { id = 1778, name = "The Tome of Divinity", npc = "John Turner", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2120, y = 0.5380, location = "John Turner, Ironforge" },
+                { id = 1779, name = "The Tome of Divinity", npc = "Tiza Battleforge", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2640, y = 0.1200, location = "Tiza Battleforge, Ironforge" },
+                { id = 1783, name = "The Tome of Divinity", npc = "Muiredon Battleforge", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2340, y = 0.0840, location = "Muiredon Battleforge, Ironforge" },
+                { id = 1784, name = "The Tome of Divinity", npc = "Narm Faulk", race = "Dwarf", faction = "Alliance", mapID = 1426, x = 0.7820, y = 0.5800, location = "Narm Faulk, Dun Morogh" },
+                { id = 1785, name = "The Tome of Divinity", npc = "Muiredon Battleforge", race = "Dwarf", faction = "Alliance", mapID = 1455, x = 0.2340, y = 0.0840, location = "Muiredon Battleforge, Ironforge" },
             },
         },
         {
@@ -174,6 +224,20 @@ SM.ClassicPaladinQuestData = {
             },
         },
         {
+            -- The Alliance paladin's warhorse: Duthorian Rall gives it freely, for
+            -- now. Arthur the Faithful and Brandur Ironhammer send paladins to him;
+            -- both breadcrumbs are optional, as a paladin takes only one.
+            chapter = "The Tome of Nobility",
+            requiredLevel = 40,
+            summary = "Your dedication hasn't gone unnoticed. Duthorian Rall in Stormwind's Cathedral of Light has more lessons for you, and maybe more than lessons. Take them seriously.",
+            recap = "Duthorian Rall called me back to the Cathedral and said I'd earned a great gift. Then came the warning: for now it was given freely, but one day the same gift would be a much greater challenge for any paladin who wanted it. I said thank you and meant it.\n\nThe gift was a warhorse, summoned by the Light whenever I need one. The paladin who sent me to Duthorian told me not to let my status make me arrogant, which, from up in the saddle, is harder than it sounds.",
+            quests = {
+                { id = 4485, name = "The Tome of Nobility", npc = "Arthur the Faithful", faction = "Alliance", optional = true, mapID = 1453, x = 0.3840, y = 0.3240, location = "Arthur the Faithful, Stormwind" },
+                { id = 4486, name = "The Tome of Nobility", npc = "Brandur Ironhammer", faction = "Alliance", optional = true, mapID = 1455, x = 0.2340, y = 0.0620, location = "Brandur Ironhammer, Ironforge" },
+                { id = 1661, name = "The Tome of Nobility", npc = "Duthorian Rall", faction = "Alliance", mapID = 1453, x = 0.3940, y = 0.3060, location = "Duthorian Rall, Stormwind" },
+            },
+        },
+        {
             chapter = "A Paladin's Steed",
             requiredLevel = 40,
             -- WoW Forever's Legacy challenges for the level reached along the way
@@ -189,6 +253,20 @@ SM.ClassicPaladinQuestData = {
             quests = {
                 { id = 97022, name = "Report to Danitha", faction = "Horde", gameVersions = { forever = true } },
                 { id = 94971, name = "A Paladin's Steed", npc = "Danitha Morr", faction = "Horde", mapID = 1420, x = 0.2200, y = 0.4460, location = "Danitha Morr, Bandarion Keep, Tirisfal Glades", gameVersions = { forever = true } },
+            },
+        },
+        {
+            -- The paladin's Sunken Temple quest: a Holy Mightstone forged from
+            -- inert scourgestones at Chillwind Camp.
+            chapter = "Forging the Mightstone",
+            requiredLevel = 50,
+            summary = "Commander Ashlam Valorfist has sent out a call for a paladin of purity and valor. Lord Grayson Shadowbreaker passes it to you: find the commander at Chillwind Camp in the Western Plaguelands.",
+            recap = "Commander Ashlam Valorfist runs Chillwind Camp and doesn't hand out trust on the first day. First I gathered scourgestones off the undead for High Priest Thel'danis at Uther's Tomb, who purged the evil out of them. Thel'danis warned me the work draws every undead for miles, and wasn't worried about me, which I chose to take as a compliment.\n\nThe inert stone went back to Valorfist, and with it came the plan: forge the stones into a weapon to break the Scourge's ranks. Only the trolls in the Sunken Temple carry the right magic, in their voodoo feathers, so down I went. Valorfist claimed to have known all along that I wouldn't let them down. The Holy Mightstone I came back with was worth the trip.",
+            quests = {
+                { id = 8415, name = "Chillwind Point", npc = "Lord Grayson Shadowbreaker", faction = "Alliance", mapID = 1453, x = 0.3720, y = 0.3300, location = "Lord Grayson Shadowbreaker, Stormwind" },
+                { id = 8414, name = "Dispelling Evil", npc = "Commander Ashlam Valorfist", faction = "Alliance", mapID = 1422, x = 0.4280, y = 0.8400, location = "Commander Ashlam Valorfist, Western Plaguelands" },
+                { id = 8416, name = "Inert Scourgestones", npc = "High Priest Thel'danis", faction = "Alliance", mapID = 1422, x = 0.5180, y = 0.8240, location = "High Priest Thel'danis, Western Plaguelands" },
+                { id = 8418, name = "Forging the Mightstone", npc = "Commander Ashlam Valorfist", faction = "Alliance", instance = "dungeon", mapID = 1422, x = 0.4280, y = 0.8400, location = "Commander Ashlam Valorfist, Western Plaguelands" },
             },
         },
         {
