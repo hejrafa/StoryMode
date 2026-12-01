@@ -34,6 +34,7 @@ SM.ClassicShamanQuestData = {
         ["Call of Water"] = 135861,
         ["Call of Air"] = 136022,
         ["Elemental Mastery"] = 136075,
+        ["Death Knight Darkreaver"] = "Interface\\Icons\\inv_helmet_57",  -- Skyfury Helm, Sagorne's gift
     },
 
     npcDisplayIDs = {
@@ -52,6 +53,8 @@ SM.ClassicShamanQuestData = {
         ["Norric Lochthane"] = 143522,
         ["Minor Manifestation of Earth"] = 12110,
         ["Minor Manifestation of Water"] = 525,
+        -- Added givers' models from the cmangos Classic database.
+        ["Sagorne Creststrider"] = 13341,
     },
 
     chapters = {
@@ -151,7 +154,7 @@ SM.ClassicShamanQuestData = {
                 { id = 96135, name = "Heed My Call", npc = "Veyric Thunderhame", faction = "Alliance", mapID = 1417, x = 0.5980, y = 0.2740, location = "Veyric Thunderhame, Arathi Highlands", gameVersions = { forever = true } },
                 { id = 96016, name = "The Tempest's Weapons", npc = "Veyric Thunderhame", faction = "Alliance", mapID = 1417, x = 0.5980, y = 0.2740, location = "Veyric Thunderhame, Arathi Highlands", gameVersions = { forever = true } },
                 { id = 96136, name = "Call of Air", race = "Skyborne", gameVersions = { forever = true } },
-                { id = 1531, name = "Call of Air", excludeRace = "Skyborne", npc = "Searn Firewarder", faction = "Horde", mapID = 85, x = 0.3796, y = 0.3773, location = "Searn Firewarder, Orgrimmar" },
+                { id = 1531, altIds = { 1532 }, name = "Call of Air", excludeRace = "Skyborne", npc = "Searn Firewarder", faction = "Horde", mapID = 85, x = 0.3796, y = 0.3773, location = "Searn Firewarder, Orgrimmar" },
             },
         },
         {
@@ -171,6 +174,20 @@ SM.ClassicShamanQuestData = {
                 { id = 8411, name = "Mastering the Elements", npc = "Bath'rah the Windwatcher", faction = "Horde", mapID = 1416, x = 0.8040, y = 0.6300, location = "Bath'rah the Windwatcher, Ravenholdt Manor, Hillsbrad Foothills" },
                 { id = 8412, name = "Spirit Totem", npc = "Bath'rah the Windwatcher", faction = "Horde", mapID = 1416, x = 0.8040, y = 0.6300, location = "Bath'rah the Windwatcher, Ravenholdt Manor, Hillsbrad Foothills" },
                 { id = 8413, name = "Da Voodoo", npc = "Bath'rah the Windwatcher", faction = "Horde", optional = true, afterQuest = 8412, mapID = 1416, x = 0.8040, y = 0.6300, location = "Bath'rah the Windwatcher, Ravenholdt Manor, Hillsbrad Foothills", recap = "The spirit totem wasn't enough, it turned out. Bath'rah wanted voodoo in it, and the strongest voodoo around was in the feathers of six trolls down in the Sunken Temple. They were still using them. I took them anyway.\n\nBath'rah worked the feathers into the totem and announced it was about time a troll got a full night's rest, then handed me something from a long life of collecting, for my trouble. The spirits of that place still don't care for Bath'rah. Now they have to get past the totem first." },
+            },
+        },
+        {
+            -- The Horde shaman's Darkreaver (level 58): Sagorne Creststrider's
+            -- divination scryer for the Great Ossuary in Scholomance. The Alliance's,
+            -- on WoW Forever, is The Darkreaver Menace.
+            chapter = "Death Knight Darkreaver",
+            requiredLevel = 58,
+            faction = "Horde",
+            summary = "Sagorne Creststrider in Orgrimmar's Valley of Wisdom has a pressing matter, both material and spiritual: a device to pierce the shadows of a chamber deep in Scholomance. First it needs two rare diamonds.",
+            recap = "Sagorne Creststrider was building a divination scryer to see through the shadows of the Great Ossuary in Scholomance, and it needed an Azerothian diamond and a pristine black one. Sagorne didn't have the means, so I found them.\n\nThe scryer was for Death Knight Darkreaver, who lorded over the Ossuary and meant to twist the spirit realm to his own ends. I used it in the Ossuary's heart, fought off the spirits it called up, and when Darkreaver himself came, we finished him, and I carried his head back to Orgrimmar. Sagorne said his death should restore the fetters that anchor the spirit realm. I'd like to think the spirits noticed.",
+            quests = {
+                { id = 7667, name = "Material Assistance", npc = "Sagorne Creststrider", faction = "Horde", mapID = 1454, x = 0.3840, y = 0.3600, location = "Sagorne Creststrider, Orgrimmar" },
+                { id = 8258, name = "The Darkreaver Menace", npc = "Sagorne Creststrider", faction = "Horde", instance = "dungeon", mapID = 1454, x = 0.3840, y = 0.3600, location = "Sagorne Creststrider, Orgrimmar" },
             },
         },
         {
