@@ -57,6 +57,10 @@ SM.ClassicRogueQuestData = {
         -- Quest givers' models from Wowhead's WoW Forever data.
         ["Fahrad"] = 5528,
         ["Zan Shivsproket"] = 7004,
+        ["Ormok"] = 1328,
+        ["Lord Jorach Ravenholdt"] = 6572,
+        -- As the Classic mage story has him.
+        ["Archmage Xylem"] = 7591,
     },
 
     chapterIcons = {
@@ -64,6 +68,7 @@ SM.ClassicRogueQuestData = {
         ["The Dead Drop"] = "Interface\\Icons\\inv_misc_horn_04",  -- the Horn of Xelthos, C's first job
         ["Ravenholdt"] = 132331,
         ["Fool Me Twice"] = "Interface\\Icons\\inv_jewelry_necklace_26",  -- the Talisman of Kazdor
+        ["The Azure Key"] = "Interface\\Icons\\inv_misc_key_08",  -- the Azure Key, Morphaz's
     },
 
     chapters = {
@@ -150,6 +155,23 @@ SM.ClassicRogueQuestData = {
                 { id = 80453, name = "Best Laid Plans", npc = "Fahrad", gameVersions = { forever = true } },
                 { id = 80454, name = "One Last Drop", npc = "Zan Shivsproket", gameVersions = { forever = true } },
                 { id = 80455, name = "Biding Our Time", npc = "Dead Drop", gameVersions = { forever = true } },
+            },
+        },
+        {
+            -- Any city's rogue trainer passes on Lord Jorach Ravenholdt's
+            -- summons (Osborne, Hulfdan Blackbeard and Syurna for the
+            -- Alliance, Ormok and Miles Dexter for the Horde); one for each
+            -- faction is shown.
+            chapter = "The Azure Key",
+            requiredLevel = 50,
+            summary = "Your trainer has a quiet word for you: Lord Jorach Ravenholdt wants to see you at the manor. The matter is secret, and that's all anyone will say. Lord Ravenholdt doesn't send for just anyone.",
+            recap = "When Lord Ravenholdt sends for you, you go. His lordship had lost a little blue bag, and what was in it was a private matter, so I didn't ask. The thieves were already dead. They couldn't get it open either, so they'd sold it to a Timbermaw shaman in Azshara as a holy relic. I got it back, and let's leave it there.\n\nArchmage Xylem had to take the enchantment off the bag, but some savages had torn up the books for that. So I spent a while squashing oozes for the scraps, because oozes pick up everything. Xylem allowed I might not be worthless after all, which from an archmage is high praise.\n\nThat left the key, held by a green drake called Morphaz deep in the Sunken Temple. Morphaz didn't want to part with it. I brought it back anyway, and Lord Ravenholdt let me pick something from the good stores. I still don't know what's in the bag.",
+            quests = {
+                { id = 8233, name = "A Simple Request", npc = "Osborne the Night Man", faction = "Alliance", mapID = 84, x = 0.7400, y = 0.5200, location = "SI:7, Old Town, Stormwind, then Ravenholdt Manor" },
+                { id = 8233, name = "A Simple Request", npc = "Ormok", faction = "Horde", mapID = 85, x = 0.4400, y = 0.5440, location = "Cleft of Shadow, Orgrimmar, then Ravenholdt Manor" },
+                { id = 8234, name = "Sealed Azure Bag", npc = "Lord Jorach Ravenholdt", mapID = 1416, x = 0.8600, y = 0.7900, location = "Lord Jorach Ravenholdt, Ravenholdt Manor, Alterac Mountains" },
+                { id = 8235, name = "Encoded Fragments", npc = "Archmage Xylem", mapID = 76, x = 0.2971, y = 0.4052, location = "Archmage Xylem, Azshara" },
+                { id = 8236, name = "The Azure Key", npc = "Archmage Xylem", instance = "dungeon", mapID = 76, x = 0.2971, y = 0.4052, location = "Archmage Xylem, Azshara" },
             },
         },
     },
