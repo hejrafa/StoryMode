@@ -21,12 +21,13 @@ jobs:
           fetch-depth: 0
 
       - name: Install Lua compiler
+        # lua5.1 checks the addon's syntax as the game reads it; lua5.4 runs
+        # the story harness (story-progress-check.mjs).
         run: |
           sudo apt-get update
-          sudo apt-get install -y lua5.1
-          if ! command -v luac >/dev/null 2>&1 && command -v luac5.1 >/dev/null 2>&1; then
-            sudo ln -s "$(command -v luac5.1)" /usr/local/bin/luac
-          fi
+          sudo apt-get install -y lua5.1 lua5.4
+          # luac stays Lua 5.1's, whichever one the alternatives pick.
+          sudo ln -sf "$(command -v luac5.1)" /usr/local/bin/luac
 
       - name: Validate release metadata
         shell: bash
