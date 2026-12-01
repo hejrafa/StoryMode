@@ -201,7 +201,7 @@ function SM.RefreshQuestCardTooltip(card, requestQuestData)
 
     -- Objectives are only useful for active, incomplete quests. Completed
     -- quests no longer keep live counters, which makes old objective lines stale.
-    local qComplete = SM.IsQuestFlaggedCompleted(card.questID)
+    local qComplete = SM.IsQuestComplete(card.questID)
     local hasObjectives = false
     -- In Explorer mode the next quest names its giver, not what they'll ask.
     if not qComplete and not card.offerOnly then

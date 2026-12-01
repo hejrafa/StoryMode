@@ -90,7 +90,23 @@ function SM.InvalidateProgressCache()
     if SM.InvalidateStoryStateCache then SM.InvalidateStoryStateCache() end
 end
 
+-- Quests handed in this session. Right after QUEST_TURNED_IN the game can
+-- still report a quest as not done and still in the log, and the turn-in's
+-- chapter and story checks (the CHAPTER COMPLETE and STORY COMPLETE banners)
+-- run before it catches up, so a quest counts as done once handed in. Taking
+-- it again (a repeatable) clears it.
+local turnedInThisSession = {}
+
+function SM.NoteQuestTurnedIn(questID)
+    if questID then turnedInThisSession[questID] = true end
+end
+
+function SM.NoteQuestAccepted(questID)
+    if questID then turnedInThisSession[questID] = nil end
+end
+
 function SM.IsQuestComplete(questID)
+    if turnedInThisSession[questID] then return true end
     return SM.IsQuestFlaggedCompleted(questID)
 end
 
@@ -263,6 +279,8 @@ function SM.GetQuestInstanceType(q)
 end
 
 function SM.IsQuestInLog(questID)
+    -- A quest just handed in can linger in the log for a moment (see above).
+    if turnedInThisSession[questID] then return false end
     return SM.GetLogIndexForQuestID(questID) ~= nil
 end
 

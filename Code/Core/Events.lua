@@ -519,10 +519,12 @@ function SM.InitializeCoreEvents(storyFrame)
             RefreshVisibleStoryList()
             scarletPetGUID = UnitGUID("pet")
         elseif event == "QUEST_TURNED_IN" then
+            SM.NoteQuestTurnedIn(arg1)
             InvalidateProgress()
             SM.CheckQuestCompletion(arg1)
             QueueLateStories()
         elseif event == "QUEST_ACCEPTED" then
+            SM.NoteQuestAccepted(arg2 or arg1)
             InvalidateProgress()
             QueueLateStories()
             local data = SM.FindQuestStory(arg2 or arg1)

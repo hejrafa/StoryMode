@@ -11,8 +11,20 @@ local categories = {
 
 local allQuestlines = {}
 local questlinesByID = {}
+-- Every entry a quest ID (or name) has, in registration order: one quest can
+-- have an entry per faction, race or starting city (Return to the Marsh has
+-- four givers), and the lookups take the one for this character.
 local questLookupByID = {}
 local questLookupByName = {}
+
+local function AddLookupEntry(lookup, key, entry)
+    local entries = lookup[key]
+    if not entries then
+        entries = {}
+        lookup[key] = entries
+    end
+    entries[#entries + 1] = entry
+end
 local questlineSortOrder = 0
 local registryReady = false
 local itemStepIDs = {}
@@ -213,10 +225,10 @@ local function NormalizeQuestlineData(data)
                 q._questIndex = questIndex
                 q._questIDs = SM.GetQuestIDs(q)
                 for _, questID in ipairs(q._questIDs) do
-                    questLookupByID[questID] = { story = data, quest = q, chapter = ch }
+                    AddLookupEntry(questLookupByID, questID, { story = data, quest = q, chapter = ch })
                 end
                 if q.name and q.name ~= "" then
-                    questLookupByName[q.name] = { story = data, quest = q, chapter = ch }
+                    AddLookupEntry(questLookupByName, q.name, { story = data, quest = q, chapter = ch })
                 end
                 if q.item then itemStepIDs[q.item] = true end
             end
@@ -339,22 +351,27 @@ local function IsLookupVisible(match)
     return SM.IsQuestForPlayer(match.quest) and not SM.ShouldHideQuest(match.quest)
 end
 
-function SM.FindQuestStory(questID)
-    if not questID then return nil end
-    local match = questLookupByID[questID]
-    if IsLookupVisible(match) then
-        return match.story, match.quest, match.chapter
+-- The character's entry among a key's entries. When several fit, the last
+-- registered wins, as it did when each key held a single entry.
+local function FindVisibleEntry(entries)
+    if not entries then return nil end
+    for i = #entries, 1, -1 do
+        local match = entries[i]
+        if IsLookupVisible(match) then
+            return match.story, match.quest, match.chapter
+        end
     end
     return nil
 end
 
+function SM.FindQuestStory(questID)
+    if not questID then return nil end
+    return FindVisibleEntry(questLookupByID[questID])
+end
+
 function SM.FindQuestStoryByName(questName)
     if not questName or questName == "" then return nil end
-    local match = questLookupByName[questName]
-    if IsLookupVisible(match) then
-        return match.story, match.quest, match.chapter
-    end
-    return nil
+    return FindVisibleEntry(questLookupByName[questName])
 end
 
 function SM.LocalizeContentRegistry()
