@@ -1027,6 +1027,10 @@ tabScarletHit:SetScript("OnClick", function() SM.SelectDetailTab("scarlet") end)
 
 -- ── Main entry point ────────────────────────────────────────────────────────
 function SM.UpdateStoryDetail(data)
+    -- Another story, or the start page, opens at its top. Kept where the
+    -- last page was scrolled to, it started there and crept up as its page
+    -- was measured again (SM.FitDetailPageTo) and came out shorter.
+    if data ~= currentStoryData then detailScroll:SetVerticalScroll(0) end
     if not data then
         currentStoryData = nil
         SM.ShowDetail(false)
