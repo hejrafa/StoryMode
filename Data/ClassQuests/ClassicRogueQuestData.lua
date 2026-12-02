@@ -16,6 +16,16 @@ SM.ClassicRogueQuestData = {
         Alliance = "Westfall / Ravenholdt",
         Horde = "The Barrens / Hillsbrad Foothills / Ravenholdt",
     },
+    -- Each race's first jobs are in its own starting zone.
+    zoneByRace = {
+        Human = "Elwynn Forest / Westfall / Ravenholdt",
+        Dwarf = "Dun Morogh / Westfall / Ravenholdt",
+        Gnome = "Dun Morogh / Westfall / Ravenholdt",
+        NightElf = "Teldrassil / Westfall / Ravenholdt",
+        Orc = "Durotar / The Barrens / Hillsbrad Foothills / Ravenholdt",
+        Troll = "Durotar / The Barrens / Hillsbrad Foothills / Ravenholdt",
+        Scourge = "Tirisfal Glades / The Barrens / Hillsbrad Foothills / Ravenholdt",
+    },
     expansion = "Classic",
     class = "ROGUE",
     gameVersions = { classicEra = true, tbc = true },

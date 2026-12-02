@@ -105,6 +105,11 @@ function SM.LocalizeContentData(data)
     LocalizeField(data, "achievementName")
     LocalizeField(data, "description")
     LocalizeField(data, "zone")
+    for _, lines in ipairs({ data.zoneByFaction or false, data.zoneByRace or false }) do
+        if lines then
+            for key in pairs(lines) do LocalizeField(lines, key) end
+        end
+    end
     LocalizeField(data, "expansion")
     LocalizeField(data, "adventureGuideInstanceName")
 

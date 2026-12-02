@@ -327,6 +327,13 @@ end
 function SM.GetQuestlineZoneText(data)
     RefreshPlayerContext()
     if not data then return "" end
+    -- Where each race's first quests differ, the line starts where this
+    -- character's do (zoneByRace, by race file): Classic and WoW Forever's
+    -- story cards show only that first zone.
+    if data.zoneByRace then
+        local raceZone = data.zoneByRace[playerRace]
+        if raceZone and raceZone ~= "" then return raceZone end
+    end
     if data.zoneByFaction then
         local factionZone = data.zoneByFaction[playerFaction]
         if factionZone and factionZone ~= "" then return factionZone end
