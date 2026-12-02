@@ -1393,6 +1393,7 @@ SM.ForeverQuestTextLocalized = {
     [93196] = "Haltet Euren Ruf bei den Magram aufrecht und führt ein Nekromantieritual durch, um Khan Jehn wiederzuerwecken. Der Ritualplatz befindet sich in einem Zelt am See in der Mitte von Magram.",
     [93320] = "Meldet Euch bei Yorana Windyreed im östlichen Wachturm im Böenbeerentiefland.",
     [93341] = "Untersucht die Verlorenen Gärten in der Nähe von Shen'dralas und kehrt anschließend zurück zu Mithera im nahegelegenen Tempel.",
+    [93362] = "Merzt Pflanzen im Verlorenen Garten aus und kehrt anschließend zurück zu Mithera in Shen'dralas.",
     [93394] = "Sucht Magister Kirandis im Tempel von Shen'dralas.",
     [93404] = "Wagt Euch nach Maraudon, beschafft eine Phiole mit Erdgesangwasser und bringt sie zu Woodwyrd in den Verlassenen Gärten in Desolace.",
     [93461] = "Sprecht mit Rathiril Sunlance und Coriella Calmbreeze in Shen'dar.",

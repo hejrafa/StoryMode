@@ -139,6 +139,10 @@ SM.ForeverShendralasData = {
                 { id = 93604, name = "Agamaggan's Blood", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93606, name = "Not on Squealing Terms", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93609, name = "Forlorn Necklace", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
+                -- Mithera's side errand once the necklace is gone: no chain on
+                -- Wowhead and it doesn't move the story, so it's optional, and
+                -- last, so the chain's quests done don't mark it passed.
+                { id = 93362, name = "What They've Done to My Peonies", npc = "Mithera", location = "the temple, Shen'dralas", optional = true, gameVersions = { forever = true } },
             },
         },
     },

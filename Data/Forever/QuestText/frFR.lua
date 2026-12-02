@@ -1393,6 +1393,7 @@ SM.ForeverQuestTextLocalized = {
     [93196] = "Maintenez votre réputation auprès des Magram et exécutez un rituel de nécromancie pour ressusciter le khan Jehn. Vous trouverez le site rituel dans une tente du lac situé au centre du village Magram.",
     [93320] = "Allez voir Yorana Roseauvent à la tour de guet orientale dans les plaines Aérelles.",
     [93341] = "Explorez les Jardins de la mélancolie près de Shen’dralas, puis retournez voir Mithera au temple voisin.",
+    [93362] = "Abattez des plantes dans les jardins Lugubres, puis retournez voir Mithéra, à Shen’dralas.",
     [93394] = "Trouvez le magistère Kirandis à l’intérieur du temple de Shen’dralas.",
     [93404] = "Aventurez-vous dans Maraudon pour récupérer une fiole d’eau de Chanteterre, puis rapportez-la à Woodwyrd aux Jardins de la mélancolie, en Desolace.",
     [93461] = "Parlez à Rathiril Lance-Solaire et Coriella Calmebrise à Shen’dar.",

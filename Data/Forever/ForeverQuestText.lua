@@ -1394,6 +1394,7 @@ SM.ForeverQuestText = {
     [93196] = "Maintain your reputation with the Magram and perform a necromancy ritual to resurrect Khan Jehn. The ritual site can be found in a tent at the central lake of Magram Village.",
     [93320] = "Report to Yorana Windyreed at the eastern watchtower in the Gustberry Lowlands.",
     [93341] = "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.",
+    [93362] = "Cull plants in the Forlorn Garden and then return to Mithera at Shen'dralas.",
     [93394] = "Locate Magister Kirandis inside the temple of Shen'dralas.",
     [93404] = "Venture to Maraudon and recover a Vial of Earth Song Water and return it to Woodwyrd at the Forlorn Gardens in Desolace.",
     [93461] = "Speak with Rathiril Sunlance and Coriella Calmbreeze in Shen'dar Village.",

@@ -1388,6 +1388,7 @@ SM.ForeverQuestTextLocalized = {
     [93196] = "Mantieni la tua reputazione con i Magram ed esegui un rituale negromantico per resuscitare Khan Jehn. Il sito rituale si trova in una tenda presso il lago centrale del Villaggio dei Magram.",
     [93320] = "Fai rapporto a Yorana Windyreed alla torre di guardia orientale nei Bassopiani di Gustberry.",
     [93341] = "Indaga nei Giardini Desolati vicino a Shen'dralas, poi torna da Mithera al tempio vicino.",
+    [93362] = "Sfoltisci le piante nei Giardini Desolati, poi torna da Mithera a Shen'dralas.",
     [93394] = "Trova il Magistro Kirandis all'interno del tempio di Shen'dralas.",
     [93404] = "Avventurati a Maraudon, recupera una Fiala d'Acqua del Canto della Terra e portala a Woodwyrd nei Giardini Desolati, a Desolanda.",
     [93461] = "Parla con Rathiril Sunlance e Coriella Calmbreeze nel Villaggio di Shen'dar.",

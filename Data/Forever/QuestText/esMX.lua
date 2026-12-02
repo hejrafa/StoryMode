@@ -1393,6 +1393,7 @@ SM.ForeverQuestTextLocalized = {
     [93196] = "Mantén tu reputación con los Magram y realiza un ritual de nigromancia para resucitar al Khan Jehn. El sitio de ritual se encuentra en una tienda junto al lago central del Poblado Magram.",
     [93320] = "Preséntate ante Yorana Junco Alabeado en la torre de vigilancia oriental, en los Bajíos Ventobaya.",
     [93341] = "Investiga los Jardines Desolados cerca de Shen'dralas y regresa con Mithera en el templo cercano.",
+    [93362] = "Elimina plantas en los Jardines Desolados y luego regresa con Mithera en Shen'dralas.",
     [93394] = "Encuentra al Magister Kirandis en el interior del templo de Shen'dralas.",
     [93404] = "Aventúrate en Maraudon, recupera un vial de agua del Canto de la Tierra y llévaselo a Woodwyrd en Los Jardines Desolados, en Desolace.",
     [93461] = "Habla con Rathiril Lanzasol y Coriella Brisacalma en la Aldea Shen'dar.",

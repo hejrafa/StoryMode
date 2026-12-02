@@ -1393,6 +1393,7 @@ SM.ForeverQuestTextLocalized = {
     [93196] = "Mantenha sua reputação com os Magram e realize um ritual de necromancia para ressuscitar Khan Jehn. O local do ritual fica em uma tenda junto ao lago central da Aldeia Magram.",
     [93320] = "Apresente-se a Yorana Canavento na torre de guarda oriental nos Baixios dos Lufopomos.",
     [93341] = "Investigue os Jardins Desolados perto de Shen'dralas e então fale novamente com Mithera no templo próximo.",
+    [93362] = "Mate as plantas nos Jardins Desolados e depois fale novamente com Mithera em Shen'dralas.",
     [93394] = "Localize o Magíster Kirandis dentro do templo de Shen'dralas.",
     [93404] = "Aventure-se em Maraudon, recupere uma Ampola de Água da Canção da Terra e leve-a para Woodwyrd nos Jardins Desamparados, em Desolação.",
     [93461] = "Fale com Rathiril Arrebol e Coriella Ventocalmo na Aldeia de Shen'dar.",
