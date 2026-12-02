@@ -552,15 +552,12 @@ local function LayoutObjectives(card, list, top)
         local line = math.floor((i - 1) / 2)
         local y = -(top + line * (CARD.rowHeight + CARD.rowGapY))
         row:ClearAllPoints()
-        if #list == 1 then
-            -- A lone objective spans the card instead of half of it.
-            row:SetWidth(width)
-            row:SetPoint("TOPLEFT", card, "TOPLEFT", CARD.rowInset, y)
-        elseif i % 2 == 1 then
-            row:SetWidth(cellWidth)
+        -- Two to a row; a lone objective takes the left half, as the first
+        -- of a pair would.
+        row:SetWidth(cellWidth)
+        if i % 2 == 1 then
             row:SetPoint("TOPLEFT", card, "TOPLEFT", CARD.rowInset, y)
         else
-            row:SetWidth(cellWidth)
             row:SetPoint("TOPRIGHT", card, "TOPRIGHT", -CARD.rowInset, y)
         end
         row.text:SetWidth(row:GetWidth() - 30)
