@@ -14,7 +14,8 @@
 //
 //   node _Dev/tools/forever-quest-scan.mjs text [root] [--objectives file.json] [--wowhead] [--locale xxXX]
 //     Writes Data/Forever/ForeverQuestText.lua: the objective line of every
-//     quest the Forever stories use, for the quest cards. The game empties
+//     quest the Forever stories use, for the quest cards: each step's own ID
+//     (not its altIds), less the NO_OBJECTIVE hand-in quests. The game empties
 //     its quest cache now and then, so lines for quests the cache no longer
 //     holds are kept from the file, or else taken from --objectives (a saved
 //     scan, a JSON list of { id, objective }), or with --wowhead from
@@ -60,7 +61,8 @@
 //
 //   node _Dev/tools/forever-quest-scan.mjs audit [root] [--offline]
 //     Lists, per Forever story, the quests whose giver has no model, whose card
-//     has no objective in each language, or whose ID Forever doesn't know.
+//     has no objective in each language, or whose ID Forever doesn't know;
+//     then the objective lines text would no longer write.
 //
 // The quest cache only holds quests the client has asked the server about.
 // Run /sm scan in game and log out first, or the report only covers the quests
@@ -426,6 +428,16 @@ async function loadForeverStories(hiddenQuests = []) {
   return stories;
 }
 
+// The quests whose objective line a Forever quest card shows: each story
+// step's own ID (its foreverId there), the one QuestCard.lua's
+// GetQuestCardText looks up. A step's altIds only count it done; no card
+// shows their text. text writes these lines and audit checks them.
+function cardQuestIds(stories) {
+  const ids = new Set();
+  for (const story of stories) for (const quest of story.quests) ids.add(quest.id);
+  return ids;
+}
+
 function norm(value) {
   return (value || "").toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
 }
@@ -710,15 +722,34 @@ async function printQuests() {
 // Data/Forever/ForeverQuestText.lua: the game's own objective line for every
 // quest the Forever stories use, from the quest cache, for the Legacy-style
 // quest cards, in every client language.
-// Hand-in quests with no objective line in the game. Wowhead's tooltip shows
-// the giver's words instead ("Well, here you are $N - the completed Skeleton
-// Key…") or a placeholder, so --wowhead leaves them out.
+// Quests with no objective line for the cards: hand-in quests, which have
+// none in the game, and a few Wowhead has none for. Wowhead's tooltip shows
+// the giver's words instead (the reward text, "Well, here you are $N - the
+// completed Skeleton Key…", or the quest's description) or a placeholder,
+// as the game's cache may ("Log"). text writes no line for them and the
+// audit doesn't ask for one. text names Wowhead lines that sound like the
+// giver talking, to add here.
 const NO_OBJECTIVE = new Set([
-  1714,  // Essence of the Exile: the cauldron's description
+  // Hand-in quests: their reward or the spell they teach.
+  1682,  // Grey Iron Weapons
+  1693,  // Weapons of Elunite
+  1706, 1709, 1711, 1782,  // Grimand's Armor, Klockmort's Creation, Mathiel's Armor, Furen's Armor
   1792,  // Whirlwind Weapon
   1793,  // The Tome of Valor
+  1822,  // Heirloom Weapon
+  1843, 1845, 1847, 1848,  // Brutal Gauntlets, Brutal Helm, Brutal Legguards, Brutal Hauberk
+  1941, 1942, 1946, 1958, 1962,  // Tabetha's Lessons: Manaweave Robe, Astral Knot Garment, Nether-lace Garment, Celestial Power, Spellfire Robes
+  2361,  // Restoring the Necklace
+  5125,  // Aurius' Reckoning
   5505, 5511,  // The Key to Scholomance
+  5627, 5676, 5679, 5680,  // Benediction: Stars of Elune, Arcane Feedback, Dark Sacrifice, Shadowguard
+  7493, 7497,  // The Journey Has Just Begun
   78307, 78699,  // C's payments at the dead drop: "Log"
+  // Wowhead shows the description, in the giver's words.
+  1714,  // Essence of the Exile: the cauldron's description
+  4041,  // The Videre Elixir
+  5122,  // The Medallion of Faith
+  5525,  // Free Knot!
 ]);
 
 // Quests the game has that the client's QuestV2 table doesn't list, so their
@@ -737,6 +768,21 @@ const NOT_IN_QUEST_TABLES = new Set([
   5582,  // Healthy Dragon Scale (Scholomance)
 ]);
 
+// The cache's line says what the file's already says when they differ only
+// in spacing, or in counts the cache holds as $1oa-style tokens (as build
+// 71139's does), which the cards drop. The file keeps its line then.
+function saysTheSame(cacheText, fileText) {
+  const squash = (value) => value.replace(/\s+/g, " ").trim();
+  const pattern = squash(cacheText).split(/\$\d+o[a-z]/i).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(?:\\d+|\\$\\d+o[a-z])");
+  return new RegExp(`^${pattern}$`).test(squash(fileText));
+}
+
+// Wowhead's tooltip line for a quest it has no objective for is the giver
+// talking: thanks, the player by name, "I". text lists these to check.
+function soundsLikeTheGiver(text) {
+  return /\$[NnCc]\s*[,!]|,\s*\$[NnCc]\b|\bthank|(?<!Chapter )(?:\b|(?<=\$B))I(?:'(?:m|ve|ll|d))?\b(?!')|(^|[.!?]\s+|\$B)(Here(?:'s| is| are)|Well done|Excellent|Ah|Oh)\b|\b(you brought|take your pick)\b/i.test(text);
+}
+
 function readTextFile(text) {
   const lines = new Map();
   for (const match of text.matchAll(/^\s*\[(\d+)\] = "((?:[^"\\]|\\.)*)",$/gm)) lines.set(Number(match[1]), unescapeLuaString(match[2]));
@@ -752,15 +798,13 @@ async function writeQuestText() {
   const english = locale === "enUS";
   const cacheFile = option("wdb") || path.join(gameDir, "Cache", "WDB", locale, "questcache.wdb");
   const cache = (await exists(cacheFile)) ? await readQuestCache(cacheFile) : { quests: new Map(), locale, build: null };
-  const stories = await loadForeverStories([]);
-  const ids = new Set();
-  for (const story of stories) {
-    for (const quest of story.quests) for (const id of quest.ids || [quest.id]) ids.add(id);
-  }
+  const ids = cardQuestIds(await loadForeverStories([]));
   const out = questTextFile(locale);
   // Another language only has the quests the English file has a line for.
   const englishLines = english ? null : readTextFile(await readFile(questTextFile("enUS"), "utf8"));
-  const kept = (await exists(out)) ? readTextFile(await readFile(out, "utf8")) : new Map();
+  const keptFile = (await exists(out)) ? await readFile(out, "utf8") : "";
+  const kept = readTextFile(keptFile);
+  const keptBuild = keptFile.match(/quest cache \(build (\d+)\)/)?.[1];
   const saved = new Map();
   if (option("objectives")) {
     const list = JSON.parse(await readFile(option("objectives"), "utf8"));
@@ -776,19 +820,26 @@ async function writeQuestText() {
   const lines = [];
   const from = { cache: 0, saved: 0, kept: 0, wowhead: 0 };
   const missing = [];
+  const check = [];
   for (const id of [...ids].sort((a, b) => a - b)) {
     if (englishLines && !englishLines.has(id)) continue;
-    let text = cache.quests.get(id)?.objectivesText;
+    // A quest with nothing to show keeps no line, whatever the cache ("Log"),
+    // the file or Wowhead say.
+    if (NO_OBJECTIVE.has(id)) continue;
+    let text = cache.quests.get(id)?.objectivesText?.trimEnd();
+    if (text && kept.has(id) && saysTheSame(text, kept.get(id))) text = null;
     // Lines saved by an earlier scan were cut at 200 characters; read those again.
     const cutShort = (line) => line && line.length === 200 && !/[.!?…>)"']$/.test(line);
     if (text) from.cache++;
     // Wowhead's untranslated text starts with "[": never keep it.
     else if ((text = kept.get(id)) && !text.startsWith("[") && !(useWowhead && (cutShort(text) || refetch.has(id)))) from.kept++;
     else if ((text = saved.get(id))) from.saved++;
-    else if (useWowhead && !NO_OBJECTIVE.has(id)) {
+    else if (useWowhead) {
       text = (await wowheadObjective(id, locale))?.text;
       if (text) from.wowhead++;
-      await new Promise((resolve) => setTimeout(resolve, 250));
+      if (text && english && soundsLikeTheGiver(text)) check.push(id);
+      // About one request a second.
+      await new Promise((resolve) => setTimeout(resolve, 1000));
     }
     if (!text) { missing.push(id); continue; }
     // A translation of an English line can hold its line break as the two
@@ -798,8 +849,10 @@ async function writeQuestText() {
     for (const match of text.matchAll(/\$[A-Za-z0-9]+/g)) tokens.set(match[0], (tokens.get(match[0]) || 0) + 1);
     lines.push(`    [${id}] = "${text.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, "\\n")}",`);
   }
+  // The header names the build of the cache the newest lines came from.
+  const build = (from.cache && cache.build) || keptBuild;
   const sources = english
-    ? `the client's enUS quest cache${cache.build ? ` (build ${cache.build})` : ""} and earlier scans of it, and\n-- Wowhead's WoW Forever quest tooltips for quests the cache doesn't hold`
+    ? `the client's enUS quest cache${build ? ` (build ${build})` : ""} and earlier scans of it, and\n-- Wowhead's WoW Forever quest tooltips for quests the cache doesn't hold`
     : WOWHEAD_LOCALES[locale] !== undefined
       ? "Wowhead's WoW Forever quest tooltips in that language, and\n-- translations of the English lines where Wowhead has none"
       : "a translation of the English lines (Wowhead has no such language)";
@@ -821,6 +874,10 @@ async function writeQuestText() {
   console.log(`Wrote ${path.relative(root, out)}: ${lines.length} of ${englishLines ? englishLines.size : ids.size} quests `
     + `(${from.cache} from the cache, ${from.wowhead} from Wowhead, ${from.saved} from --objectives, ${from.kept} kept from the file).`);
   if (missing.length) console.log(`No line for ${missing.length}: ${missing.join(", ")}`);
+  if (check.length) {
+    console.log(`Wowhead's line reads like the giver talking for ${check.length}: ${check.join(", ")}. If one is a hand-in `
+      + "quest's reward text or the giver's description, not an objective, add it to NO_OBJECTIVE and run again.");
+  }
   console.log("Tokens:", [...tokens.entries()].sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t} ${n}`).join(", "));
 }
 
@@ -1129,10 +1186,11 @@ async function writeAudit() {
         if (known.has(quest.npc) || met.has(quest.npc)) totals.modelled++;
         else noModel.add(quest.npc);
       }
+      // The card shows the step's own ID's line (cardQuestIds).
+      for (const [locale, text] of texts) {
+        if (!text.has(quest.id) && !NO_OBJECTIVE.has(quest.id)) noText.set(locale, [...(noText.get(locale) || []), quest.id]);
+      }
       for (const id of quest.ids || [quest.id]) {
-        for (const [locale, text] of texts) {
-          if (!text.has(id) && !NO_OBJECTIVE.has(id)) noText.set(locale, [...(noText.get(locale) || []), id]);
-        }
         const title = scan?.titles.get(id);
         if (title === false) unknown.push(`${id} (no answer in /sm scan)`);
         else if (!title && idSets?.forever && !idSets.forever.has(id) && !NOT_IN_QUEST_TABLES.has(id)) unknown.push(`${id} (not in Forever's quest table${scan ? " or the scan" : ""})`);
@@ -1144,8 +1202,18 @@ async function writeAudit() {
     if (unknown.length) issues.push(`unknown quest IDs: ${unknown.join(", ")}`);
     lines.push(`## ${story.title} (${story.quests.length} quests)`, "", ...(issues.length ? issues.map((issue) => `- ${issue}`) : ["- nothing missing"]), "");
   }
+  // And the other way: lines text would no longer write.
+  const cardIds = cardQuestIds(stories);
+  const extra = [];
+  for (const [locale, text] of texts) {
+    const unread = [...text.keys()].filter((id) => !cardIds.has(id));
+    const handIn = [...text.keys()].filter((id) => NO_OBJECTIVE.has(id));
+    if (unread.length) extra.push(`- ${locale} lines no card shows: ${unread.join(", ")}`);
+    if (handIn.length) extra.push(`- ${locale} lines for quests with no objective: ${handIn.join(", ")}`);
+  }
+  lines.push("## Objective line files", "", ...(extra.length ? extra : ["- nothing extra"]), "");
   lines.splice(2, 0, `${totals.quests} quests in ${stories.length} stories; ${totals.modelled} of ${totals.givers} quests with a giver show the giver's model. `
-    + `Objective lines checked in ${[...texts.keys()].join(", ")}; ${NO_OBJECTIVE.size} hand-in quests have none in the game.`, "");
+    + `Objective lines checked in ${[...texts.keys()].join(", ")}; ${NO_OBJECTIVE.size} quests have none to show (NO_OBJECTIVE).`, "");
   await mkdir(reportDir, { recursive: true });
   const out = path.join(reportDir, "forever-audit.md");
   await writeFile(out, lines.join("\n"));
