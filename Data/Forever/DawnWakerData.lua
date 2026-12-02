@@ -15,7 +15,7 @@ local addonName, SM = ...
 -- not Baron Aquanis, a Classic quest many players do without it. Steps and
 -- places follow Wowhead's walkthrough by the WoW Secret Finding Discord
 -- (wowhead.com/forever/guide/dawn-waker-secret-walkthrough, updated
--- 2026-11-16).
+-- 2026-11-30).
 --
 -- Only a few steps are quests: An Unfortunate End (98372, the Night
 -- Watchman's Torch from a dead guard in Duskwood; 99267 is the copy for a
@@ -27,7 +27,9 @@ local addonName, SM = ...
 -- Item IDs are Wowhead Forever's.
 --
 -- The chain has no known end yet. The last chapter stops at the Scrawled
--- Note; when the community finds what comes after, it goes here.
+-- Note; when the community finds what comes after, it goes here. As of the
+-- walkthrough of 2026-11-30, players are trying the hilt at Altairus,
+-- with nothing confirmed, so it isn't a step yet.
 
 SM.ForeverDawnWakerData = {
     id = "dawn-waker",
@@ -96,7 +98,7 @@ SM.ForeverDawnWakerData = {
                 -- The torch that shows the hilt: a dead Night Watch guard in western Duskwood.
                 { id = 98372, altIds = { 99267 }, name = "An Unfortunate End", npc = "Night Watch Guard", mapID = 1431, x = 0.1700, y = 0.5480, location = "Duskwood", gameVersions = { forever = true } },
                 { id = 93161, name = "The Ancient Hilt", npc = "Ancient Hilt", mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle", gameVersions = { forever = true } },
-                { id = 97029, name = "Eluvi'ana", npc = "Ealaane Nimbuswalker", gameVersions = { forever = true } },
+                { id = 97029, name = "Eluvi'ana", npc = "Ealaane Nimbuswalker", objective = "Find the blade that belongs with the hilt and bring it to Ealaane Nimbuswalker. It isn't always in the same spot, so you may have to search Zephras Isle for it.", gameVersions = { forever = true } },
             },
         },
         {
@@ -131,7 +133,7 @@ SM.ForeverDawnWakerData = {
             quests = {
                 { item = 282548, name = "Star of Elune", mapID = 1444, x = 0.5850, y = 0.7160, location = "the ogre temple in southern Feralas", objective = "Wear the Ancient Heirloom and find the Shen'dralar Vault on the temple's ground floor. Four Ancient Switches around the temple must be pulled at the same moment to open it, so bring four friends.", gameVersions = { forever = true } },
                 { item = 282547, name = "Abyssal Mote", parallel = true, mapID = 1447, x = 0.6600, y = 0.5410, location = "under the water off Azshara", objective = "Finish the quests that begin with Kirith and end with Azsharite, then open the Abyssal Chest under the water in Azshara.", gameVersions = { forever = true } },
-                { item = 282431, name = "Tears of Anguish", parallel = true, mapID = 1452, x = 0.5360, y = 0.4320, location = "Lake Kel'theril, Winterspring", objective = "Once Mordent Evenshade has told you what the globe needs, take the Tears of Anguish from the Anguished Highborne and Suffering Highborne at Lake Kel'theril.", gameVersions = { forever = true } },
+                { item = 282431, name = "Tears of Anguish", parallel = true, mapID = 1452, x = 0.5360, y = 0.4320, location = "Lake Kel'theril, Winterspring", objective = "Once Mordent Evenshade has told you what the globe needs, collect 20 Tears of Anguish from the Anguished Highborne and Suffering Highborne at Lake Kel'theril. Not every one of them drops a tear.", gameVersions = { forever = true } },
             },
         },
         {
@@ -147,8 +149,15 @@ SM.ForeverDawnWakerData = {
             summary = "Mordent has heard the clean globe out, and sends you to the last prince of Eldre'Thalas in Dire Maul. Prince Tortheldrin remembers two blades. This is as far as anyone has followed the Dawn Waker so far.",
             recap = "Mordent sent me to Dire Maul, to Prince Tortheldrin, who spoke of two blades, Eluvi'ana and Eluvi'tor, and of knowledge kept for those honored in his court. I had one of the blades on my belt already.\n\nLorekeeper Lydros made me an Arcanum of Binding out of a libram, a black diamond, two brilliant shards and an arcane crystal, and I bound the old hilt with it. When I went back, the prince gave me a scrawled note. It's a short riddle. Day has to wake where night dances, and something has to be cast in flames born of air.\n\nThat's where the trail stops for now, for me and for everyone else hunting it. I keep the hilt and the Night Dancer together, in case the answer turns up.",
             quests = {
-                { id = 98685, name = "Libram of Binding", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", gameVersions = { forever = true } },
-                { item = 283387, name = "Scrawled Note", npc = "Prince Tortheldrin", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Use the Arcanum of Binding on the Ancient Hilt, then speak with Prince Tortheldrin again. The note's riddle is still unsolved.", gameVersions = { forever = true } },
+                { id = 98685, name = "Libram of Binding", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Finish Elven Legends first. It takes you into the library in Dire Maul's north wing, which opens with the Crescent Key from Pusillin in the east wing. Then bring Lorekeeper Lydros a Pristine Black Diamond, two Large Brilliant Shards, an Arcane Crystal and a Libram of Binding.", gameVersions = { forever = true },
+                    -- Lydros offers it only after Elven Legends, each faction's
+                    -- own quest from Feralas.
+                    guidanceQuests = {
+                        { id = 7482, name = "Elven Legends", npc = "Scholar Runethorn", faction = "Alliance", mapID = 69, x = 0.3100, y = 0.4420, location = "Feathermoon Stronghold, Feralas" },
+                        { id = 7481, name = "Elven Legends", npc = "Sage Korolusk", faction = "Horde", mapID = 69, x = 0.7440, y = 0.4400, location = "Camp Mojache, Feralas" },
+                    },
+                },
+                { item = 283387, name = "Scrawled Note", npc = "Prince Tortheldrin", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Use the Arcanum of Binding on the Ancient Hilt, then speak with Prince Tortheldrin again. Speak with him wearing the Royal Seal of Eldre'Thalas and he hints at the way, though you don't need the hint. The note's riddle is still unsolved.", gameVersions = { forever = true } },
             },
         },
     },

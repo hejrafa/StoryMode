@@ -223,6 +223,8 @@ end
 
 local function IsGuidanceQuestPending(guidanceQuest)
     if type(guidanceQuest) ~= "table" then return false end
+    -- A guidance quest for the other faction (or race) isn't the player's to do.
+    if not SM.IsQuestForPlayer(guidanceQuest) then return false end
     if guidanceQuest.id and SM.IsQuestComplete(guidanceQuest.id) then return false end
     return true
 end
