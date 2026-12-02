@@ -10,6 +10,23 @@ SM.ClassicWarriorQuestData = {
     title = "The Warrior's Trials",
     description = "Your warrior trainer has a practical lesson first: learn to stand, endure, and fight with discipline. After that, older tests wait beyond the starting grounds.\n\nSeek the instructors who send warriors to brawls, islands, charms, and a windwatcher's summons. The reward is a weapon, but the road is the real trial.",
     zone = "The Barrens / Stranglethorn Vale / Arathi Highlands",
+    zoneByFaction = {
+        Alliance = "Stormwind / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Horde = "Orgrimmar / The Barrens / Stranglethorn Vale / Arathi Highlands",
+    },
+    -- Each race's first trial is near home; races without one start
+    -- with their faction's trainers.
+    zoneByRace = {
+        Human = "Elwynn Forest / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Dwarf = "Dun Morogh / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Gnome = "Dun Morogh / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        NightElf = "Teldrassil / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Orc = "Durotar / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Troll = "Durotar / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Tauren = "Mulgore / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Scourge = "Tirisfal Glades / The Barrens / Stranglethorn Vale / Arathi Highlands",
+        Skyborne = "Zephras Isle / The Barrens / Stranglethorn Vale / Arathi Highlands",
+    },
     expansion = "Classic",
     class = "WARRIOR",
     gameVersions = { classicEra = true, tbc = true },

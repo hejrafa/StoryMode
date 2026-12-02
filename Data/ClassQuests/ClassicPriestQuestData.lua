@@ -9,6 +9,19 @@ SM.ClassicPriestQuestData = {
     title = "Benediction",
     description = "A priest's training starts small: a first robe earned by tending a wounded guard, and prayers only your own people teach. Later, the Cenarion Circle needs a cure from the Sunken Temple.\n\nAnd if the Eye of Divinity ever comes into your possession, Eris Havenfire waits in the Eastern Plaguelands with a trial that asks for more than quick hands and bright prayers.",
     zone = "Molten Core / Eastern Plaguelands",
+    zoneByFaction = {
+        Alliance = "Stormwind / Molten Core / Eastern Plaguelands",
+        Horde = "Undercity / Molten Core / Eastern Plaguelands",
+    },
+    -- Each race's first robe is near home; races without one start with
+    -- Cenarion Aid in a capital.
+    zoneByRace = {
+        Human = "Elwynn Forest / Molten Core / Eastern Plaguelands",
+        Dwarf = "Dun Morogh / Molten Core / Eastern Plaguelands",
+        NightElf = "Teldrassil / Molten Core / Eastern Plaguelands",
+        Troll = "Durotar / Molten Core / Eastern Plaguelands",
+        Scourge = "Tirisfal Glades / Molten Core / Eastern Plaguelands",
+    },
     expansion = "Classic",
     class = "PRIEST",
     gameVersions = { classicEra = true, tbc = true },

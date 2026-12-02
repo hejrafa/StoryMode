@@ -9,6 +9,13 @@ SM.ClassicWarlockQuestData = {
     title = "The Binding",
     description = "Warlock trainers do not offer power freely. They give names, errands, and circles, then ask whether you can bind what answers.\n\nBegin with the first summons and follow the darker lessons through demons, tomes, mounts, and bargains that always ask for more than coin.",
     zone = "Capital Cities / The Barrens / Burning Steppes / Dire Maul",
+    -- Each race's first imp is summoned near home.
+    zoneByRace = {
+        Human = "Elwynn Forest / The Barrens / Burning Steppes / Dire Maul",
+        Gnome = "Dun Morogh / The Barrens / Burning Steppes / Dire Maul",
+        Orc = "Durotar / The Barrens / Burning Steppes / Dire Maul",
+        Scourge = "Tirisfal Glades / The Barrens / Burning Steppes / Dire Maul",
+    },
     expansion = "Classic",
     class = "WARLOCK",
     gameVersions = { classicEra = true, tbc = true },

@@ -9,6 +9,21 @@ SM.ClassicHunterQuestData = {
     title = "The Hunter's Path",
     description = "When your hunter trainer turns from weapons to trust, learn how to tame and train a beast. Later, if an ancient leaf ever finds its way into your hands, answer the stranger calling from Felwood.",
     zone = "Teldrassil / Dun Morogh / Mulgore / Durotar / Felwood / Molten Core",
+    zoneByFaction = {
+        Alliance = "Ironforge / Felwood / Molten Core",
+        Horde = "Orgrimmar / Felwood / Molten Core",
+    },
+    -- Each race's first hunt is near home; races without one start with
+    -- The Hunter's Charm in a capital.
+    zoneByRace = {
+        Human = "Elwynn Forest / Felwood / Molten Core",
+        Dwarf = "Dun Morogh / Felwood / Molten Core",
+        NightElf = "Teldrassil / Felwood / Molten Core",
+        Orc = "Durotar / Felwood / Molten Core",
+        Troll = "Durotar / Felwood / Molten Core",
+        Tauren = "Mulgore / Felwood / Molten Core",
+        Skyborne = "Zephras Isle / Felwood / Molten Core",
+    },
     expansion = "Classic",
     class = "HUNTER",
     gameVersions = { classicEra = true, tbc = true },

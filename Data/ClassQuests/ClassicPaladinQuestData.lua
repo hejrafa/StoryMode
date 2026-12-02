@@ -16,6 +16,11 @@ SM.ClassicPaladinQuestData = {
         Alliance = "Stormwind / Ironforge / Western Plaguelands / Scholomance",
         Horde = "Tirisfal Glades / Silverpine Forest / Scholomance",
     },
+    -- Humans and dwarves start with the Tome of Divinity near home.
+    zoneByRace = {
+        Human = "Elwynn Forest / Stormwind / Western Plaguelands / Scholomance",
+        Dwarf = "Dun Morogh / Ironforge / Western Plaguelands / Scholomance",
+    },
     expansion = "Classic",
     class = "PALADIN",
     gameVersions = { classicEra = true, tbc = true },

@@ -15,6 +15,14 @@ SM.ClassicShamanQuestData = {
         Horde = "Durotar / Mulgore / The Barrens / Sunken Temple",
         Alliance = "Dun Morogh / Loch Modan / Wetlands / Arathi Highlands",
     },
+    -- Orcs and trolls call the earth in Durotar, tauren in Mulgore, the
+    -- Skyborne on Zephras Isle.
+    zoneByRace = {
+        Orc = "Durotar / The Barrens / Sunken Temple",
+        Troll = "Durotar / The Barrens / Sunken Temple",
+        Tauren = "Mulgore / The Barrens / Sunken Temple",
+        Skyborne = "Zephras Isle / Sunken Temple",
+    },
     expansion = "Classic",
     class = "SHAMAN",
     gameVersions = { classicEra = true, tbc = true },

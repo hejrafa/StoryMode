@@ -9,6 +9,15 @@ SM.ClassicDruidQuestData = {
     title = "The Cenarion Path",
     description = "Your trainer sends you to Moonglade for lessons that cannot be taught in a city. The Cenarion Circle has work for young druids who are ready to listen to spirits, heal sick beasts, and follow the call of distant waters.",
     zone = "Moonglade / Darkshore / Westfall / The Barrens",
+    zoneByFaction = {
+        Alliance = "Teldrassil / Moonglade / Darkshore / Westfall",
+        Horde = "Mulgore / Moonglade / The Barrens",
+    },
+    -- The call comes in Teldrassil or Mulgore, or on Zephras Isle for
+    -- the Skyborne.
+    zoneByRace = {
+        Skyborne = "Zephras Isle / Moonglade",
+    },
     expansion = "Classic",
     class = "DRUID",
     gameVersions = { classicEra = true, tbc = true },

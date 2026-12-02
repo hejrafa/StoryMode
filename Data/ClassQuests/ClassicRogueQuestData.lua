@@ -13,10 +13,11 @@ SM.ClassicRogueQuestData = {
     descriptionHorde = "Shenthul does not teach by lecture. The Shattered Hand sends its rogues into guarded places, locked boxes, and situations where an antidote matters as much as a blade.\n\nBegin with the work Shenthul hands you, then follow the hints that lead beyond city trainers into a wider trade of signals and reputation.",
     zone = "Westfall / The Barrens / Hillsbrad Foothills / Ravenholdt",
     zoneByFaction = {
-        Alliance = "Westfall / Ravenholdt",
-        Horde = "The Barrens / Hillsbrad Foothills / Ravenholdt",
+        Alliance = "Stormwind / Westfall / Ravenholdt",
+        Horde = "Orgrimmar / The Barrens / Hillsbrad Foothills / Ravenholdt",
     },
-    -- Each race's first jobs are in its own starting zone.
+    -- Each race's first jobs are in its own starting zone; races without
+    -- them start with SI:7 in Stormwind or the Shattered Hand in Orgrimmar.
     zoneByRace = {
         Human = "Elwynn Forest / Westfall / Ravenholdt",
         Dwarf = "Dun Morogh / Westfall / Ravenholdt",

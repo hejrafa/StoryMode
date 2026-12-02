@@ -10,6 +10,19 @@ SM.ClassicMageQuestData = {
     title = "Tabetha's Lessons",
     description = "A mage's first errands depend on who taught you: a flask of lake water, a lost gadget, a plague-touched garden or a warlock's fetishes. Then come robes, a place in the mages' secret war, and Tabetha in Dustwallow Marsh, where practical magic begins with travel and materials that will not gather themselves.\n\nFollow the lessons that turn study into tools: a wand, an orb of real power, Archmage Xylem's finest work, a strange polymorph, and food enough for hungry companions.",
     zone = "Stormwind / Undercity / Dustwallow Marsh / Azshara / Dire Maul",
+    zoneByFaction = {
+        Alliance = "Stormwind / Dustwallow Marsh / Azshara / Dire Maul",
+        Horde = "Orgrimmar / Undercity / Dustwallow Marsh / Azshara / Dire Maul",
+    },
+    -- Each race's first errand is near home; races without one start
+    -- with Journey to the Marsh in a capital.
+    zoneByRace = {
+        Human = "Elwynn Forest / Dustwallow Marsh / Azshara / Dire Maul",
+        Gnome = "Dun Morogh / Dustwallow Marsh / Azshara / Dire Maul",
+        Troll = "Durotar / Dustwallow Marsh / Azshara / Dire Maul",
+        Scourge = "Tirisfal Glades / Dustwallow Marsh / Azshara / Dire Maul",
+        Skyborne = "Zephras Isle / Dustwallow Marsh / Azshara / Dire Maul",
+    },
     expansion = "Classic",
     class = "MAGE",
     gameVersions = { classicEra = true, tbc = true },
