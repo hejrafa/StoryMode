@@ -128,8 +128,8 @@ function SM.IsQuestEntryComplete(q)
         if SM.IsQuestComplete(questID) then return true end
     end
     -- A breadcrumb (breadcrumbFor = the quest it leads to) can't be taken once
-    -- that quest is done, so it counts as done with it.
-    if q.breadcrumbFor and SM.IsQuestComplete(q.breadcrumbFor) then return true end
+    -- that quest is accepted or done, so it counts as done with it.
+    if q.breadcrumbFor and (SM.IsQuestComplete(q.breadcrumbFor) or SM.IsQuestInLog(q.breadcrumbFor)) then return true end
     return false
 end
 

@@ -62,11 +62,14 @@ SM.ForeverAlcazPrisonData = {
             summaryHorde = "Eitrigg in Grommash Hold is worried. A band of Kor'kron went into Dustwallow Marsh and never came back.",
             recapAlliance = "Shaw sends me to Theramore to meet his man there, Sully McCleary. Sully won't say a word in the inn. Too many ears. Out behind the graveyard he hands me a disguise kit, and next thing I know I'm one of Jaina's marines, standing guard in her tower while she and her people talk.\n\nYou learn a lot standing still in a room full of important people who think you're furniture. A man had washed up on the shore, and what he claimed had them all worried. And there it was again and again in their talk: the island.\n\nI walked out of there slow, like a marine with nowhere to be, and didn't breathe right until I was back in the marsh.",
             recapHorde = "Eitrigg doesn't waste words. A band of Kor'kron went into Dustwallow Marsh and didn't come back. Find out. That's the whole briefing.\n\nAt Brackenwall, Nazeer Bloodpike remembered them all right. Loud, proud, and talking about the island. Which island? Nobody thought to ask a Kor'kron.\n\nThe trail ran out at Sergeant Ulka, sitting by the water with a wound that would have dropped most people, insisting everything was under control. I offered a hand. The sergeant would not take it. That's the Kor'kron for you. You'd admire it if it weren't so tiring.",
+            -- Shaw's and Eitrigg's quests are breadcrumbs: Sully McCleary and
+            -- Nazeer Bloodpike also give their quests to anyone who comes
+            -- straight to them, and then the breadcrumb is gone.
             quests = {
-                { id = 95194, name = "Our Man in Theramore", npc = "Master Mathias Shaw", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 95194, name = "Our Man in Theramore", npc = "Master Mathias Shaw", faction = "Alliance", breadcrumbFor = 95196, gameVersions = { forever = true } },
                 { id = 95196, name = "Watch Yer Back", npc = "Sully McCleary", faction = "Alliance", mapID = 1445, x = 0.6620, y = 0.4520, location = "the inn at Theramore Isle, Dustwallow Marsh", gameVersions = { forever = true } },
                 { id = 95198, name = "The Return of the King?", npc = "Sully McCleary", faction = "Alliance", gameVersions = { forever = true } },
-                { id = 95283, name = "The Missing Kor'kron", npc = "Eitrigg", faction = "Horde", gameVersions = { forever = true } },
+                { id = 95283, name = "The Missing Kor'kron", npc = "Eitrigg", faction = "Horde", breadcrumbFor = 95284, gameVersions = { forever = true } },
                 { id = 95284, name = "The Elite of the Elite", npc = "Nazeer Bloodpike", faction = "Horde", gameVersions = { forever = true } },
                 { id = 95285, name = "Right Place, Wrong Time", npc = "Sergeant Ulka", faction = "Horde", gameVersions = { forever = true } },
             },
