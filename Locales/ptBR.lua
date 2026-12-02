@@ -7894,4 +7894,7 @@ L["Durotar / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "Durotar / 
 L["Mulgore / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "Mulgore / Sertões / Selva do Espinhaço / Planalto Arathi"
 L["Tirisfal Glades / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "Clareiras de Tirisfal / Sertões / Selva do Espinhaço / Planalto Arathi"
 L["Zephras Isle / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "Ilha de Zefras / Sertões / Selva do Espinhaço / Planalto Arathi"
+-- The Warrior's Trials: Veteran Uzzek from Razor Hill for orcs and trolls
+L["Tarshaw Jaggedscar"] = "Tarshaw Zigatriz"
+L["Tarshaw Jaggedscar, Durotar"] = "Tarshaw Zigatriz, Durotar"
 -- END CONTENT STRINGS

@@ -7894,4 +7894,7 @@ L["Durotar / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "듀로타 
 L["Mulgore / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "멀고어 / 불모의 땅 / 가시덤불 골짜기 / 아라시 고원"
 L["Tirisfal Glades / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "티리스팔 숲 / 불모의 땅 / 가시덤불 골짜기 / 아라시 고원"
 L["Zephras Isle / The Barrens / Stranglethorn Vale / Arathi Highlands"] = "제프라스 섬 / 불모의 땅 / 가시덤불 골짜기 / 아라시 고원"
+-- The Warrior's Trials: Veteran Uzzek from Razor Hill for orcs and trolls
+L["Tarshaw Jaggedscar"] = "타쇼 재기드스카"
+L["Tarshaw Jaggedscar, Durotar"] = "타쇼 재기드스카, 듀로타"
 -- END CONTENT STRINGS

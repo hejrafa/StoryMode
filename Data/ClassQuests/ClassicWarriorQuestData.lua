@@ -77,6 +77,8 @@ SM.ClassicWarriorQuestData = {
         ["Orm Stonehoof"] = 5372,
         ["Velora Nitely"] = 5235,
         ["Fallen Hero of the Horde"] = 6775,
+        -- Added givers' models from the cmangos Classic database.
+        ["Tarshaw Jaggedscar"] = 3743,
     },
 
     chapters = {
@@ -113,7 +115,8 @@ SM.ClassicWarriorQuestData = {
                 { id = 1820, name = "Speak with Coleman", npc = "Deathguard Dillinger", race = "Scourge", faction = "Horde", mapID = 18, x = 0.5820, y = 0.5145, location = "Deathguard Dillinger, Tirisfal Glades" },
                 { id = 1821, name = "Agamand Heirlooms", npc = "Coleman Farthing", race = "Scourge", faction = "Horde", mapID = 18, x = 0.6172, y = 0.5229, location = "Gallows' End Tavern, Brill" },
                 { id = 1822, name = "Heirloom Weapon", npc = "Coleman Farthing", race = "Scourge", faction = "Horde", mapID = 18, x = 0.6172, y = 0.5229, location = "Gallows' End Tavern, Brill" },
-                { id = 1505, name = "Veteran Uzzek", npc = "Krang Stonehoof", race = { "Orc", "Troll", "Tauren" }, faction = "Horde", mapID = 7, x = 0.4952, y = 0.6059, location = "Krang Stonehoof, Mulgore" },
+                { id = 1505, name = "Veteran Uzzek", npc = "Tarshaw Jaggedscar", race = { "Orc", "Troll" }, faction = "Horde", mapID = 1411, x = 0.5400, y = 0.4260, location = "Tarshaw Jaggedscar, Durotar" },
+                { id = 1505, name = "Veteran Uzzek", npc = "Krang Stonehoof", race = "Tauren", faction = "Horde", mapID = 7, x = 0.4952, y = 0.6059, location = "Krang Stonehoof, Mulgore" },
                 { id = 1498, name = "Path of Defense", npc = "Uzzek", race = { "Orc", "Troll", "Tauren" }, faction = "Horde", mapID = 10, x = 0.6138, y = 0.2112, location = "Uzzek, The Barrens" },
                 { id = 1502, name = "Thun'grim Firegaze", npc = "Uzzek", race = { "Orc", "Troll", "Tauren" }, faction = "Horde", mapID = 10, x = 0.6138, y = 0.2112, location = "Uzzek, The Barrens" },
                 { id = 1503, name = "Forged Steel", npc = "Thun'grim Firegaze", race = { "Orc", "Troll", "Tauren" }, faction = "Horde", mapID = 10, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
