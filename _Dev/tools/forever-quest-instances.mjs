@@ -129,10 +129,17 @@ for (const file of files) {
 }
 const names = [...byName.keys()].sort((a, b) => b.length - a.length);
 // The objective names its dungeon, in any case and with or without "The".
+// One naming several means the first: Agamaggan's Blood sends you to
+// Razorfen Downs, then warns that Razorfen Kraul's blood won't do. At the
+// same spot the longer name wins (names are longest first).
 const fromObjective = (id) => {
   const text = (objectives.get(id) || "").toLowerCase();
-  const hits = new Set(names.filter((n) => text.includes(plain(n))).map((n) => byName.get(n)));
-  return hits.size === 1 ? [...hits][0] : null;
+  let first = null, at = Infinity;
+  for (const n of names) {
+    const i = text.indexOf(plain(n));
+    if (i >= 0 && i < at) { at = i; first = byName.get(n); }
+  }
+  return first;
 };
 
 const result = new Map();   // quest ID -> area ID
