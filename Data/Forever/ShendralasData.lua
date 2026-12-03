@@ -140,7 +140,9 @@ SM.ForeverShendralasData = {
                 { id = 93601, name = "Passing the Blame", npc = "Woodwyrd", location = "the Forlorn Gardens, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93604, name = "Agamaggan's Blood", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", instance = "dungeon", gameVersions = { forever = true } },
                 { id = 93606, name = "Not on Squealing Terms", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
-                { id = 93609, name = "Forlorn Necklace", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
+                -- Begun by the Forlorn Necklace (item 260247, Wowhead Forever),
+                -- which the card shows in place of a giver.
+                { id = 93609, name = "Forlorn Necklace", startItem = 260247, location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
                 -- Mithera's side errand once the necklace is gone: no chain on
                 -- Wowhead and it doesn't move the story, so it's optional, and
                 -- last, so the chain's quests done don't mark it passed.

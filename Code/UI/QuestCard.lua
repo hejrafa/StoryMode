@@ -843,9 +843,11 @@ local function CreateLegacyQuestCard(parent)
 
         local displayID = quest and SM.GetQuestGiverDisplayID(data, quest.npc)
         local iconPath = data and ((data.chapterIcons and chapter and data.chapterIcons[chapter.chapter]) or data.icon)
-        -- An item step with no giver to picture (q.item, no npc) shows its item.
-        local itemIcon = quest and quest.item and not displayID and GetItemIconByID
-            and GetItemIconByID(quest.item)
+        -- An item step with no giver to picture (q.item, no npc) shows its item,
+        -- and so does a quest an item starts (q.startItem: the Forlorn Necklace).
+        local shownItem = quest and (quest.item or quest.startItem)
+        local itemIcon = shownItem and not displayID and GetItemIconByID
+            and GetItemIconByID(shownItem)
         if undiscovered then
             self.portrait:SetTexCoord(0.07, 0.93, 0.07, 0.93)
             self.portrait:SetTexture(UNDISCOVERED_ICON)
