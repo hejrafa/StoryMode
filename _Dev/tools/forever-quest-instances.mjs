@@ -16,8 +16,10 @@
 // Uldaman, area 1517), gets that dungeon. Forever's own quests aren't in
 // AzerothCore, and Classic ones it files under a city: they get the dungeon
 // their objective line names, or else the one dungeon the rest of their
-// chapter belongs to (a Classic one only if the story marks it, instance =). Quests filed under a
-// city or a class (the Dungeon Set 2 starters) keep the game's plain tag.
+// chapter belongs to (a Classic one only if the story marks it, instance =). A dungeon or
+// raid quest still unplaced takes the one dungeon its quest text names (The Azure Key: Morphaz
+// "deep in the Temple of Atal'Hakkar"). Quests filed under a city or a class whose text names
+// none, or several (the Dungeon Set 2 starters), keep the game's plain tag.
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -78,8 +80,11 @@ const resolveSort = (sort) => {
 const sql = await readFile(sqlFile, "utf8");
 const columns = [...sql.slice(sql.indexOf("CREATE TABLE"), sql.indexOf(") ENGINE")).matchAll(/^\s+`(\w+)`/gm)].map((m) => m[1]);
 const iID = columns.indexOf("ID"), iSort = columns.indexOf("QuestSortID"), iInfo = columns.indexOf("QuestInfoID");
+const iLog = columns.indexOf("LogDescription"), iDesc = columns.indexOf("QuestDescription");
 const sorts = new Map();
 const raidTagged = new Set();   // QuestInfo 62, 88, 89: the game tags these Raid
+const dungeonTagged = new Set();   // QuestInfo 81: the game tags these Dungeon
+const questText = new Map();   // ID -> its objective and description, AzerothCore's English
 const rows = sql.slice(sql.indexOf("INSERT INTO"));
 for (let i = rows.indexOf("("); i >= 0; i = rows.indexOf("(", i + 1)) {
   const values = [];
@@ -99,6 +104,8 @@ for (let i = rows.indexOf("("); i >= 0; i = rows.indexOf("(", i + 1)) {
   if (values.length === columns.length) {
     sorts.set(Number(values[iID]), Number(values[iSort]));
     if ([62, 88, 89].includes(Number(values[iInfo]))) raidTagged.add(Number(values[iID]));
+    if (Number(values[iInfo]) === 81) dungeonTagged.add(Number(values[iID]));
+    questText.set(Number(values[iID]), `${values[iLog]} ${values[iDesc]}`);
   }
   i = j;
 }
@@ -186,6 +193,27 @@ for (const ids of files2.values()) {
     how.raid = (how.raid || 0) + 1;
   }
 }
+// A dungeon or raid quest nothing above placed, filed under a class or a city,
+// takes the dungeon its quest text names, when it names just one: Morphaz
+// lives "deep in the Temple of Atal'Hakkar". The Orb of Soran'ruk, from
+// Blackfathom Deeps and Shadowfang Keep, names two and keeps the plain tag.
+const namedIn = (text) => {
+  const lower = (text || "").toLowerCase();
+  return new Set(names.filter((n) => lower.includes(plain(n))).map((n) => canon(byName.get(n))));
+};
+for (const chapter of chapters) {
+  for (const ids of chapter.ids) {
+    if (result.has(ids[0]) || !ids.some((id) => marked.has(id) || dungeonTagged.has(id) || raidTagged.has(id))) continue;
+    for (const id of ids) {
+      const named = namedIn(questText.get(id));
+      if (named.size !== 1) continue;
+      for (const x of ids) result.set(x, [...named][0]);
+      how.text = (how.text || 0) + 1;
+      break;
+    }
+  }
+}
+
 // Quests about a raid that nothing above can place: Onyxia's head goes to a
 // capital, so their objective names the city, not the lair.
 const BY_HAND = new Map([
@@ -213,5 +241,5 @@ const out = [
 await writeFile(path.join(root, "Data/Forever/ForeverQuestInstances.lua"), out);
 const count = {};
 for (const area of result.values()) count[nameOf(area)] = (count[nameOf(area)] || 0) + 1;
-console.log(`Wrote Data/Forever/ForeverQuestInstances.lua: ${result.size} quest IDs (${how.sort} by quest_template, ${how.objective} by objective, ${how.chapter} by chapter, ${how.zone || 0} by story zone, ${how.raid || 0} by story raid).`);
+console.log(`Wrote Data/Forever/ForeverQuestInstances.lua: ${result.size} quest IDs (${how.sort} by quest_template, ${how.objective} by objective, ${how.chapter} by chapter, ${how.zone || 0} by story zone, ${how.raid || 0} by story raid, ${how.text || 0} by quest text).`);
 console.log(Object.entries(count).map(([n, c]) => `${n} ${c}`).join(", "));
