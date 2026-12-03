@@ -73,7 +73,7 @@ SM.ForeverHallOfThanesData = {
                 { id = 96392, name = "Farsen's Watch", npc = "Earthseer Farsen", gameVersions = { forever = true } },
                 { id = 96390, name = "Nip 'Em in the Bud", npc = "Earthseer Farsen", gameVersions = { forever = true } },
                 -- Starts from the Dark Iron Map, which a Dark Iron Spy drops.
-                { id = 96391, name = "Underground Map", mapID = 1426, x = 0.7670, y = 0.6070, location = "the Dark Iron Spies, Ironband's Compound, Dun Morogh", gameVersions = { forever = true } },
+                { id = 96391, name = "Underground Map", startItem = 274268, mapID = 1426, x = 0.7670, y = 0.6070, location = "the Dark Iron Spies, Ironband's Compound, Dun Morogh", gameVersions = { forever = true } },
             },
         },
         {
@@ -86,7 +86,7 @@ SM.ForeverHallOfThanesData = {
                 { id = 96403, name = "Important Heirlooms", npc = "Thom Filch", instance = "dungeon", optional = true, parallel = true, gameVersions = { forever = true }, recap = "Thom Filch, a gnome by the bridge, claimed to have been patrolling the vaults when the Dark Irons came up from below in mole machines and left valuables lying about. Important cultural heirlooms, Thom called them, rubbing both hands together, and every one would be catalogued and returned to its proper place. I collected eight. Thom paid as promised, and afterward I found I was better thought of in Gadgetzan, which is a long way from Ironforge." },
                 { id = 96395, name = "An Ancient Grudge", npc = "Ghostly Attendant", location = "the Hall of Thanes, Ironforge", instance = "dungeon", parallel = true, gameVersions = { forever = true } },
                 -- Starts at a tablet behind a vault door in the Reliquary of Kings, the last room.
-                { id = 98423, name = "The Treaty of Understanding", location = "the Reliquary of Kings, the Hall of Thanes", instance = "dungeon", parallel = true, gameVersions = { forever = true } },
+                { id = 98423, name = "The Treaty of Understanding", startItem = 281030, location = "the Reliquary of Kings, the Hall of Thanes", instance = "dungeon", parallel = true, gameVersions = { forever = true } },
             },
         },
     },

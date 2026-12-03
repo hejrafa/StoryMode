@@ -101,7 +101,7 @@ SM.ForeverStrahnbradData = {
             quests = {
                 -- Starts from the Assassin's Contract, which the Shadowy
                 -- Assassins drop in and around Southshore.
-                { id = 522, name = "Assassin's Contract", faction = "Alliance", mapID = 1424, x = 0.4820, y = 0.5930, location = "the Shadowy Assassins, Southshore, Hillsbrad Foothills", gameVersions = { forever = true } },
+                { id = 522, name = "Assassin's Contract", startItem = 3668, faction = "Alliance", mapID = 1424, x = 0.4820, y = 0.5930, location = "the Shadowy Assassins, Southshore, Hillsbrad Foothills", gameVersions = { forever = true } },
                 { id = 523, name = "Baron's Demise", npc = "Magistrate Henry Maleb", faction = "Alliance", gameVersions = { forever = true } },
                 { id = 566, name = "WANTED: Baron Vardus", npc = "WANTED", faction = "Horde", gameVersions = { forever = true } },
             },
@@ -114,7 +114,7 @@ SM.ForeverStrahnbradData = {
             quests = {
                 -- Starts from the Singed Note, which Syndicate Wizards and Argus
                 -- Shadow Mages drop in Strahnbrad.
-                { id = 95534, name = "Strahnbrad Mystery", mapID = 1416, x = 0.6140, y = 0.4540, location = "the Syndicate Wizards and Argus Shadow Mages, Strahnbrad, Alterac Mountains", gameVersions = { forever = true } },
+                { id = 95534, name = "Strahnbrad Mystery", startItem = 213421, mapID = 1416, x = 0.6140, y = 0.4540, location = "the Syndicate Wizards and Argus Shadow Mages, Strahnbrad, Alterac Mountains", gameVersions = { forever = true } },
             },
         },
     },

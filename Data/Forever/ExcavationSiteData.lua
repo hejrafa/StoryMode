@@ -141,9 +141,9 @@ SM.ForeverExcavationSiteData = {
             quests = {
                 -- Lost Relic Carry and Elder Knowledge start from the Titan Relic,
                 -- which the Relic Guardian drops (a separate item for each faction).
-                { id = 95810, name = "Lost Relic Carry", faction = "Alliance", location = "Excavation Site: Wetlands", gameVersions = { forever = true } },
+                { id = 95810, name = "Lost Relic Carry", startItem = 270865, faction = "Alliance", location = "Excavation Site: Wetlands", gameVersions = { forever = true } },
                 { id = 98824, name = "Prehistoric Prism", npc = "Prospector Whelgar", faction = "Alliance", gameVersions = { forever = true } },
-                { id = 95664, name = "Elder Knowledge", faction = "Horde", location = "Excavation Site: Wetlands", gameVersions = { forever = true } },
+                { id = 95664, name = "Elder Knowledge", startItem = 270866, faction = "Horde", location = "Excavation Site: Wetlands", gameVersions = { forever = true } },
                 { id = 98823, name = "Earthen Echo", npc = "Bashana Runetotem", faction = "Horde", gameVersions = { forever = true } },
             },
         },

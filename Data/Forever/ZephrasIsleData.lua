@@ -176,7 +176,7 @@ SM.ForeverZephrasIsleData = {
                 { id = 94486, name = "Feathers for Binding", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94488, name = "The Ties That Bind", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94489, name = "The Wounds of Betrayal", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
-                { id = 94490, name = "Ripped Missive", location = "Shadowgale Forest, Zephras Isle", gameVersions = { forever = true } },
+                { id = 94490, name = "Ripped Missive", startItem = 265476, location = "Shadowgale Forest, Zephras Isle", gameVersions = { forever = true } },
                 { id = 94491, name = "The Fate of the Den", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
             },
         },
