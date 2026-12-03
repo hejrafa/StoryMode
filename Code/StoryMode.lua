@@ -745,7 +745,8 @@ function SM.OpenStoryModeToSelection(storyID, chapterIndex, tab)
     if not storyID then return false end
 
     StoryModeDB.selectedQuestlineID = storyID
-    StoryModeDB.selectedChapter = chapterIndex or StoryModeDB.selectedChapter or 1
+    -- No chapter: the player's current one (ProgressTab.lua).
+    StoryModeDB.selectedChapter = chapterIndex
     if tab and SM.SetActiveTab then
         SM.SetActiveTab(tab)
     end
@@ -778,7 +779,7 @@ function SM.OpenStoryModeToSelection(storyID, chapterIndex, tab)
 
         C_Timer.After(0, function()
             if tab == "progress" then
-                SM.SetProgressSelectedChapter(StoryModeDB.selectedChapter or 1)
+                SM.SetProgressSelectedChapter(StoryModeDB.selectedChapter or SM.GetProgressSelectedChapter())
                 if SM.LayoutSelectedChapter then SM.LayoutSelectedChapter() end
                 if SM.CenterTrackOnSelected and track.dTrackClip then
                     SM.CenterTrackOnSelected(track.dTrackClip:GetWidth())
@@ -1177,6 +1178,9 @@ end)
 
 storyFrame:SetScript("OnHide", function()
     PlaySound(SOUNDKIT.IG_MAINMENU_CLOSE)
+    -- A chapter picked on the track lasts while the window is open; opened
+    -- again, the story shows the player's current chapter.
+    StoryModeDB.selectedChapter = nil
     SM.GamepadFrameHidden(storyFrame)
 end)
 

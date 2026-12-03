@@ -706,6 +706,26 @@ function SM.FindNextQuest(data)
     return nil, nil
 end
 
+-- The chapter the player is on, as an index into chapters (SM.GetAllChapters):
+-- the one the story sends them to next, or else the first one still open (a
+-- quest left, or a lore or replay chapter not yet seen), or the last once the
+-- story is done. A story opens on it. A chapter whose quests all belong to the
+-- path not taken (the other clan, say) counts nothing and is passed over.
+function SM.GetCurrentChapterIndex(data, chapters)
+    chapters = chapters or SM.GetAllChapters(data)
+    local _, _, nextChapter = SM.FindNextQuest(data)
+    if nextChapter then
+        for i, ch in ipairs(chapters) do
+            if ch == nextChapter then return i end
+        end
+    end
+    for i, ch in ipairs(chapters) do
+        local done, total = SM.GetChapterProgress(ch)
+        if done < total or (total == 0 and (ch.loreOnly or ch.replayable)) then return i end
+    end
+    return math.max(#chapters, 1)
+end
+
 -- Whether the player has reached a chapter: it's done or under way (a quest
 -- turned in or in the log), or it's where the story sends them next. Chapters
 -- you watch or replay instead of quest through always count, since their

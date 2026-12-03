@@ -217,11 +217,11 @@ function SM.OpenStoryLink(encodedStoryID)
     if not data then return false end
 
     if SM.OpenStoryModeToSelection then
-        return SM.OpenStoryModeToSelection(storyID, StoryModeDB.selectedChapter or 1, "story")
+        return SM.OpenStoryModeToSelection(storyID, nil, "story")
     end
 
     StoryModeDB.selectedQuestlineID = storyID
-    StoryModeDB.selectedChapter = StoryModeDB.selectedChapter or 1
+    StoryModeDB.selectedChapter = nil
     if SM.SetActiveTab then SM.SetActiveTab("story") end
     if SM.ShowStoryModeFrame then SM.ShowStoryModeFrame() end
     return true

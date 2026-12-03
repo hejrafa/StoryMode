@@ -508,7 +508,8 @@ function SM.SelectStory(index, chapterIndex, quest)
     StoryModeDB.selectedQuestline = index
     local selectedData = storyIndexToData[index]
     StoryModeDB.selectedQuestlineID = selectedData and selectedData.id or nil
-    StoryModeDB.selectedChapter = chapterIndex or 1  -- reset to first chapter when switching stories
+    -- No chapter asked for: the Progress tab opens on the player's current one.
+    StoryModeDB.selectedChapter = chapterIndex
     for i, row in pairs(storyLeftRows) do
         local sel = (i == index)
         if row.btn then row.btn:UnlockHighlight() end

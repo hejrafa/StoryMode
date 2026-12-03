@@ -51,12 +51,9 @@ function SM.LayoutProgressTab(data, w, contentW, visibleContentW)
         for _, arrow in ipairs(dTrackArrows) do arrow:Hide() end
         for _, card in ipairs(dQuestCards) do card:Hide() end
 
-        -- Find the first incomplete chapter (current chapter)
-        local currentChapter = #chapters
-        for i, ch in ipairs(chapters) do
-            local cd, ct = SM.GetChapterProgress(ch)
-            if cd < ct or ct == 0 then currentChapter = i; break end
-        end
+        -- The chapter the player is on, unless one was picked (a click on
+        -- the track, a quest link or a search).
+        local currentChapter = SM.GetCurrentChapterIndex(data, chapters)
         local savedChapter = tonumber(StoryModeDB.selectedChapter)
         if savedChapter and savedChapter >= 1 and savedChapter <= #chapters then
             currentChapter = savedChapter
