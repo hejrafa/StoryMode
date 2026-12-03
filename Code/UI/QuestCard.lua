@@ -320,6 +320,10 @@ local function GetQuestCardText(questID)
     text = text:gsub("%$[Cc]", UnitClass and (UnitClass("player")) or "")
     text = text:gsub("%$[Rr]", UnitRace and (UnitRace("player")) or "")
     text = text:gsub("%$[Bb]", " "):gsub("%s+", " ")
+    -- A quest that only narrates wraps it in brackets in the quest log
+    -- ("<It occurs to you that...>"); the card shows the words alone.
+    local narration = text:match("^%s*<(.*)>%s*$")
+    if narration and not narration:find("[<>]") then text = narration end
     return text
 end
 
