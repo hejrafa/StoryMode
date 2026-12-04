@@ -457,14 +457,15 @@ function SM.PlayerHasProfession(skillLine)
 end
 
 -- Whether the player holds an item: in the bags, the bank (as far as the
--- client knows it) or worn.
+-- client knows it), worn, or learned as a toy (a toy leaves the bags then).
 function SM.PlayerHasItem(itemID)
     if not itemID then return false end
     local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
     local count = getCount and getCount(itemID, true)
     if count and count > 0 then return true end
     local isEquipped = (C_Item and C_Item.IsEquippedItem) or IsEquippedItem
-    return isEquipped ~= nil and isEquipped(itemID) == true
+    if isEquipped and isEquipped(itemID) == true then return true end
+    return PlayerHasToy ~= nil and PlayerHasToy(itemID) == true
 end
 
 -- Story data stores Retail uiMapIDs (with Classic Era coordinates; see
