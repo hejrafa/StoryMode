@@ -31,7 +31,7 @@ SM.ShiftingSandsData = {
 
     npcLocations = {
         ["Baristolth of the Shifting Sands"] = { mapID = 81, x = 0.4900, y = 0.3600, location = "Cenarion Hold, Silithus" },
-        ["Anachronos"] = { mapID = 71, x = 0.6400, y = 0.5000, location = "outside the Caverns of Time, Tanaris" },
+        ["Anachronos"] = { mapID = 71, x = 0.6520, y = 0.5000, location = "outside the Caverns of Time, Tanaris" },
         ["Malfurion Stormrage"] = { mapID = 220, x = 0.6000, y = 0.5000, location = "the Temple of Atal'Hakkar" },
         ["Keeper Remulos"] = { mapID = 80, x = 0.3600, y = 0.4100, location = "Nighthaven, Moonglade" },
         ["Vaelastrasz the Corrupt"] = { mapID = 287, x = 0.4600, y = 0.2700, location = "Blackwing Lair" },
@@ -127,7 +127,7 @@ SM.ShiftingSandsData = {
                 { id = 8586, name = "Dirge's Kickin' Chimaerok Chops", npc = "Dirge Quikcleave" },
                 { id = 8587, name = "Return to Narain", npc = "Dirge Quikcleave" },
                 { id = 8597, name = "Draconic for Dummies", npc = "Narain Soothfancy" },
-                { id = 8599, name = "Love Song for Narain", npc = "Meridith the Mermaiden", optional = true, mapID = 71, x = 0.6500, y = 0.1800, location = "Narain Soothfancy, Tanaris" },
+                { id = 8599, name = "Love Song for Narain", npc = "Meridith the Mermaiden", optional = true, mapID = 71, x = 0.5940, y = 0.9600, location = "Meridith the Mermaiden, Tanaris" },
                 { id = 8598, name = "rAnS0m", npc = "Freshly Dug Dirt", mapID = 71, x = 0.6500, y = 0.1800, location = "Narain Soothfancy, Tanaris" },
                 { id = 8606, name = "Decoy!", npc = "Narain Soothfancy" },
                 { id = 8620, name = "The Only Prescription", npc = "Narain Soothfancy" },

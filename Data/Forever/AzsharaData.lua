@@ -41,7 +41,7 @@ SM.ForeverAzsharaData = {
         ["Muln Earthfury"] = { mapID = 1412, x = 0.3162, y = 0.1107, location = "near Thunder Bluff, Mulgore" },
         -- Blackmaw
         ["Ekkal"] = { mapID = 1447, x = 0.4200, y = 0.3880, location = "the Ruins of Eldarath, Azshara" },
-        ["Gatekeeper Rageroar"] = { mapID = 1447, x = 0.4240, y = 0.2020, location = "Ursolan, Azshara" },
+        ["Gatekeeper Rageroar"] = { mapID = 1447, x = 0.3840, y = 0.3250, location = "Ursolan, Azshara" },
         ["Korsa"] = { mapID = 1447, x = 0.6300, y = 0.2140, location = "outside the Legashi Stronghold, Azshara" },
         ["Graal"] = { mapID = 1447, x = 0.6440, y = 0.1670, location = "the Legashi Stronghold, Azshara" },
         ["Furze"] = { mapID = 1447, x = 0.4520, y = 0.2220, location = "Ursolan, Azshara" },

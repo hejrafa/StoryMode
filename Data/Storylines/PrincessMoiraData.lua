@@ -45,7 +45,7 @@ SM.PrincessMoiraData = {
         ["WANTED"] = { mapID = 15, x = 0.0380, y = 0.4750, location = "Kargath, Badlands" },
         ["KILL ON SIGHT"] = { mapID = 15, x = 0.0400, y = 0.4680, location = "Kargath, Badlands" },
         ["Lexlort"] = { mapID = 15, x = 0.0580, y = 0.4740, location = "Kargath, Badlands" },
-        ["Grark Lorkrub"] = { mapID = 36, x = 0.3340, y = 0.5080, location = "Burning Steppes" },
+        ["Grark Lorkrub"] = { mapID = 36, x = 0.4020, y = 0.3424, location = "Burning Steppes" },
         ["Warlord Goretooth"] = { mapID = 15, x = 0.0300, y = 0.4760, location = "Kargath, Badlands" },
         ["Apothecary Zinge"] = { mapID = 90, x = 0.4920, y = 0.6840, location = "the Apothecarium, Undercity" },
         ["Shadowmage Vivian Lagrave"] = { mapID = 15, x = 0.0300, y = 0.4760, location = "Kargath, Badlands" },

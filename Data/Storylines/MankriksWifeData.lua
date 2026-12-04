@@ -22,8 +22,8 @@ SM.MankriksWifeData = {
 
     startQuest = { id = 4921, name = "Lost in Battle", npc = "Mankrik", location = "the Crossroads, The Barrens" },
     startMapID = 10,
-    startX = 0.5520,
-    startY = 0.4100,
+    startX = 0.5195,
+    startY = 0.3158,
 
     npcLocations = {
         ["Mankrik"] = { mapID = 10, x = 0.5195, y = 0.3158, location = "the Crossroads, The Barrens" },

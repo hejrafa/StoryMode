@@ -30,7 +30,7 @@ SM.LinkenData = {
         ["Linken"] = { mapID = 78, x = 0.4450, y = 0.0810, location = "Marshal's Refuge, Un'Goro Crater" },
         ["J.D. Collie"] = { mapID = 78, x = 0.4192, y = 0.0270, location = "Marshal's Refuge, Un'Goro Crater" },
         ["Donova Snowden"] = { mapID = 83, x = 0.3100, y = 0.4500, location = "Frostfire Hot Springs, Winterspring" },
-        ["Gaeriyan"] = { mapID = 71, x = 0.5300, y = 0.2900, location = "Gadgetzan, Tanaris" },
+        ["Gaeriyan"] = { mapID = 71, x = 0.5400, y = 0.2320, location = "Gadgetzan, Tanaris" },
         ["Eridan Bluewind"] = { mapID = 77, x = 0.5100, y = 0.8200, location = "Emerald Sanctuary, Felwood" },
         ["Aquementas"] = { mapID = 78, x = 0.7100, y = 0.7600, location = "the lakes east of Fire Plume Ridge, Un'Goro Crater" },
         ["Blazerunner"] = { mapID = 78, x = 0.4900, y = 0.5100, location = "Fire Plume Ridge, Un'Goro Crater" },
@@ -83,7 +83,7 @@ SM.LinkenData = {
                 -- Gregan makes the elixir; his quest only opens while Donova's is in the log.
                 { id = 4041, name = "The Videre Elixir", npc = "Gregan Brewspewer", parallel = true },
                 { id = 3912, name = "Meet at the Grave", npc = "Donova Snowden" },
-                { id = 3913, name = "A Grave Situation", npc = "Gaeriyan", mapID = 71, x = 0.5300, y = 0.2900, location = "the grave outside Gadgetzan, Tanaris" },
+                { id = 3913, name = "A Grave Situation", npc = "Gaeriyan", mapID = 71, x = 0.5400, y = 0.2320, location = "the grave outside Gadgetzan, Tanaris" },
                 { id = 3914, name = "Linken's Sword", npc = "A Conspicuous Gravestone", mapID = 71, x = 0.5300, y = 0.2900, location = "the grave outside Gadgetzan, Tanaris" },
                 { id = 3941, name = "A Gnome's Assistance", npc = "Linken" },
                 { id = 3942, name = "Linken's Memory", npc = "J.D. Collie" },

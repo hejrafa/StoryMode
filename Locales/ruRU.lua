@@ -4144,6 +4144,7 @@ L["Menethil Harbor, Wetlands"] = "Гавань Менетилов, Болоти�
 L["Merideth Carlson"] = "Меридет Карлсон"
 L["Merideth Carlson, Southshore, Hillsbrad Foothills"] = "Меридет Карлсон, Южнобережье, Предгорья Хилсбрада"
 L["Meridith the Mermaiden"] = "Мередит Русалла"
+L["Meridith the Mermaiden, Tanaris"] = "Мередит Русалла, Танарис"
 L["Micah Belford"] = "Мика Белфорд"
 L["Mikhail"] = "Михаил"
 L["Millhouse Manastorm"] = "Миллхаус Манашторм"
