@@ -28,6 +28,7 @@ end
 local questlineSortOrder = 0
 local registryReady = false
 local itemStepIDs = {}
+local secretChapters = {}
 
 local playerClass
 local playerFaction
@@ -210,8 +211,12 @@ end
 local function NormalizeQuestlineData(data)
     if not data or data._storyModeNormalized then return end
     EnsureUniqueQuestlineID(data)
-    local chapters = SM.GetAllChapters(data)
+    local chapters = SM.GetAllChapters(data, true)
     for chapterIndex, ch in ipairs(chapters) do
+        if ch.revealedBy or ch.revealedByItems then
+            secretChapters[#secretChapters + 1] = { story = data, chapter = ch }
+            for _, itemID in ipairs(ch.revealedByItems or {}) do itemStepIDs[itemID] = true end
+        end
         ch._story = data
         ch._storyID = data.id
         ch._chapterIndex = chapterIndex
@@ -243,6 +248,12 @@ function SM.GetItemStepIDs()
     return itemStepIDs
 end
 
+-- The secret chapters in registered stories ({ story, chapter }), found or
+-- not, for the announcement when one is found (Events.lua).
+function SM.GetSecretChapters()
+    return secretChapters
+end
+
 -- Whether a story holds anything for this character. The class stories mix
 -- lines for many race and class pairs across clients (WoW Forever adds
 -- Forsaken paladins and dwarf shamans), so a pair with none of them, such as
@@ -262,18 +273,10 @@ local function HasContentForPlayer(data)
     return false
 end
 
--- A secret story stays out of the list until the player has found a way in:
--- one of its revealedBy quests is in the log or done, or the character holds
--- (or has held) one of its revealedByItems.
+-- A secret story stays out of the list until the player has found a way in
+-- (SM.IsRevealed, Progress.lua).
 local function IsQuestlineRevealed(data)
-    if not (data.revealedBy or data.revealedByItems) then return true end
-    for _, questID in ipairs(data.revealedBy or {}) do
-        if SM.IsQuestComplete(questID) or SM.IsQuestInLog(questID) then return true end
-    end
-    for _, itemID in ipairs(data.revealedByItems or {}) do
-        if SM.IsItemStepFound and SM.IsItemStepFound(itemID) then return true end
-    end
-    return false
+    return SM.IsRevealed(data)
 end
 
 local function CanShowQuestline(data)

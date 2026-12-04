@@ -132,6 +132,7 @@ SM.ScarletCrusadeData = {
         ["Hearthglen Reconnaissance"] = 132212,
         ["Tyr's Hand"] = 132320,
         ["The Fordring Name"] = 135984,
+        ["The Scarlet Banner"] = "Interface\\Icons\\INV_Misc_Token_ScarletCrusade",
     },
 
     chapters = {
@@ -293,6 +294,30 @@ SM.ScarletCrusadeData = {
                 { id = 5861, name = "Find Myranda", npc = "Tirion Fordring" },
                 { id = 5862, name = "Scarlet Subterfuge", npc = "Myranda the Hag" },
                 { id = 5944, name = "In Dreams", npc = "Highlord Taelan Fordring" },
+            },
+        },
+        -- WoW Forever's Scarlet Banner, a secret chapter: four echoes from
+        -- graves, honored at the archivists' statues in the Scarlet Monastery
+        -- Library (the puzzle first appeared in Season of Discovery, for the
+        -- Pain Suppression rune). It stays hidden until the character has held
+        -- one of the echoes or the banner (revealedByItems), so the story never
+        -- gives it away. Every step is an item step (item = itemID, Wowhead
+        -- Forever's IDs); the echoes stay in the bags after use. The echoes can
+        -- be found in any order. Steps and places follow
+        -- warcraft-secrets.com/guides/scarlet-banner and Wowhead's Forever
+        -- guide (wowhead.com/guide=35189, updated 2026-11-21).
+        {
+            chapter = "The Scarlet Banner",
+            gameVersions = { forever = true },
+            revealedByItems = { 215425, 215427, 215428, 215426, 278030 },
+            summary = "Four graves far apart, in the Swamp of Sorrows, the Arathi Highlands, Dustwallow Marsh and the Scarlet Monastery's own graveyard, each hold an echo. Every echo asks the same thing: honor the archivists. Their statues stand in the Monastery's Library.",
+            recap = "The first echo came out of an old grave, and it asked only one thing of me: honor the archivists. Three more graves held three more, scattered from the Swamp of Sorrows to the Scarlet Monastery's own graveyard.\n\nThe archivists stand in stone in the Monastery's Library, a warrior, a mage, a paladin and a priest, and each echo belonged to one of them, in an order of its own. When the last of them was honored, a Scarlet banner stood in the middle of the hall. It's mine now, and when I raise it over a campfire, I think of the archivists.",
+            quests = {
+                { item = 215425, name = "Swamp Echo", mapID = 1435, x = 0.1680, y = 0.5380, location = "Swamp of Sorrows", objective = "Loot the Swamp Echo from a grave in the far west of the Swamp of Sorrows.", gameVersions = { forever = true } },
+                { item = 215427, name = "Arathi Echo", parallel = true, mapID = 1417, x = 0.6220, y = 0.5440, location = "Go'Shek Farm, Arathi Highlands", objective = "Loot the Arathi Echo from a grave at Go'Shek Farm in the Arathi Highlands.", gameVersions = { forever = true } },
+                { item = 215428, name = "Theramore Echo", parallel = true, mapID = 1445, x = 0.6370, y = 0.4230, location = "Dustwallow Marsh", objective = "Loot the Theramore Echo from a grave in Dustwallow Marsh, north of Theramore.", gameVersions = { forever = true } },
+                { item = 215426, name = "Graveyard Echo", parallel = true, instance = "dungeon", location = "the Scarlet Monastery Graveyard", objective = "Loot the Graveyard Echo from a grave in the Scarlet Monastery Graveyard. It's about halfway along the graves, inside a fenced plot on the left.", gameVersions = { forever = true } },
+                { item = 278030, name = "Scarlet Banner", instance = "dungeon", location = "the Scarlet Monastery Library", objective = "Take all four echoes into the Scarlet Monastery Library. Past Houndmaster Loksey is a hall with four statues of the archivists, and standing close to one shows you its class. Use the echoes in this order: the Swamp Echo at the warrior's statue, the Arathi Echo at the mage's, the Theramore Echo at the paladin's and the Graveyard Echo at the priest's. Then loot the banner that appears in the middle of the room. Get the order wrong and the instance has to be reset before you can try again.", gameVersions = { forever = true } },
             },
         },
     },

@@ -455,9 +455,29 @@ local function QueueLateStories()
     end
 end
 
+-- A secret chapter is found by its revealedBy quests or the items on record,
+-- not the bags: the check runs when an item has just arrived, and the
+-- chapter counts as new until that item is recorded.
+local function IsSecretChapterOnRecord(ch)
+    for _, questID in ipairs(ch.revealedBy or {}) do
+        if SM.IsQuestComplete(questID) or SM.IsQuestInLog(questID) then return true end
+    end
+    for _, itemID in ipairs(ch.revealedByItems or {}) do
+        if SM.HasRecordedFoundItem(itemID) then return true end
+    end
+    return false
+end
+
 -- A story step that is an item (q.item) is done once the character has held
--- the item; the bags and gear are checked again whenever they change.
+-- the item; the bags and gear are checked again whenever they change. An
+-- item that opens a secret chapter announces it, with a link to its story.
 local function CheckItemSteps()
+    local hidden = {}
+    for _, entry in ipairs(SM.GetSecretChapters and SM.GetSecretChapters() or {}) do
+        if SM.IsContentAvailableForClient(entry.chapter) and not IsSecretChapterOnRecord(entry.chapter) then
+            hidden[#hidden + 1] = entry
+        end
+    end
     local found = false
     for itemID in pairs(SM.GetItemStepIDs and SM.GetItemStepIDs() or {}) do
         if not SM.HasRecordedFoundItem(itemID) and SM.PlayerHasItem(itemID) then
@@ -465,7 +485,14 @@ local function CheckItemSteps()
             found = true
         end
     end
-    if found then RefreshScarletStoryViews() end
+    if not found then return end
+    RefreshScarletStoryViews()
+    for _, entry in ipairs(hidden) do
+        local link = IsSecretChapterOnRecord(entry.chapter) and SM.GetStoryChatLink and SM.GetStoryChatLink(entry.story)
+        if link then
+            print(L["Addon Prefix"] .. string.format(L["Scarlet Reveal Chat Format"], link))
+        end
+    end
 end
 
 function SM.InitializeCoreEvents(storyFrame)

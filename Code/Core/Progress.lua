@@ -122,6 +122,22 @@ function SM.IsItemStepFound(itemID)
     return false
 end
 
+-- A secret stays out of sight until the player has found a way in: one of
+-- its revealedBy quests is in the log or done, or the character holds (or
+-- has held) one of its revealedByItems. A secret story (Registry.lua) and a
+-- secret chapter in a story everyone sees both use it. A secret chapter goes
+-- after the story's other chapters, so they keep their places when it shows.
+function SM.IsRevealed(t)
+    if not (t.revealedBy or t.revealedByItems) then return true end
+    for _, questID in ipairs(t.revealedBy or {}) do
+        if SM.IsQuestComplete(questID) or SM.IsQuestInLog(questID) then return true end
+    end
+    for _, itemID in ipairs(t.revealedByItems or {}) do
+        if SM.IsItemStepFound(itemID) then return true end
+    end
+    return false
+end
+
 function SM.IsQuestEntryComplete(q)
     if q.item and SM.IsItemStepFound(q.item) then return true end
     for _, questID in ipairs(SM.GetQuestIDs(q)) do
@@ -309,8 +325,11 @@ function SM.IsStoryActive(data)
     return false
 end
 
-function SM.GetAllChapters(data)
-    if progressCache.allChapters[data] then return progressCache.allChapters[data] end
+-- The chapters this character sees. includeSecret adds the secret chapters
+-- not found yet (Registry.lua prepares them with the rest); that list isn't
+-- cached.
+function SM.GetAllChapters(data, includeSecret)
+    if not includeSecret and progressCache.allChapters[data] then return progressCache.allChapters[data] end
     local all = {}
     local playerFaction = GetPlayerFaction()
 
@@ -328,6 +347,7 @@ function SM.GetAllChapters(data)
     local function ShouldShowChapter(ch)
         if not SM.IsContentAvailableForClient(ch) then return false end
         if ch.faction and ch.faction ~= playerFaction then return false end
+        if not includeSecret and not SM.IsRevealed(ch) then return false end
         return HasQuestForPlayer(ch)
     end
 
@@ -364,7 +384,7 @@ function SM.GetAllChapters(data)
             _section = 2,
         }
     end
-    progressCache.allChapters[data] = all
+    if not includeSecret then progressCache.allChapters[data] = all end
     return all
 end
 
