@@ -27,10 +27,10 @@ SM.HakkariTrailData = {
     npcLocations = {
         ["Yeh'kinya"] = { mapID = 71, x = 0.6680, y = 0.2290, location = "Steamwheedle Port, Tanaris" },
         ["Prospector Ironboot"] = { mapID = 71, x = 0.6680, y = 0.2450, location = "Steamwheedle Port, Tanaris" },
-        ["Theka the Martyr"] = { mapID = 219, x = 0.4500, y = 0.4400, location = "Zul'Farrak" },
-        ["Hydromancer Velratha"] = { mapID = 219, x = 0.6200, y = 0.2800, location = "Zul'Farrak, near Gahz'rilla's pool" },
+        ["Theka the Martyr"] = { mapID = 219, x = 0.5537, y = 0.2964, location = "Zul'Farrak" },
+        ["Hydromancer Velratha"] = { mapID = 219, x = 0.2891, y = 0.4026, location = "Zul'Farrak, near Gahz'rilla's pool" },
         ["Ancient Egg"] = { mapID = 26, x = 0.6600, y = 0.6600, location = "the summit cave at Jintha'Alor, The Hinterlands" },
-        ["Avatar of Hakkar"] = { mapID = 220, x = 0.3400, y = 0.7800, location = "the Sanctum of the Fallen God, Temple of Atal'Hakkar" },
+        ["Avatar of Hakkar"] = { mapID = 220, x = 0.2430, y = 0.4590, location = "the Sanctum of the Fallen God, Temple of Atal'Hakkar" },
         ["Mosh'aru Tablets"] = { mapID = 23, x = 0.7200, y = 0.1500, location = "Zul'Mashar, Eastern Plaguelands" },
         ["Smolderthorn Tablets"] = { mapID = 250, x = 0.4200, y = 0.6800, location = "Lower Blackrock Spire" },
         ["Molthor"] = { mapID = 50, x = 0.1500, y = 0.1500, location = "Yojamba Isle, Stranglethorn Vale" },

@@ -28,10 +28,10 @@ SM.PrincessMoiraData = {
     npcLocations = {
         ["King Magni Bronzebeard"] = { mapID = 87, x = 0.3900, y = 0.5600, location = "the High Seat, Ironforge" },
         ["Royal Historian Archesonus"] = { mapID = 87, x = 0.3800, y = 0.5500, location = "the High Seat, Ironforge" },
-        ["Kharan Mighthammer"] = { mapID = 242, x = 0.4552, y = 0.8656, location = "the Detention Block, Blackrock Depths" },
-        ["Princess Moira Bronzebeard"] = { mapID = 242, x = 0.7657, y = 0.0923, location = "the Imperial Seat, Blackrock Depths" },
+        ["Kharan Mighthammer"] = { mapID = 242, x = 0.5207, y = 0.8194, location = "the Detention Block, Blackrock Depths" },
+        ["Princess Moira Bronzebeard"] = { mapID = 243, x = 0.9315, y = 0.1148, location = "the Imperial Seat, Blackrock Depths" },
         ["Galamav the Marksman"] = { mapID = 15, x = 0.0500, y = 0.4700, location = "Kargath, Badlands" },
-        ["Commander Gor'shak"] = { mapID = 242, x = 0.4392, y = 0.9023, location = "the Detention Block, Blackrock Depths" },
+        ["Commander Gor'shak"] = { mapID = 242, x = 0.4979, y = 0.8683, location = "the Detention Block, Blackrock Depths" },
         ["Thrall"] = { mapID = 85, x = 0.3200, y = 0.3800, location = "Grommash Hold, Orgrimmar" },
         ["Franclorn Forgewright"] = { mapID = 36, x = 0.2880, y = 0.2840, location = "Blackrock Mountain" },
         ["Cyrus Therepentous"] = { mapID = 36, x = 0.9480, y = 0.3160, location = "Burning Steppes" },

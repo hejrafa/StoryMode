@@ -45,7 +45,7 @@ SM.DefiasBrotherhoodData = {
         ["Edwin VanCleef"] = { mapID = 52, x = 0.4500, y = 0.7200, location = "the Deadmines, Westfall" },
         ["Baros Alexston"] = { mapID = 84, x = 0.4919, y = 0.3028, location = "Stormwind Keep" },
         ["Warden Thelwater"] = { mapID = 84, x = 0.4100, y = 0.5800, location = "the Stockade entrance, Stormwind" },
-        ["Bazil Thredd"] = { mapID = 34, x = 0.5200, y = 0.5800, location = "the Stockade, Stormwind" },
+        ["Bazil Thredd"] = { mapID = 225, x = 0.8575, y = 0.5102, location = "the Stockade, Stormwind" },
         ["Trias"] = { mapID = 84, x = 0.5991, y = 0.6418, location = "the Trade District, Stormwind" },
         ["Elling Trias"] = { mapID = 84, x = 0.5991, y = 0.6418, location = "the Trade District, Stormwind" },
         ["Tyrion"] = { mapID = 84, x = 0.6900, y = 0.1400, location = "Stormwind Keep" },

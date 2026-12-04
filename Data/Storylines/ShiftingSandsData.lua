@@ -32,9 +32,9 @@ SM.ShiftingSandsData = {
     npcLocations = {
         ["Baristolth of the Shifting Sands"] = { mapID = 81, x = 0.4900, y = 0.3600, location = "Cenarion Hold, Silithus" },
         ["Anachronos"] = { mapID = 71, x = 0.6520, y = 0.5000, location = "outside the Caverns of Time, Tanaris" },
-        ["Malfurion Stormrage"] = { mapID = 220, x = 0.6000, y = 0.5000, location = "the Temple of Atal'Hakkar" },
+        ["Malfurion Stormrage"] = { mapID = 220, x = 0.6860, y = 0.8737, location = "the Temple of Atal'Hakkar" },
         ["Keeper Remulos"] = { mapID = 80, x = 0.3600, y = 0.4100, location = "Nighthaven, Moonglade" },
-        ["Vaelastrasz the Corrupt"] = { mapID = 287, x = 0.4600, y = 0.2700, location = "Blackwing Lair" },
+        ["Vaelastrasz the Corrupt"] = { mapID = 287, x = 0.3431, y = 0.2693, location = "Blackwing Lair" },
         ["Crystalline Tear"] = { mapID = 81, x = 0.2868, y = 0.8914, location = "the Scarab Wall, Silithus" },
         ["Azuregos"] = { mapID = 76, x = 0.5600, y = 0.8000, location = "southeastern Azshara" },
         ["Narain Soothfancy"] = { mapID = 71, x = 0.6500, y = 0.1800, location = "north of Steamwheedle Port, Tanaris" },
@@ -99,7 +99,7 @@ SM.ShiftingSandsData = {
             recap = "The green shard was not won by simple killing. Eranikus had fallen into nightmare, and Remulos needed the corruption named before it could be answered. The defense of Moonglade became a rite before all who came to stand there: shades pouring from the Dream, Remulos holding the line, and Tyrande's grace turning a dragon's rage toward redemption.",
             quests = {
                 { id = 8733, name = "Eranikus, Tyrant of the Dream", npc = "Malfurion Stormrage" },
-                { id = 8734, name = "Tyrande and Remulos", npc = "Forest Wisp", mapID = 220, x = 0.6000, y = 0.5000, location = "the Temple of Atal'Hakkar" },
+                { id = 8734, name = "Tyrande and Remulos", npc = "Forest Wisp", mapID = 57, x = 0.3755, y = 0.4792, location = "Forest Wisp, Teldrassil" },
                 { id = 8735, name = "The Nightmare's Corruption", npc = "Keeper Remulos" },
                 { id = 8736, name = "The Nightmare Manifests", npc = "Keeper Remulos" },
                 { id = 8741, name = "The Champion Returns", npc = "Keeper Remulos" },
