@@ -51,7 +51,7 @@ SM.DefiasBrotherhoodData = {
         ["Tyrion"] = { mapID = 84, x = 0.6900, y = 0.1400, location = "Stormwind Keep" },
         ["Tyrion's Spybot"] = { mapID = 84, x = 0.6900, y = 0.1400, location = "Stormwind Keep" },
         ["Lord Gregor Lescovar"] = { mapID = 84, x = 0.7400, y = 0.0700, location = "Stormwind Keep" },
-        ["Marzon the Silent Blade"] = { mapID = 84, x = 0.7400, y = 0.0700, location = "Stormwind Keep" },
+        ["Marzon the Silent Blade"] = { mapID = 84, x = 0.7100, y = 0.1456, location = "Stormwind Keep" },
         ["King Varian Wrynn"] = { mapID = 84, x = 0.7796, y = 0.1753, location = "Stormwind Keep" },
         ["Alba Fairmoon"] = { mapID = 52, x = 0.5240, y = 0.5300, location = "Sentinel Hill, Westfall" },
         ["Wilder Thistlenettle"] = { mapID = 84, x = 0.6530, y = 0.2115, location = "Old Town, Stormwind" },
