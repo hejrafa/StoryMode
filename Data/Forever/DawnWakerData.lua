@@ -15,13 +15,20 @@ local addonName, SM = ...
 -- not Baron Aquanis, a Classic quest many players do without it. Steps and
 -- places follow Wowhead's walkthrough by the WoW Secret Finding Discord
 -- (wowhead.com/forever/guide/dawn-waker-secret-walkthrough, updated
--- 2026-11-30).
+-- 2026-11-30) and Warcraft Secrets' guide
+-- (warcraft-secrets.com/guides/eluvitor-the-dawn-waker, read 2026-12-04):
+-- four players at the Shen'dralar Vault, the Abyssal Mote's questline from
+-- Fall From Grace or Petty Squabbles to The Name of the Beast, and the
+-- Ancient Sword's spawn spots come from the second.
 --
 -- Only a few steps are quests: An Unfortunate End (98372, the Night
 -- Watchman's Torch from a dead guard in Duskwood; 99267 is the copy for a
 -- player who lost the torch), The Ancient Hilt (93161), Eluvi'ana (97029),
 -- Baron Marinous (98028, Alliance) or Baron Aquanis (6922, Horde), and
--- Libram of Binding (98685). The rest happen in conversation or with hidden
+-- Libram of Binding (98685). The Cleansing Ritual is 98642, a hidden quest
+-- the game flags once Mordent Evenshade takes Narassin's Tome; it carries no
+-- gameVersions so the step keeps its own name rather than the client's title
+-- for a quest no one sees. The rest happen in conversation or with hidden
 -- objects, so they are item steps (item = itemID): a step is done once the
 -- character has held its item, and stays done after the item is used up.
 -- Item IDs are Wowhead Forever's.
@@ -91,14 +98,14 @@ SM.ForeverDawnWakerData = {
     chapters = {
         {
             chapter = "The Ancient Heirloom",
-            summary = "Rorian the Dayseeker hands an old ring to every Skyborne who comes of age in Thendal Village, and another lies upstairs in a house close by. Wear it, carry a Night Watchman's Torch into the ruins of Ban'aethal, and see what the light turns up. Ealaane Nimbuswalker will want to hear about it.",
+            summary = "Rorian the Dayseeker hands an old ring to every Skyborne who comes of age in Thendal Village, and another lies upstairs in a treehouse close by. Wear it, carry a Night Watchman's Torch into the ruins of Ban'aethal, and see what the light turns up. Ealaane Nimbuswalker will want to hear about it.",
             recap = "I came by an old ring on Zephras Isle. It's dented, and the inside of the band carries a line of Kaldorei script worn so thin I could barely read it. I put it on because it fit.\n\nThere's a dragon asleep in the ruins of Ban'aethal and a hilt there that only shows up by torchlight. I let the dragon sleep and took the hilt to Ealaane Nimbuswalker. She went quiet for a while, then asked me to find the blade that belonged with it.\n\nThe blade wasn't anywhere you'd look on purpose, and I looked in a lot of places before I found it. Ealaane gave it its name, Eluvi'ana, the Night Dancer, and handed it back to me with the hilt. She watched the hilt until I put it away.",
             quests = {
-                { item = 264908, name = "Ancient Heirloom", npc = "Rorian the Dayseeker", objective = "Get the Ancient Heirloom. Rorian the Dayseeker gives one to the Skyborne once they come of age, and another lies on the top floor of a house close by.", gameVersions = { forever = true } },
+                { item = 264908, name = "Ancient Heirloom", npc = "Rorian the Dayseeker", objective = "Get the Ancient Heirloom. Rorian the Dayseeker gives one to each Skyborne who finishes Ailee Farheart's quest Coming of Age, and anyone can take the one on the top floor of the treehouse in Thendal Village.", gameVersions = { forever = true } },
                 -- The torch that shows the hilt: a dead Night Watch guard in western Duskwood.
                 { id = 98372, altIds = { 99267 }, name = "An Unfortunate End", npc = "Night Watch Guard", mapID = 1431, x = 0.1700, y = 0.5480, location = "Duskwood", gameVersions = { forever = true } },
                 { id = 93161, name = "The Ancient Hilt", npc = "Ancient Hilt", mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle", gameVersions = { forever = true } },
-                { id = 97029, name = "Eluvi'ana", npc = "Ealaane Nimbuswalker", objective = "Find the blade that belongs with the hilt and bring it to Ealaane Nimbuswalker. It isn't always in the same spot, so you may have to search Zephras Isle for it.", gameVersions = { forever = true } },
+                { id = 97029, name = "Eluvi'ana", npc = "Ealaane Nimbuswalker", objective = "Find the blade that belongs with the hilt and bring it to Ealaane Nimbuswalker. Look for a small blue sword. It turns up in one of a few spots on Zephras Isle: on the mountainside, at the bottom of the lake, on a floating island under the bridge, or on the riverbank just before the waterfall.", gameVersions = { forever = true } },
             },
         },
         {
@@ -128,11 +135,19 @@ SM.ForeverDawnWakerData = {
         },
         {
             chapter = "Synthesis",
-            summary = "Mordent Evenshade, outside the temple in Shen'dralas, knows what Narassin's Tome is for. Bring him the tome with the hilt, the Night Dancer and the globe, and he'll tell you what it takes to make the water clean again. Some of it takes a group of five.",
-            recap = "Mordent Evenshade read Narassin's tome and told me the globe needed a Star of Elune, an Abyssal Mote and the Tears of Anguish, none of them anywhere near Shen'dralas.\n\nThe star sat in a vault in the ogre temple in southern Feralas, a vault you only see with the ring on. Opening it took five of us, four pulling switches around the temple at once and one at the vault. The mote was in a chest at the bottom of the sea off Azshara. The tears came off the Highborne ghosts at Lake Kel'theril, and only some of them had any to give.",
+            summary = "Mordent Evenshade, outside the temple in Shen'dralas, knows what Narassin's Tome is for. Bring him the tome with the ring, the hilt, the Night Dancer and the globe, and he'll tell you what it takes to make the water clean again. Some of it takes a group of four.",
+            recap = "Mordent Evenshade read Narassin's tome and told me the globe needed a Star of Elune, an Abyssal Mote and the Tears of Anguish, none of them anywhere near Shen'dralas.\n\nThe star sat in a vault in the Ruins of Isildien in southern Feralas, a vault you only see with the ring on. Opening it took four of us, each wearing the same old ring, pulling four switches around the ruins at once. The mote was in a chest at the bottom of the sea off Azshara, and Lord Arkkoroc only told me where at the end of a long road that began with a fallen hero at the edge of the Blasted Lands. The tears came off the Highborne ghosts at Lake Kel'theril, and only some of them had any to give.",
             quests = {
-                { item = 282548, name = "Star of Elune", mapID = 1444, x = 0.5850, y = 0.7160, location = "the ogre temple in southern Feralas", objective = "Wear the Ancient Heirloom and find the Shen'dralar Vault on the temple's ground floor. Four Ancient Switches around the temple must be pulled at the same moment to open it, so bring four friends.", gameVersions = { forever = true } },
-                { item = 282547, name = "Abyssal Mote", parallel = true, mapID = 1447, x = 0.6600, y = 0.5410, location = "under the water off Azshara", objective = "Finish the quests that begin with Kirith and end with Azsharite, then open the Abyssal Chest under the water in Azshara.", gameVersions = { forever = true } },
+                -- A hidden quest, flagged once Mordent takes the tome.
+                { id = 98642, name = "The Cleansing Ritual", npc = "Mordent Evenshade", objective = "Bring Narassin's Tome to Mordent Evenshade in Shen'dralas, along with the Ancient Heirloom, the Ancient Hilt, Eluvi'ana and the Befouled Water Globe. If he has nothing to say about it, check that you've spoken with the Highborne Spirit since you found the tome." },
+                { item = 282548, name = "Star of Elune", mapID = 1444, x = 0.5850, y = 0.7160, location = "the Ruins of Isildien, Feralas", objective = "Wear the Ancient Heirloom and find the Shen'dralar Vault in the middle of the temple in the Ruins of Isildien. It opens when four Ancient Switches around the temple are pulled within ten seconds of each other, and only someone wearing the ring can see them, so bring three friends who wear one too. Best done at level 50 or higher.", gameVersions = { forever = true } },
+                { item = 282547, name = "Abyssal Mote", parallel = true, mapID = 1447, x = 0.6600, y = 0.5410, location = "under the water off Azshara", objective = "Finish the long questline that starts with Fall From Grace in the Swamp of Sorrows for the Horde, or Petty Squabbles in the Blasted Lands for the Alliance. It runs through Kirith and ends with The Name of the Beast in Azshara. Then ask Lord Arkkoroc about the mote, and open the Abyssal Chest under the water.", gameVersions = { forever = true },
+                    -- Until the questline starts, point the way to its first quest.
+                    guidanceQuests = {
+                        { id = 2784, name = "Fall From Grace", npc = "Fallen Hero of the Horde", faction = "Horde", mapID = 51, x = 0.3400, y = 0.6600, location = "the road between Swamp of Sorrows and the Blasted Lands" },
+                        { id = 2783, name = "Petty Squabbles", npc = "Ambassador Ardalan", faction = "Alliance", mapID = 17, x = 0.6600, y = 0.1900, location = "Nethergarde Keep, Blasted Lands" },
+                    },
+                },
                 { item = 282431, name = "Tears of Anguish", parallel = true, mapID = 1452, x = 0.5360, y = 0.4320, location = "Lake Kel'theril, Winterspring", objective = "Once Mordent Evenshade has told you what the globe needs, collect 20 Tears of Anguish from the Anguished Highborne and Suffering Highborne at Lake Kel'theril. Not every one of them drops a tear.", gameVersions = { forever = true } },
             },
         },
@@ -149,7 +164,7 @@ SM.ForeverDawnWakerData = {
             summary = "Mordent has heard the clean globe out, and sends you to the last prince of Eldre'Thalas in Dire Maul. Prince Tortheldrin remembers two blades. This is as far as anyone has followed the Dawn Waker so far.",
             recap = "Mordent sent me to Dire Maul, to Prince Tortheldrin, who spoke of two blades, Eluvi'ana and Eluvi'tor, and of knowledge kept for those honored in his court. I had one of the blades on my belt already.\n\nLorekeeper Lydros made me an Arcanum of Binding out of a libram, a black diamond, two brilliant shards and an arcane crystal, and I bound the old hilt with it. When I went back, the prince gave me a scrawled note. It's a short riddle. Day has to wake where night dances, and something has to be cast in flames born of air.\n\nThat's where the trail stops for now, for me and for everyone else hunting it. I keep the hilt and the Night Dancer together, in case the answer turns up.",
             quests = {
-                { id = 98685, name = "Libram of Binding", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Finish Elven Legends first. It takes you into the library in Dire Maul's north wing, which opens with the Crescent Key from Pusillin in the east wing. Then bring Lorekeeper Lydros a Pristine Black Diamond, two Large Brilliant Shards, an Arcane Crystal and a Libram of Binding.", gameVersions = { forever = true },
+                { id = 98685, name = "Libram of Binding", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Finish Elven Legends first. It takes you into the library in Dire Maul, and the Crescent Key from Pusillin in the east wing opens the north wing's door, the quickest way there. Then bring Lorekeeper Lydros a Pristine Black Diamond, two Large Brilliant Shards, an Arcane Crystal and a Libram of Binding.", gameVersions = { forever = true },
                     -- Lydros offers it only after Elven Legends, each faction's
                     -- own quest from Feralas.
                     guidanceQuests = {

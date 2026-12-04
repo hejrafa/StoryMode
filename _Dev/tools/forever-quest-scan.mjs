@@ -750,6 +750,9 @@ const NO_OBJECTIVE = new Set([
   4041,  // The Videre Elixir
   5122,  // The Medallion of Faith
   5525,  // Free Knot!
+  // A hidden quest: the game has no line for it, so the card shows the
+  // step's own objective.
+  98642,  // The Dawn Waker: The Cleansing Ritual (Mordent takes the tome)
 ]);
 
 // Quests the game has that the client's QuestV2 table doesn't list, so their
