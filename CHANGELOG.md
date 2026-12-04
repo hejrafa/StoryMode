@@ -1,5 +1,42 @@
 # Changelog
 
+## 2.2.1
+
+### Stories
+- The Princess of Ironforge is in shorter chapters. Commander Gor'shak and The Warchief's Rescue (Horde) and The Royal Rescue (Alliance) hold only the rescue, and the side quests have chapters of their own: Morgan's Vigil, Orders from Kargath, Errands in the Depths and The Torch of Retribution
+- A story opens on the chapter you're on, or on its last chapter once you've finished it
+- The class stories' cards start where your race's class quests start, instead of in one zone for everyone
+- The Warrior's Trials sends orc and troll warriors to Tarshaw Jaggedscar in Razor Hill for Veteran Uzzek
+
+### Map pins
+- Story pins show on the world map in Classic Era and Burning Crusade Classic
+- On Burning Crusade Classic, dungeon pins sit on the right map and floor: Scarlet Monastery, Scholomance, Blackrock Depths, Blackrock Spire, Dire Maul, Maraudon, Uldaman, the Sunken Temple and more
+- On WoW Forever, pins in Stormwind, Mulgore, Eastern Plaguelands and Redridge, the four maps Forever redrew, point at the right spot
+- More than 50 pins in the wrong spot or on the wrong map are corrected, among them Edwin VanCleef, Bath'rah the Windwatcher and Marzon the Silent Blade. Love Song for Narain points at Meridith the Mermaiden, who gives it
+
+### WoW Forever
+- The Scarlet Crusade has a secret chapter, The Scarlet Banner. It stays hidden until you find one of its items
+- The Dawn Waker is corrected: the Shen'dralar Vault takes four players, the Abyssal Mote's questline starts with Fall From Grace or Petty Squabbles, and Mordent taking Narassin's Tome is a step of its own
+- The Secret Prison can start with Nazeer Bloodpike or Sully McCleary. Mason Connery's treasure is under a loose floorboard at the top of the Moonbrook inn, and a new optional step tracks the Alcaz Operative Insignia toy
+- The Cozy Sleeping Bag's carved figurine is on a ledge below Stonewrought Dam
+- The Valley of Bones adds Mithera's errand for her peonies to The Forlorn Gardens as an optional quest
+- The Hakkari Trail ends with The Final Tablets until Zul'Gurub comes to WoW Forever
+- Quest cards show the objectives of 189 more steps, mostly in the class stories, and the item that begins a quest, such as Head of Onyxia
+- Quest cards name the dungeon of more quests, such as The Azure Key
+- An item step counts a toy once you've learned it
+- Every mage sees the Legacy card for level 25, and Forsaken paladins and dwarf shamans see The Brazier of Invocation's last one
+
+### Fixes
+- Turning in only side quests no longer finishes a chapter or a story
+- The story search ignores case in every client language, accented and Cyrillic capitals included
+- On WoW Forever, a quest card with one objective sets it like the others, and narration in quest text shows without angle brackets
+
+### Localization
+- All new text is in every client language
+
+### Maintenance
+- Bumped addon metadata to `2.2.1`
+
 ## 2.2.0
 
 ### Narration
