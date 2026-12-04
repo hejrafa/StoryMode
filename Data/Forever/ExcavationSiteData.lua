@@ -64,7 +64,7 @@ SM.ForeverExcavationSiteData = {
         ["Deathstalker Agent"] = { mapID = 1437, x = 0.5140, y = 0.5920, location = "the hills above the Dragonmaw camp, Wetlands" },
         ["Borstan"] = { mapID = 1454, x = 0.5740, y = 0.5340, location = "the Drag, Orgrimmar" },
         ["Bashana Runetotem"] = { mapID = 1456, x = 0.7080, y = 0.3380, location = "Elder Rise, Thunder Bluff" },
-        ["Muln Earthfury"] = { mapID = 1412, x = 0.3340, y = 0.2240, location = "the Skywatcher Plateau, Mulgore" },
+        ["Muln Earthfury"] = { mapID = 1412, x = 0.3162, y = 0.1107, location = "the Skywatcher Plateau, Mulgore" },
     },
 
     npcDisplayIDs = {

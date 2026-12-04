@@ -143,7 +143,7 @@ SM.ScholomanceData = {
                 { id = 5461, name = "The Human, Ras Frostwhisper", npc = "Magistrate Marduke" },
                 { id = 5462, name = "The Dying, Ras Frostwhisper", npc = "Magistrate Marduke" },
                 { id = 5463, name = "Menethil's Gift", npc = "Leonid Barthalomew the Revered" },
-                { id = 5464, name = "Menethil's Gift", npc = "Menethil's Gift", mapID = 23, x = 0.2700, y = 0.1200, location = "Stratholme" },  -- inside the instance; the pin is its gate
+                { id = 5464, name = "Menethil's Gift", npc = "Menethil's Gift", mapID = 23, x = 0.3076, y = 0.1621, location = "Stratholme" },  -- inside the instance; the pin is its gate
                 { id = 5465, name = "Soulbound Keepsake", npc = "Leonid Barthalomew the Revered" },
                 { id = 5466, name = "The Lich, Ras Frostwhisper", npc = "Magistrate Marduke" },
                 { id = 4734, name = "Egg Freezing", npc = "Tinkee Steamboil", optional = true, mapID = 36, x = 0.6520, y = 0.2380 },

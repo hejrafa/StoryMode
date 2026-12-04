@@ -51,7 +51,7 @@ SM.PrincessMoiraData = {
         ["Shadowmage Vivian Lagrave"] = { mapID = 15, x = 0.0300, y = 0.4760, location = "Kargath, Badlands" },
         ["Thunderheart"] = { mapID = 15, x = 0.0340, y = 0.4820, location = "Kargath, Badlands" },
         ["Lotwil Veriatus"] = { mapID = 15, x = 0.2580, y = 0.4440, location = "Badlands" },
-        ["Alaana Stormwalker"] = { mapID = 7, x = 0.3340, y = 0.2240, location = "near Thunder Bluff, Mulgore" },
+        ["Alaana Stormwalker"] = { mapID = 7, x = 0.3162, y = 0.1107, location = "near Thunder Bluff, Mulgore" },
     },
 
     npcDisplayIDs = {

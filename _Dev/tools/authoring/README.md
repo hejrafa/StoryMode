@@ -107,6 +107,7 @@ The spec is a JSON object:
 
 - `id`, `name` and `npc`.
 - `npcId`: used for the giver's map pin, portrait and official names.
+  - Map pins take Classic Wowhead's coordinates. Story data keeps every spot in the Classic Era map frame, because WoW Forever redrew Stormwind, Mulgore, Eastern Plaguelands and Redridge and Story Mode converts those on Forever (`foreverRedrawnMaps` in `Code/Core/Compatibility.lua`). For an NPC only Forever has, convert Wowhead Forever's coordinates on those four maps back to the Classic frame by hand.
 - Optional:
   - `altIds`
   - `race` and `excludeRace`: one race file, or a list.

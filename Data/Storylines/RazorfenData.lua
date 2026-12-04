@@ -46,7 +46,7 @@ SM.RazorfenData = {
         ["Andrew Brownell"] = { mapID = 90, x = 0.7400, y = 0.3240, location = "the Magic Quarter, Undercity" },
         -- WoW Forever only; where Wowhead's Forever data places them.
         ["Archmage Lan'dalock"] = { mapID = 1416, x = 0.1540, y = 0.7380, location = "Dalaran, Alterac Mountains" },
-        ["Sutara Plainstalker"] = { mapID = 7, x = 0.3440, y = 0.2280, location = "Mulgore" },
+        ["Sutara Plainstalker"] = { mapID = 7, x = 0.3281, y = 0.1155, location = "Mulgore" },
     },
 
     npcDisplayIDs = {

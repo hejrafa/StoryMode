@@ -467,7 +467,8 @@ function SM.PlayerHasItem(itemID)
     return isEquipped ~= nil and isEquipped(itemID) == true
 end
 
--- Story data stores Retail uiMapIDs. WoW Forever keeps the Classic zone maps
+-- Story data stores Retail uiMapIDs (with Classic Era coordinates; see
+-- foreverRedrawnMaps below). WoW Forever keeps the Classic zone maps
 -- (Elwynn Forest is 1429, not 37) and has no dungeon maps, so dungeon
 -- locations have no Forever map and return nil.
 local foreverMapIDs = {
@@ -535,8 +536,44 @@ function SM.GetClientMapID(mapID)
     return ForeverMapID(mapID)
 end
 
--- A copy of a data location with its map translated for this client, or nil
--- when this client has no map for it.
+-- Story data gives every spot in the Classic Era map frame, whichever map ID
+-- it uses (Wowhead Classic's coordinates, not Wowhead Forever's or Retail's).
+-- WoW Forever redrew four of those maps over a wider area, so there the same
+-- spot has other coordinates: they go through its world position. The bounds
+-- are each map's minX, minY, maxX, maxY in world units (UiMapAssignment
+-- Region_0, 1, 3 and 4; Classic Era 1.15.9 and Forever 1.60.1).
+local foreverRedrawnMaps = {
+    [1412] = { -- Mulgore
+        classic = { -3697.9165, -3089.5833, -272.91666, 2047.9166 },
+        forever = { -3835.416, -3675.0, 266.66602, 2479.167 },
+    },
+    [1423] = { -- Eastern Plaguelands
+        classic = { 1218.75, -6056.25, 3799.9998, -2185.4165 },
+        forever = { 825.0, -6558.334, 3691.667, -2256.25 },
+    },
+    [1433] = { -- Redridge Mountains
+        classic = { -10022.916, -3741.6665, -8575.0, -1570.8333 },
+        forever = { -10022.916, -3852.084, -8575.0, -1681.25 },
+    },
+    [1453] = { -- Stormwind City
+        classic = { -9175.205, 36.70063, -8278.8506, 1380.9714 },
+        forever = { -9154.17, -14.584, -7995.83, 1722.92 },
+    },
+}
+
+-- A Classic Era map position as the Forever map of the same ID draws it.
+local function ToForeverMapFrame(mapID, x, y)
+    local bounds = foreverRedrawnMaps[mapID]
+    if not (bounds and x and y) then return x, y end
+    local classic, forever = bounds.classic, bounds.forever
+    local worldY = classic[4] - x * (classic[4] - classic[2])
+    local worldX = classic[3] - y * (classic[3] - classic[1])
+    return (forever[4] - worldY) / (forever[4] - forever[2]),
+        (forever[3] - worldX) / (forever[3] - forever[1])
+end
+
+-- A copy of a data location with its map and coordinates translated for this
+-- client, or nil when this client has no map for it.
 function SM.GetClientLocation(loc)
     if type(loc) ~= "table" or not loc.mapID or not isForever then return loc end
     local mapID = ForeverMapID(loc.mapID)
@@ -544,6 +581,7 @@ function SM.GetClientLocation(loc)
     local copy = {}
     for key, value in pairs(loc) do copy[key] = value end
     copy.mapID = mapID
+    copy.x, copy.y = ToForeverMapFrame(mapID, loc.x, loc.y)
     return copy
 end
 

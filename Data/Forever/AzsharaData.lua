@@ -38,7 +38,7 @@ SM.ForeverAzsharaData = {
         ["Belgrom Rockmaul"] = { mapID = 1454, x = 0.7500, y = 0.3420, location = "Valley of Honor, Orgrimmar" },
         ["Zevrost"] = { mapID = 1454, x = 0.4820, y = 0.4540, location = "the Cleft of Shadow, Orgrimmar" },
         ["Nara Wildmane"] = { mapID = 1456, x = 0.7560, y = 0.3120, location = "Thunder Bluff" },
-        ["Muln Earthfury"] = { mapID = 1412, x = 0.3340, y = 0.2240, location = "near Thunder Bluff, Mulgore" },
+        ["Muln Earthfury"] = { mapID = 1412, x = 0.3162, y = 0.1107, location = "near Thunder Bluff, Mulgore" },
         -- Blackmaw
         ["Ekkal"] = { mapID = 1447, x = 0.4200, y = 0.3880, location = "the Ruins of Eldarath, Azshara" },
         ["Gatekeeper Rageroar"] = { mapID = 1447, x = 0.4240, y = 0.2020, location = "Ursolan, Azshara" },

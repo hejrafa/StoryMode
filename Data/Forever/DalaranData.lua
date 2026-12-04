@@ -52,8 +52,8 @@ SM.ForeverDalaranData = {
         -- Alliance
         ["Emissary Jacques"] = { mapID = 1424, x = 0.4820, y = 0.6000, location = "the town hall, Southshore, Hillsbrad Foothills" },
         ["Archmage Celindra"] = { mapID = 1416, x = 0.1420, y = 0.6000, location = "the Violet Citadel, Dalaran, Alterac Mountains" },
-        ["Shylamiir"] = { mapID = 1453, x = 0.3150, y = 0.6300, location = "the Park, Stormwind City" },
-        ["High Sorcerer Andromath"] = { mapID = 1453, x = 0.4880, y = 0.8750, location = "the top of the Wizard's Sanctum, Mage Quarter, Stormwind City" },
+        ["Shylamiir"] = { mapID = 1453, x = 0.1528, y = 0.4984, location = "the Park, Stormwind City" },
+        ["High Sorcerer Andromath"] = { mapID = 1453, x = 0.3764, y = 0.8150, location = "the top of the Wizard's Sanctum, Mage Quarter, Stormwind City" },
         -- Horde
         ["Magus Wordeen Voidglare"] = { mapID = 1424, x = 0.6150, y = 0.2080, location = "Tarren Mill, Hillsbrad Foothills" },
         ["Melisara"] = { mapID = 1424, x = 0.6250, y = 0.2050, location = "Tarren Mill, Hillsbrad Foothills" },

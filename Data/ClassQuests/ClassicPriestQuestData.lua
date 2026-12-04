@@ -30,10 +30,10 @@ SM.ClassicPriestQuestData = {
     adventureCoverTexture = 131851, -- Molten Core: source of the Eye of Divinity before the Benediction trial
     adventureCoverIsLoadingScreen = true,
 
-    startQuest = { id = 7622, name = "The Balance of Light and Shadow", npc = "Eris Havenfire", mapID = 23, x = 0.1700, y = 0.1400, location = "Eris Havenfire, Eastern Plaguelands" },
+    startQuest = { id = 7622, name = "The Balance of Light and Shadow", npc = "Eris Havenfire", mapID = 23, x = 0.2034, y = 0.1829, location = "Eris Havenfire, Eastern Plaguelands" },
     startMapID = 23,
-    startX = 0.1700,
-    startY = 0.1400,
+    startX = 0.2034,
+    startY = 0.1829,
 
     chapterIcons = {
         ["The Balance of Light and Shadow"] = 135939,
@@ -123,7 +123,7 @@ SM.ClassicPriestQuestData = {
             recap = "The Eye of Divinity came out of Molten Core and into my hands, and it led me to Eris Havenfire in the Eastern Plaguelands. Eris had a test in mind.\n\nPeasants. A whole stream of them, running for their lives with the Scourge behind them. My task was to get fifty through alive. If fifteen fell first, I'd failed. A post nearby keeps count of the dead, and you learn quickly not to look at it.\n\nYou learn other things, too. That frightened people run straight into trouble. That you can't heal everyone at once, so you choose, and keep choosing. That shadow is very good at clearing a path, and the Light is for whoever's on it.\n\nFifty made it. Eris gave me what I'd earned, and with the Eye it became Benediction. I never learned a single one of their names. I remember a good many faces.",
             quests = {
                 { id = 7621, name = "A Warning", npc = "Eris Havenfire", mapID = 1423, x = 0.2080, y = 0.1840, location = "Eris Havenfire, Eastern Plaguelands" },
-                { id = 7622, name = "The Balance of Light and Shadow", npc = "Eris Havenfire", mapID = 23, x = 0.1700, y = 0.1400, location = "Eris Havenfire, Eastern Plaguelands" },
+                { id = 7622, name = "The Balance of Light and Shadow", npc = "Eris Havenfire", mapID = 23, x = 0.2034, y = 0.1829, location = "Eris Havenfire, Eastern Plaguelands" },
             },
         },
         -- Added givers' models from the cmangos Classic database.

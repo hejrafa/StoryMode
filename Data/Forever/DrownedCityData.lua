@@ -59,7 +59,7 @@ SM.ForeverDrownedCityData = {
         ["Kin'weelay"] = { mapID = 1434, x = 0.3220, y = 0.2780, location = "Grom'gol Base Camp, Stranglethorn Vale" },
         ["Commander Aggro'gosh"] = { mapID = 1434, x = 0.3220, y = 0.2880, location = "Grom'gol Base Camp, Stranglethorn Vale" },
         ["Master Gadrin"] = { mapID = 1411, x = 0.5580, y = 0.7440, location = "Sen'jin Village, Durotar" },
-        ["Mazu'kon"] = { mapID = 1412, x = 0.3240, y = 0.2060, location = "Mulgore" },
+        ["Mazu'kon"] = { mapID = 1412, x = 0.3042, y = 0.0892, location = "Mulgore" },
         -- Both
         ["Krazek"] = { mapID = 1434, x = 0.2700, y = 0.7720, location = "the top floor of the inn, Booty Bay, Stranglethorn Vale" },
         ["Dudd Fizzlescroll"] = { mapID = 1434, x = 0.2820, y = 0.7620, location = "Booty Bay, Stranglethorn Vale" },

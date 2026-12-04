@@ -21,8 +21,8 @@ SM.MissingDiplomatData = {
 
     startQuest = { id = 1274, name = "The Missing Diplomat", npc = "Thomas", location = "Cathedral Square, Stormwind" },
     startMapID = 84,
-    startX = 0.5000,
-    startY = 0.4600,
+    startX = 0.3919,
+    startY = 0.2787,
 
     npcLocations = {
         ["Thomas"] = { mapID = 84, x = 0.4168, y = 0.3183, location = "Cathedral Square, Stormwind" },

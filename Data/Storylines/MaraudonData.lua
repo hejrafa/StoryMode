@@ -36,7 +36,7 @@ SM.MaraudonData = {
         ["Selendra"] = { mapID = 66, x = 0.2600, y = 0.7700, location = "south of Shadowprey Village, Desolace" },
         ["Zaetar's Spirit"] = { mapID = 280, x = 0.5000, y = 0.7600, location = "Earth Song Falls, Maraudon" },
         ["Keeper Remulos"] = { mapID = 80, x = 0.3600, y = 0.4100, location = "Nighthaven, Moonglade" },
-        ["Olana Brighthoof"] = { mapID = 7, x = 0.3260, y = 0.2400, location = "near Thunder Bluff, Mulgore" },
+        ["Olana Brighthoof"] = { mapID = 7, x = 0.3066, y = 0.1299, location = "near Thunder Bluff, Mulgore" },
     },
 
     chapterDisplayIDs = {

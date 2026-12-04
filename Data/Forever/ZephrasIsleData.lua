@@ -50,7 +50,7 @@ SM.ForeverZephrasIsleData = {
         ["Riaani Nightwind"] = { mapID = 2521, x = 0.5900, y = 0.7300, location = "Valanaar, Zephras Isle" },
         ["Lotheluum Starbreeze"] = { mapID = 2521, x = 0.6400, y = 0.7500, location = "Valanaar, Zephras Isle" },
         ["Elegael Thornpaw"] = { mapID = 2521, x = 0.6160, y = 0.3920, location = "Shadowgale Forest, Zephras Isle" },
-        ["Alaana Stormwalker"] = { mapID = 1412, x = 0.3340, y = 0.2240, location = "near Thunder Bluff, Mulgore" },
+        ["Alaana Stormwalker"] = { mapID = 1412, x = 0.3162, y = 0.1107, location = "near Thunder Bluff, Mulgore" },
         ["Highlord Bolvar Fordragon"] = { mapID = 1453, x = 0.7760, y = 0.1860, location = "Stormwind Keep, Stormwind City" },
         ["Thrall"] = { mapID = 1454, x = 0.3200, y = 0.3780, location = "Grommash Hold, Orgrimmar" },
     },
