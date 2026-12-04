@@ -469,10 +469,11 @@ function SM.PlayerHasItem(itemID)
 end
 
 -- Story data stores Retail uiMapIDs (with Classic Era coordinates; see
--- foreverRedrawnMaps below). WoW Forever keeps the Classic zone maps
--- (Elwynn Forest is 1429, not 37) and has no dungeon maps, so dungeon
--- locations have no Forever map and return nil.
-local foreverMapIDs = {
+-- foreverRedrawnMaps below). Classic Era, TBC Anniversary and WoW Forever
+-- draw the Classic zones on maps of their own (Elwynn Forest is 1429, not
+-- 37) and don't know the Retail IDs. Forever has no dungeon maps either, so
+-- there dungeon locations have no map and return nil.
+local classicZoneMapIDs = {
     [1] = 1411,   -- Durotar
     [7] = 1412,   -- Mulgore
     [10] = 1413,  -- Northern Barrens -> The Barrens
@@ -529,12 +530,16 @@ local foreverMapIDs = {
 local FIRST_FOREVER_MAP_ID = 1400
 
 local function ForeverMapID(mapID)
-    return foreverMapIDs[mapID] or (mapID >= FIRST_FOREVER_MAP_ID and mapID or nil)
+    return classicZoneMapIDs[mapID] or (mapID >= FIRST_FOREVER_MAP_ID and mapID or nil)
 end
 
+-- On Classic Era and TBC Anniversary any other ID (a dungeon's, or one of
+-- their own) stays as it is.
 function SM.GetClientMapID(mapID)
-    if not mapID or not isForever then return mapID end
-    return ForeverMapID(mapID)
+    if not mapID then return mapID end
+    if isForever then return ForeverMapID(mapID) end
+    if isClassicEra or isTBC then return classicZoneMapIDs[mapID] or mapID end
+    return mapID
 end
 
 -- Story data gives every spot in the Classic Era map frame, whichever map ID
@@ -576,13 +581,14 @@ end
 -- A copy of a data location with its map and coordinates translated for this
 -- client, or nil when this client has no map for it.
 function SM.GetClientLocation(loc)
-    if type(loc) ~= "table" or not loc.mapID or not isForever then return loc end
-    local mapID = ForeverMapID(loc.mapID)
+    if type(loc) ~= "table" or not loc.mapID then return loc end
+    local mapID = SM.GetClientMapID(loc.mapID)
+    if mapID == loc.mapID and not isForever then return loc end
     if not mapID then return nil end
     local copy = {}
     for key, value in pairs(loc) do copy[key] = value end
     copy.mapID = mapID
-    copy.x, copy.y = ToForeverMapFrame(mapID, loc.x, loc.y)
+    if isForever then copy.x, copy.y = ToForeverMapFrame(mapID, loc.x, loc.y) end
     return copy
 end
 
