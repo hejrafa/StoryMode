@@ -128,60 +128,6 @@
     },
     {
       "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 3801,
-      "reason": "Dark Iron Legacy is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 3802,
-      "reason": "Dark Iron Legacy is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4024,
-      "reason": "A Taste of Flame is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4324,
-      "reason": "Yuka Screwspigot is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4136,
-      "reason": "Ribbly Screwspigot is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4123,
-      "reason": "The Heart of the Mountain is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4201,
-      "reason": "The Love Potion is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 4083,
-      "reason": "The Spectral Chalice is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
-      "file": "Data/Storylines/PrincessMoiraData.lua",
-      "quest": 7604,
-      "reason": "A Binding Contract is listed in both the Alliance and the Horde Blackrock Depths chapters (The Royal Rescue, The Warchief's Rescue): both factions can take it."
-    },
-    {
-      "type": "duplicate-quest-in-story",
       "file": "Data/Storylines/OnyxiaData.lua",
       "quest": 7761,
       "reason": "Blackhand's Command is listed in both the Alliance and the Horde Blackrock Spire chapters (The Drakefire Amulet, Blood of the Black Dragon Champion): both factions can take it."

@@ -90,13 +90,23 @@ SM.PrincessMoiraData = {
     chapterDisplayIDs = {
         ["Kharan's Tale"] = 8708,
         ["The Royal Rescue"] = 8705,
+        ["Commander Gor'shak"] = 8703,
         ["The Warchief's Rescue"] = 4527,
+        ["Morgan's Vigil"] = 8693,           -- Jalinda Sprig
+        ["Orders from Kargath"] = 8331,      -- Warlord Goretooth
+        ["Errands in the Depths"] = 8698,    -- Franclorn Forgewright
+        ["The Torch of Retribution"] = 7820, -- Velarok Windblade
     },
 
     chapterIcons = {
         ["Kharan's Tale"] = 133739,
         ["The Royal Rescue"] = 133416,
+        ["Commander Gor'shak"] = 134331,       -- the crude drawing
         ["The Warchief's Rescue"] = 132349,
+        ["Morgan's Vigil"] = 135805,           -- spell_fire_fire, Incendius
+        ["Orders from Kargath"] = 134159,      -- Head of Argelmach
+        ["Errands in the Depths"] = 133635,    -- Dark Iron Fanny Pack
+        ["The Torch of Retribution"] = 135466, -- Torch of Retribution
     },
 
     chapters = {
@@ -121,61 +131,88 @@ SM.PrincessMoiraData = {
             quests = {
                 { id = 4362, name = "The Fate of the Kingdom", npc = "King Magni Bronzebeard" },
                 { id = 4363, name = "The Princess's Surprise", npc = "Princess Moira Bronzebeard" },
-                { id = 3801, name = "Dark Iron Legacy", npc = "Franclorn Forgewright", optional = true },
-                { id = 3802, name = "Dark Iron Legacy", npc = "Franclorn Forgewright", optional = true, afterQuest = 3801, recap = "Franclorn Forgewright, the architect of the Dark Iron city, only appears to the dead, so the first thing I had to do was die. Franclorn's hammer, Ironfel, was in the hands of Fineous Darkvire. I took it back and laid it in the hands of Franclorn's statue, and a little door in the base opened on the key to the city." },
-                -- A Taste of Flame needs the Black Dragonflight Molt from Velarok Windblade's Torch of Retribution.
-                { id = 3441, name = "Divine Retribution", npc = "Velarok Windblade", optional = true, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3442, name = "The Flawless Flame", npc = "Velarok Windblade", optional = true, afterQuest = 3441, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3443, name = "Forging the Shaft", npc = "Velarok Windblade", optional = true, afterQuest = 3442, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3452, name = "The Flame's Casing", npc = "Velarok Windblade", optional = true, afterQuest = 3443, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3453, name = "The Torch of Retribution", npc = "Velarok Windblade", optional = true, afterQuest = 3452, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3454, name = "The Torch of Retribution", npc = "Velarok Windblade", optional = true, afterQuest = 3453, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3462, name = "Squire Maltrake", npc = "Velarok Windblade", optional = true, afterQuest = 3454, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3463, name = "Set Them Ablaze!", npc = "Squire Maltrake", optional = true, afterQuest = 3462, mapID = 32, x = 0.3900, y = 0.3900 },
-                { id = 3481, name = "Trinkets...", npc = "Hoard of the Black Dragonflight", optional = true, afterQuest = 3463, mapID = 32, x = 0.3900, y = 0.3890 },
-                { id = 4022, altIds = { 4023 }, name = "A Taste of Flame", npc = "Cyrus Therepentous", optional = true, afterQuest = 3481, recap = "In Searing Gorge, Velarok Windblade told me a story about the black dragonflight and asked for help paying them back. Paying them back took four hearts of flame, four globes of golem oil, eight thorium-plated daggers and a Symbol of Ragnaros, all for the Torch of Retribution. Squire Maltrake then had me carry it into the four sentry towers and set each one ablaze, and the chest that opened afterwards held a black dragonflight molt. Cyrus Therepentous in the Burning Steppes wanted to see it." },
-                { id = 4024, name = "A Taste of Flame", npc = "Cyrus Therepentous", optional = true, afterQuest = 4022, recap = "Cyrus Therepentous, out in the Burning Steppes, wanted to taste the fire of Blackrock. Not a request I get often. The fire was Bael'Gar, a giant of pure flame down in the depths. Once Bael'Gar was dead, a scrap of altered dragon molt drew out the essence. Cyrus snatched it from me and told me to take my reward and get out of sight." },
-                { id = 4324, name = "Yuka Screwspigot", npc = "Yorba Screwspigot", optional = true, breadcrumbFor = 4136 },
-                { id = 4136, name = "Ribbly Screwspigot", npc = "Yuka Screwspigot", optional = true, recap = "Yuka Screwspigot at Flame Crest had a relative to collect: Ribbly, who'd spent the family's money on one scheme after another and was hiding in Blackrock Depths. Booty Bay had put a bounty on Ribbly, and the family was delighted. Ribbly was finally worth something. Yuka wanted Ribbly back alive, if possible. It wasn't." },
-                { id = 4123, name = "The Heart of the Mountain", npc = "Maxwort Uberglint", optional = true, recap = "Maxwort Uberglint at Flame Crest had wanted the Heart of the Mountain for years, a gem the size of your fist, and the Dark Irons wouldn't sell. So I let myself into their vault. You open every coffer in the place before the safe's watchman turns up, and then the watchman has to go. Maxwort was delighted. The Dark Irons, less so." },
-                { id = 4262, name = "Overmaster Pyron", npc = "Jalinda Sprig", optional = true },
-                { id = 4263, name = "Incendius!", npc = "Jalinda Sprig", optional = true, afterQuest = 4262, recap = "Jalinda Sprig at Morgan's Vigil couldn't get a team into the mountain while Lord Incendius kept raising Overmaster Pyron from the ashes. So Incendius had to go. When I reported that Incendius had said the name Ragnaros, Jalinda asked if I was sure, patted my wrist and drifted off into deep thought. I was sure. I'd rather not have been." },
-                { id = 4286, name = "The Good Stuff", npc = "Oralius", optional = true, recap = "Oralius at Morgan's Vigil talks like a pirate and was convinced the Dark Irons kept the good stuff in their fanny packs. I brought back twenty. Oralius sniffed through the pile, very happy with the goodies, and let me keep one. I'm still not sure what the good stuff was. I'm not sure I want to know." },
-                { id = 4128, name = "Ragnar Thunderbrew", npc = "Enohar Thunderbrew", optional = true, breadcrumbFor = 4126 },
-                { id = 4126, name = "Hurley Blackbreath", npc = "Ragnar Thunderbrew", optional = true, recap = "Ragnar Thunderbrew in Kharanos had a grievance: the Dark Irons had stolen the family lager recipe. Ragnar wanted every keg of it in Blackrock Depths smashed and the recipe brought home, and called the thieves villains who didn't deserve such a fine brew. Hurley Blackbreath, who had it, disagreed. Briefly. Part of my pay was lager." },
-                { id = 4201, name = "The Love Potion", npc = "Mistress Nagmara", optional = true, recap = "Mistress Nagmara, a succubus working the Grim Guzzler, had one customer immune to her charms: Private Rocknot. So she wanted a love potion, and I did the shopping. Gromsblood, silver veins out of the cliff giants of Azshara, and spring water from Un'Goro. Last I saw, Nagmara was mixing it and Rocknot was still drinking. Poor Rocknot." },
-                { id = 4083, name = "The Spectral Chalice", npc = "Spectral Chalice", optional = true, recap = "Somewhere in the depths there's a chalice floating in the air, and it takes offerings: two star rubies, twenty gold bars and ten of truesilver. They made no sound going in. For that, Gloom'rel agreed to teach me to smelt dark iron. Easily the most expensive lesson I've ever taken." },
-                { id = 7604, name = "A Binding Contract", npc = "Lokhtos Darkbargainer", optional = true, recap = "Lokhtos Darkbargainer sells the Thorium Brotherhood's secrets out of the Grim Guzzler, and everything comes with a contract. Mine had me swear my sulfuron ingot was genuine and not a facsimile, and that TB Ltd. was not responsible for anything that happened if I went looking for Sulfuras. I signed. I got hammer plans and a cheerful good luck." },
             },
         },
         {
-            chapter = "The Warchief's Rescue",
+            chapter = "Commander Gor'shak",
             faction = "Horde",
             summary = "Galamav the Marksman in Kargath shows you a crude drawing of an orc, bars scrawled across the face. The orc is Commander Gor'shak, and the bars suggest a prison. Blackrock Depths has a big one.",
-            recap = "I was shown a drawing of an orc. Crude, with bars scribbled over the face. That was the whole clue. So I went looking for a prison, and Blackrock Depths has a big one, and in it was Commander Gor'shak.\n\nThe Dark Irons didn't care for us talking, and halfway through they came at us in waves. I made sure the commander lived to finish the story. Another prisoner nearby had the real news: Princess Moira Bronzebeard, kidnapped by the Dark Irons.\n\nThrall heard me out and sent me back in to kill the emperor and free the princess from his spell.\n\nI did the killing. The princess did not look like anyone under a spell. She looked like a widow, carrying the emperor's child, an heir with a claim on Ironforge. I took that back to Orgrimmar and watched the Warchief do some very careful thinking.",
+            recap = "I was shown a drawing of an orc. Crude, with bars scribbled over the face. That was the whole clue. So I went looking for a prison, and Blackrock Depths has a big one, and in it was Commander Gor'shak.\n\nThe Dark Irons didn't care for us talking, and halfway through they came at us in waves. I made sure the commander lived to finish the story. Another prisoner nearby had the real news: Princess Moira Bronzebeard, kidnapped by the Dark Irons.",
             quests = {
                 { id = 3906, name = "Disharmony of Flame", npc = "Thunderheart", recapAfter = 0, recap = "Thunderheart in Kargath sent me into Blackrock Mountain first, to the quarry, where Overmaster Pyron kept watch over the way into the depths. Pyron fell, and the way in was open." },
                 { id = 3981, name = "Commander Gor'shak", npc = "Galamav the Marksman" },
                 { id = 3982, name = "What Is Going On?", npc = "Commander Gor'shak" },
                 { id = 4001, name = "What Is Going On?", npc = "Commander Gor'shak" },
+                { id = 3907, name = "Disharmony of Fire", npc = "Thunderheart", optional = true, afterQuest = 3906, recap = "Thunderheart in Kargath felt something foul seeping out of Blackrock Mountain, and wanted Lord Incendius dead on the theory that the servant leads you to the master. Incendius died, and I brought back the Tablet of Kurniya. Thunderheart took it, said the name Ragnaros, and told Kargath to decide whether to stand or run. I've had warmer welcomes." },
+            },
+        },
+        {
+            chapter = "The Warchief's Rescue",
+            faction = "Horde",
+            summary = "Kharan Mighthammer's news is too big to keep in a prison cell. Princess Moira Bronzebeard is in the hands of the Dark Irons, and Thrall needs to hear it in Orgrimmar. The Warchief will want something done about it.",
+            recap = "Thrall heard me out and sent me back in to kill the emperor and free the princess from his spell.\n\nI did the killing. The princess did not look like anyone under a spell. She looked like a widow, carrying the emperor's child, an heir with a claim on Ironforge. I took that back to Orgrimmar and watched the Warchief do some very careful thinking.",
+            quests = {
                 { id = 4002, name = "The Eastern Kingdoms", npc = "Thrall" },
                 { id = 4003, name = "The Royal Rescue", npc = "Thrall" },
                 { id = 4004, name = "The Princess Saved?", npc = "Princess Moira Bronzebeard" },
+            },
+        },
+        -- The side quests around the rescue, none of them needed for it. Each
+        -- chapter's journal entry joins once one of its quests is done.
+        {
+            chapter = "Morgan's Vigil",
+            faction = "Alliance",
+            summary = "Morgan's Vigil, in the Burning Steppes, is the Alliance camp closest to Blackrock Mountain. Jalinda Sprig has trouble with fire elementals inside, and Oralius is sure the Dark Irons keep something good in their fanny packs.",
+            recap = "Morgan's Vigil sits close enough to Blackrock Mountain to smell the smoke. The people stationed there always had a job for whoever was going inside, and I was going in either way.",
+            quests = {
+                { id = 4262, name = "Overmaster Pyron", npc = "Jalinda Sprig", optional = true },
+                { id = 4263, name = "Incendius!", npc = "Jalinda Sprig", optional = true, afterQuest = 4262, recap = "Jalinda Sprig at Morgan's Vigil couldn't get a team into the mountain while Lord Incendius kept raising Overmaster Pyron from the ashes. So Incendius had to go. When I reported that Incendius had said the name Ragnaros, Jalinda asked if I was sure, patted my wrist and drifted off into deep thought. I was sure. I'd rather not have been." },
+                { id = 4286, name = "The Good Stuff", npc = "Oralius", optional = true, recap = "Oralius at Morgan's Vigil talks like a pirate and was convinced the Dark Irons kept the good stuff in their fanny packs. I brought back twenty. Oralius sniffed through the pile, very happy with the goodies, and let me keep one. I'm still not sure what the good stuff was. I'm not sure I want to know." },
+            },
+        },
+        {
+            chapter = "Orders from Kargath",
+            faction = "Horde",
+            summary = "Kargath, in the Badlands, is the Horde's war camp nearest Blackrock Mountain, and its war is with the Dark Irons. There are posters to answer, a traitor to bring in, and golems that someone would like taken apart.",
+            recap = "Kargath is a war camp, and its war is with the Dark Irons. Every post there had a job going, from a poster on the wall to a traitor in a Blackrock fortress to a heap of golem parts, and most of them ended down in the depths.",
+            quests = {
                 { id = 4081, name = "KILL ON SIGHT: Dark Iron Dwarves", npc = "WANTED", optional = true },
                 { id = 4082, name = "KILL ON SIGHT: High Ranking Dark Iron Officials", npc = "KILL ON SIGHT", optional = true, afterQuest = 4081, recap = "Kargath has its own way of hiring: a poster that says KILL ON SIGHT. The first one listed the Dark Iron rank and file, guardsmen, wardens and footmen. Once Warlord Goretooth had counted those, a second poster went up for the medics, soldiers and officers. I appreciate an employer who puts it in writing." },
                 { id = 4122, name = "Grark Lorkrub", npc = "Lexlort", optional = true },
                 { id = 4121, name = "Precarious Predicament", npc = "Grark Lorkrub", optional = true, afterQuest = 4122 },
                 { id = 4132, name = "Operation: Death to Angerforge", npc = "Warlord Goretooth", optional = true, afterQuest = 4121, recap = "Lexlort in Kargath wanted a traitor, Grark Lorkrub, who'd been feeding our plans to the Blackrock orcs. I shackled Grark in a Blackrock fortress and walked him out through the mountain, hearing all the way that I'd never make it. I made it. Then Warlord Goretooth sent me after General Angerforge, who'd planned the slaughter of the 109th. Also done." },
-                { id = 4133, name = "Vivian Lagrave", npc = "Apothecary Zinge", optional = true, breadcrumbFor = 4134 },
-                { id = 4134, name = "Lost Thunderbrew Recipe", npc = "Shadowmage Vivian Lagrave", optional = true, recap = "Shadowmage Vivian Lagrave in Kargath wanted a lager recipe the Dark Irons had stolen from some dwarven brewers. The ale is said to make the drinker stronger and braver, and the Forsaken would like to know how. I fetched it, and off it went to the Apothecarium for study. It's the first time I've felt sorry for a beer." },
                 { id = 7201, name = "The Last Element", npc = "Shadowmage Vivian Lagrave", optional = true, recap = "The Dark Irons' golems run on something special, and Vivian Lagrave wanted ten essences of it for some Forsaken abominations. Turn the city upside down if you must, I was told. I started with the golems and the dwarves who build them, and never needed to turn anything else over." },
-                { id = 3907, name = "Disharmony of Fire", npc = "Thunderheart", optional = true, afterQuest = 3906, recap = "Thunderheart in Kargath felt something foul seeping out of Blackrock Mountain, and wanted Lord Incendius dead on the theory that the servant leads you to the master. Incendius died, and I brought back the Tablet of Kurniya. Thunderheart took it, said the name Ragnaros, and told Kargath to decide whether to stand or run. I've had warmer welcomes." },
                 { id = 4061, name = "The Rise of the Machines", npc = "Hierophant Theodora Mulvadania", optional = true, mapID = 15, x = 0.0300, y = 0.4740 },
                 { id = 4062, name = "The Rise of the Machines", npc = "Hierophant Theodora Mulvadania", optional = true, afterQuest = 4061, mapID = 15, x = 0.0300, y = 0.4740, recap = "Hierophant Theodora Mulvadania in Kargath wanted ten fractured elemental shards from the golems and elementals of the Burning Steppes. I brought them, and Theodora sent a sample with me to Lotwil Veriatus, camped to the east of Kargath." },
                 { id = 4063, name = "The Rise of the Machines", npc = "Lotwil Veriatus", optional = true, afterQuest = 4062, recap = "Lotwil Veriatus was sure Golem Lord Argelmach had died ten years ago, so new machines bearing Argelmach's marks had Lotwil rattled. I brought back Argelmach's head and ten elemental cores from the golems around him. The head was metal, a Dark Iron construct. Lotwil now expects another one, and frankly so do I." },
-                { id = 97197, name = "Fragment of the Firelands", npc = "Alaana Stormwalker", optional = true, gameVersions = { forever = true }, recap = "Alaana Stormwalker near Thunder Bluff had word that the wall between our world and the Firelands had cracked somewhere under Blackrock Mountain, and that giants of molten rock were walking through. Alaana called that thrilling and terrifying and wanted a piece of one to study. I brought back a fragment. I'd have gone with terrifying." },
+            },
+        },
+        {
+            chapter = "Errands in the Depths",
+            summaryAlliance = "Blackrock Depths is full of things other people want. Franclorn Forgewright's ghost has a key to give away, Maxwort Uberglint wants the Heart of the Mountain, the Screwspigots want a relative brought home, and Ragnar Thunderbrew wants the family recipe back. None of it saves a princess, but all of it pays.",
+            summaryHorde = "Blackrock Depths is full of things other people want. Franclorn Forgewright's ghost has a key to give away, Maxwort Uberglint wants the Heart of the Mountain, the Screwspigots want a relative brought home, and Shadowmage Vivian Lagrave wants a stolen dwarven recipe. None of it saves a princess, but all of it pays.",
+            recap = "Between the big jobs, Blackrock Depths kept me busy with small ones. Everyone wanted something stolen back, carried out or mixed into a drink, and I was the one down there with empty bags.",
+            quests = {
                 { id = 3801, name = "Dark Iron Legacy", npc = "Franclorn Forgewright", optional = true },
                 { id = 3802, name = "Dark Iron Legacy", npc = "Franclorn Forgewright", optional = true, afterQuest = 3801, recap = "Franclorn Forgewright, the architect of the Dark Iron city, only appears to the dead, so the first thing I had to do was die. Franclorn's hammer, Ironfel, was in the hands of Fineous Darkvire. I took it back and laid it in the hands of Franclorn's statue, and a little door in the base opened on the key to the city." },
+                { id = 4324, name = "Yuka Screwspigot", npc = "Yorba Screwspigot", optional = true, breadcrumbFor = 4136 },
+                { id = 4136, name = "Ribbly Screwspigot", npc = "Yuka Screwspigot", optional = true, recap = "Yuka Screwspigot at Flame Crest had a relative to collect: Ribbly, who'd spent the family's money on one scheme after another and was hiding in Blackrock Depths. Booty Bay had put a bounty on Ribbly, and the family was delighted. Ribbly was finally worth something. Yuka wanted Ribbly back alive, if possible. It wasn't." },
+                { id = 4123, name = "The Heart of the Mountain", npc = "Maxwort Uberglint", optional = true, recap = "Maxwort Uberglint at Flame Crest had wanted the Heart of the Mountain for years, a gem the size of your fist, and the Dark Irons wouldn't sell. So I let myself into their vault. You open every coffer in the place before the safe's watchman turns up, and then the watchman has to go. Maxwort was delighted. The Dark Irons, less so." },
+                { id = 4128, name = "Ragnar Thunderbrew", npc = "Enohar Thunderbrew", faction = "Alliance", optional = true, breadcrumbFor = 4126 },
+                { id = 4126, name = "Hurley Blackbreath", npc = "Ragnar Thunderbrew", faction = "Alliance", optional = true, recap = "Ragnar Thunderbrew in Kharanos had a grievance: the Dark Irons had stolen the family lager recipe. Ragnar wanted every keg of it in Blackrock Depths smashed and the recipe brought home, and called the thieves villains who didn't deserve such a fine brew. Hurley Blackbreath, who had it, disagreed. Briefly. Part of my pay was lager." },
+                { id = 4133, name = "Vivian Lagrave", npc = "Apothecary Zinge", faction = "Horde", optional = true, breadcrumbFor = 4134 },
+                { id = 4134, name = "Lost Thunderbrew Recipe", npc = "Shadowmage Vivian Lagrave", faction = "Horde", optional = true, recap = "Shadowmage Vivian Lagrave in Kargath wanted a lager recipe the Dark Irons had stolen from some dwarven brewers. The ale is said to make the drinker stronger and braver, and the Forsaken would like to know how. I fetched it, and off it went to the Apothecarium for study. It's the first time I've felt sorry for a beer." },
+                { id = 4201, name = "The Love Potion", npc = "Mistress Nagmara", optional = true, recap = "Mistress Nagmara, a succubus working the Grim Guzzler, had one customer immune to her charms: Private Rocknot. So she wanted a love potion, and I did the shopping. Gromsblood, silver veins out of the cliff giants of Azshara, and spring water from Un'Goro. Last I saw, Nagmara was mixing it and Rocknot was still drinking. Poor Rocknot." },
+                { id = 4083, name = "The Spectral Chalice", npc = "Spectral Chalice", optional = true, recap = "Somewhere in the depths there's a chalice floating in the air, and it takes offerings: two star rubies, twenty gold bars and ten of truesilver. They made no sound going in. For that, Gloom'rel agreed to teach me to smelt dark iron. Easily the most expensive lesson I've ever taken." },
+                { id = 7604, name = "A Binding Contract", npc = "Lokhtos Darkbargainer", optional = true, recap = "Lokhtos Darkbargainer sells the Thorium Brotherhood's secrets out of the Grim Guzzler, and everything comes with a contract. Mine had me swear my sulfuron ingot was genuine and not a facsimile, and that TB Ltd. was not responsible for anything that happened if I went looking for Sulfuras. I signed. I got hammer plans and a cheerful good luck." },
+                { id = 97197, name = "Fragment of the Firelands", npc = "Alaana Stormwalker", faction = "Horde", optional = true, gameVersions = { forever = true }, recap = "Alaana Stormwalker near Thunder Bluff had word that the wall between our world and the Firelands had cracked somewhere under Blackrock Mountain, and that giants of molten rock were walking through. Alaana called that thrilling and terrifying and wanted a piece of one to study. I brought back a fragment. I'd have gone with terrifying." },
+            },
+        },
+        {
+            chapter = "The Torch of Retribution",
+            summary = "In Searing Gorge, Velarok Windblade has a score to settle with the black dragonflight, and a torch in mind to settle it with. What the dragons leave behind interests Cyrus Therepentous in the Burning Steppes.",
+            recap = "Not every errand around Blackrock Mountain started inside it. This one started up in Searing Gorge, with an old grudge against the black dragonflight, and took the long road before it led back down into the depths.",
+            quests = {
                 -- A Taste of Flame needs the Black Dragonflight Molt from Velarok Windblade's Torch of Retribution.
                 { id = 3441, name = "Divine Retribution", npc = "Velarok Windblade", optional = true, mapID = 32, x = 0.3900, y = 0.3900 },
                 { id = 3442, name = "The Flawless Flame", npc = "Velarok Windblade", optional = true, afterQuest = 3441, mapID = 32, x = 0.3900, y = 0.3900 },
@@ -188,12 +225,6 @@ SM.PrincessMoiraData = {
                 { id = 3481, name = "Trinkets...", npc = "Hoard of the Black Dragonflight", optional = true, afterQuest = 3463, mapID = 32, x = 0.3900, y = 0.3890 },
                 { id = 4022, altIds = { 4023 }, name = "A Taste of Flame", npc = "Cyrus Therepentous", optional = true, afterQuest = 3481, recap = "In Searing Gorge, Velarok Windblade told me a story about the black dragonflight and asked for help paying them back. Paying them back took four hearts of flame, four globes of golem oil, eight thorium-plated daggers and a Symbol of Ragnaros, all for the Torch of Retribution. Squire Maltrake then had me carry it into the four sentry towers and set each one ablaze, and the chest that opened afterwards held a black dragonflight molt. Cyrus Therepentous in the Burning Steppes wanted to see it." },
                 { id = 4024, name = "A Taste of Flame", npc = "Cyrus Therepentous", optional = true, afterQuest = 4022, recap = "Cyrus Therepentous, out in the Burning Steppes, wanted to taste the fire of Blackrock. Not a request I get often. The fire was Bael'Gar, a giant of pure flame down in the depths. Once Bael'Gar was dead, a scrap of altered dragon molt drew out the essence. Cyrus snatched it from me and told me to take my reward and get out of sight." },
-                { id = 4324, name = "Yuka Screwspigot", npc = "Yorba Screwspigot", optional = true, breadcrumbFor = 4136 },
-                { id = 4136, name = "Ribbly Screwspigot", npc = "Yuka Screwspigot", optional = true, recap = "Yuka Screwspigot at Flame Crest had a relative to collect: Ribbly, who'd spent the family's money on one scheme after another and was hiding in Blackrock Depths. Booty Bay had put a bounty on Ribbly, and the family was delighted. Ribbly was finally worth something. Yuka wanted Ribbly back alive, if possible. It wasn't." },
-                { id = 4123, name = "The Heart of the Mountain", npc = "Maxwort Uberglint", optional = true, recap = "Maxwort Uberglint at Flame Crest had wanted the Heart of the Mountain for years, a gem the size of your fist, and the Dark Irons wouldn't sell. So I let myself into their vault. You open every coffer in the place before the safe's watchman turns up, and then the watchman has to go. Maxwort was delighted. The Dark Irons, less so." },
-                { id = 4201, name = "The Love Potion", npc = "Mistress Nagmara", optional = true, recap = "Mistress Nagmara, a succubus working the Grim Guzzler, had one customer immune to her charms: Private Rocknot. So she wanted a love potion, and I did the shopping. Gromsblood, silver veins out of the cliff giants of Azshara, and spring water from Un'Goro. Last I saw, Nagmara was mixing it and Rocknot was still drinking. Poor Rocknot." },
-                { id = 4083, name = "The Spectral Chalice", npc = "Spectral Chalice", optional = true, recap = "Somewhere in the depths there's a chalice floating in the air, and it takes offerings: two star rubies, twenty gold bars and ten of truesilver. They made no sound going in. For that, Gloom'rel agreed to teach me to smelt dark iron. Easily the most expensive lesson I've ever taken." },
-                { id = 7604, name = "A Binding Contract", npc = "Lokhtos Darkbargainer", optional = true, recap = "Lokhtos Darkbargainer sells the Thorium Brotherhood's secrets out of the Grim Guzzler, and everything comes with a contract. Mine had me swear my sulfuron ingot was genuine and not a facsimile, and that TB Ltd. was not responsible for anything that happened if I went looking for Sulfuras. I signed. I got hammer plans and a cheerful good luck." },
             },
         },
     },
