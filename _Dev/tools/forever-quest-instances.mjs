@@ -214,11 +214,18 @@ for (const chapter of chapters) {
   }
 }
 
-// Quests about a raid that nothing above can place: Onyxia's head goes to a
-// capital, so their objective names the city, not the lair.
+// Quests that nothing above can place, each checked on Wowhead. Onyxia's head
+// goes to a capital, so their objective names the city, not the lair.
+// Disharmony of Flame sends you to "the quarry in Blackrock Mountain", where
+// Overmaster Pyron stands inside Blackrock Depths (the Alliance's Overmaster
+// Pyron, 4262, names the Depths). The Dreadsteed's ritual "happens in ...
+// Dire Maul". A Proper String's Mature Black Dragon Sinew drops from Onyxia.
 const BY_HAND = new Map([
   [7490, 2159],  // Victory for the Horde: Onyxia's Lair
   [7495, 2159],  // Victory for the Alliance: Onyxia's Lair
+  [7635, 2159],  // A Proper String: Onyxia's Lair
+  [3906, 1584],  // Disharmony of Flame: Blackrock Depths
+  [7631, 2557],  // Dreadsteed of Xoroth: Dire Maul
 ]);
 const storyIDs = new Set(chapters.flatMap((c) => c.ids.flat()));
 for (const [id, area] of BY_HAND) if (storyIDs.has(id)) result.set(id, area);
