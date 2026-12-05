@@ -20,9 +20,9 @@
 --                   LEGACY_LUA, a file of the Legacy achievements' names and
 --                   categories (LEGACY_NAMES, LEGACY_CATS, LEGACY_CAT_OF)
 -- and the probes written for earlier UI work (mappin, search, narrator,
--- absvol, pageturn, dialogoff, midclick, fade, others, letterdone, letter,
--- sections, scrollreset, grouping, settings, journal), each reading what its
--- block says.
+-- absvol, pageturn, dialogoff, sentences, midclick, fade, others, letterdone,
+-- letter, sections, scrollreset, grouping, settings, journal), each reading
+-- what its block says.
 local root, tocName, client, traceOut, faction, mode, raceFile, sexArg = ...
 faction = faction or "Alliance"
 local unpack = table.unpack or unpack
@@ -751,8 +751,42 @@ if mode == "dialogoff" then
     out("dialog back, reading done: clips " .. table.concat(played, ",") .. " | text-to-speech lines " .. #spoken)
     os.exit(0)
 end
+-- How text to speech splits every journal line in every client language
+-- into sentences: counts, the oddest pieces (short, or starting with a
+-- closing mark), and SAMPLE=n lines' splits per language.
+if mode == "sentences" then
+    local function out(s) io.stdout:write(s .. "\n") end
+    local samples = tonumber(os.getenv("SAMPLE") or "0")
+    for _, loc in ipairs({ "enUS", "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
+        local lines, pieces, odd, shown = 0, 0, {}, 0
+        for row in io.lines(root .. "/Locales/" .. loc .. ".lua") do
+            local value = row:match('^L%[".-"%]%s*=%s*"(.*)"$')
+            if value and value:find("\\n\\n", 1, true) and not row:find('^L%["Release Notes') then
+                value = value:gsub('\\"', '"'):gsub("\\n", "\n")
+                for line in value:gmatch("[^\n]+") do
+                    local parts = SM.SplitJournalSentences(line)
+                    lines, pieces = lines + 1, pieces + #parts
+                    for _, part in ipairs(parts) do
+                        local opensWithCloser = false
+                        for _, c in ipairs({ ")", "]", "\"", "'", "»", "」", "』", "）", "”", "’", "“" }) do
+                            if part:sub(1, #c) == c then opensWithCloser = true end
+                        end
+                        if #part < 4 or opensWithCloser then odd[#odd + 1] = part end
+                    end
+                    if shown < samples and #parts > 2 then
+                        shown = shown + 1
+                        out(loc .. " | " .. table.concat(parts, " | "))
+                    end
+                end
+            end
+        end
+        out(("%s: %d lines, %d sentences, %d odd%s"):format(loc, lines, pieces, #odd,
+            #odd > 0 and (": " .. table.concat(odd, " / ", 1, math.min(#odd, 8))) or ""))
+    end
+    os.exit(0)
+end
 -- The minimap button's middle-click stops a text-to-speech reading and, the
--- next time, carries on from the line it stopped on.
+-- next time, carries on from the sentence it stopped in.
 if mode == "midclick" then
     rawset(C_QuestLog, "IsQuestFlaggedCompleted", function() return true end)
     local function out(s) io.stdout:write(s .. "\n") end
@@ -790,18 +824,18 @@ if mode == "midclick" then
     out("before any reading: tooltip " .. tooltipLine())
     button.__scripts.OnClick(button, "LeftButton"); flushOnce()
     lineEnds()
-    out(("reading, line %d: %s | tooltip %s"):format(#spoken, last(), tooltipLine()))
+    out(("reading, sentence %d: %s | tooltip %s"):format(#spoken, last(), tooltipLine()))
     local atStop = #spoken
     minimap.__scripts.OnClick(minimap, "MiddleButton"); flush()
-    out(("middle-click: stops %d, lines %d, toggle %s | tooltip %s"):format(stops, #spoken, tostring(SM.GetJournalReadingToggle()), tooltipLine()))
+    out(("middle-click: stops %d, sentences %d, toggle %s | tooltip %s"):format(stops, #spoken, tostring(SM.GetJournalReadingToggle()), tooltipLine()))
     minimap.__scripts.OnClick(minimap, "MiddleButton"); flushOnce()
-    out(("middle-click again: line %d is line %d again: %s | toggle %s"):format(#spoken, atStop,
+    out(("middle-click again: sentence %d is sentence %d again: %s | toggle %s"):format(#spoken, atStop,
         tostring(spoken[#spoken] == spoken[atStop]), tostring(SM.GetJournalReadingToggle())))
     for _ = 1, 200 do
         if not SM.JournalReading.segments then break end
         lineEnds()
     end
-    out(("read to the end: %d lines, toggle %s | tooltip %s"):format(#spoken, tostring(SM.GetJournalReadingToggle()), tooltipLine()))
+    out(("read to the end: %d sentences, toggle %s | tooltip %s"):format(#spoken, tostring(SM.GetJournalReadingToggle()), tooltipLine()))
     button.__scripts.OnClick(button, "LeftButton"); flushOnce()
     button.__scripts.OnClick(button, "LeftButton")
     out("stopped by the speaker: toggle " .. tostring(SM.GetJournalReadingToggle()))

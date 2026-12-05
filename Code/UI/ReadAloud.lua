@@ -14,6 +14,7 @@ local Voice = CreateFrame("Frame")
 Voice.serial = 0
 
 local PARAGRAPH_PAUSE = 0.35
+local SENTENCE_PAUSE = 0     -- between a line's sentences: the shortest wait
 local CHAPTER_PAUSE = 0.9
 local DIALOG_WATCH = 0.2    -- seconds between looks at the Dialog channel
 local RESUME_PAUSE = 0.6    -- before a held recording plays again
@@ -611,6 +612,106 @@ local function SplitParagraphs(text)
     return paragraphs
 end
 
+-- What closes a sentence after its . ! or ?: quotes and brackets, the
+-- languages' own among them (” ’ “ ‘ » 」 』 ）; German closes with “).
+local CLOSERS = { "\"", "'", ")", "]", "\226\128\157", "\226\128\153", "\226\128\156", "\226\128\152",
+    "\194\187", "\227\128\141", "\227\128\143", "\239\188\137" }
+local CJK_ENDS = { "\227\128\130", "\239\188\129", "\239\188\159" }   -- 。！？
+-- After 。！？ only these close: Chinese opens a quote with “ and ‘.
+local CJK_CLOSERS = { "\"", "'", ")", "]", "\226\128\157", "\226\128\153", "\227\128\141", "\227\128\143", "\239\188\137" }
+local NOT_AN_END = { Mr = true, Mrs = true, Ms = true, Dr = true, St = true }
+
+-- text without the closers at its end ("" when it is nothing else).
+local function StripClosers(text)
+    local stripped = true
+    while stripped and text ~= "" do
+        stripped = false
+        for _, closer in ipairs(CLOSERS) do
+            if text:sub(-#closer) == closer then text, stripped = text:sub(1, -#closer - 1), true end
+        end
+    end
+    return text
+end
+
+-- Where a sentence that ends at 。！？ (position i of text) closes: past
+-- the closers right after it.
+local function PastClosers(text, i)
+    local moved = true
+    while moved do
+        moved = false
+        for _, closer in ipairs(CJK_CLOSERS) do
+            if text:sub(i + 1, i + #closer) == closer then i, moved = i + #closer, true end
+        end
+    end
+    return i
+end
+
+-- Whether a word ends its sentence: . ! or ? at its end, before any
+-- closers, and not an ellipsis, a number (German ordinals: am 25. Tag), an
+-- initial (J.) or a title (Mr.).
+local function EndsSentence(word)
+    local core = StripClosers(word)
+    local ends = core:match("[%.!%?]+$")
+    if not ends or ends:find("..", 1, true) then return false end
+    local before = core:sub(1, -#ends - 1)
+    if before:match("^%p*%d+$") then return false end
+    local last = before:match("%a+$")
+    return not (last and (#last == 1 or NOT_AN_END[last]))
+end
+
+-- Whether a word starts with a small letter (Latin or Cyrillic): the
+-- sentence before it hasn't ended ("Run!" she said).
+local function StartsSmall(word)
+    local b1, b2 = word:byte(1, 2)
+    if not b1 then return false end
+    if b1 >= 97 and b1 <= 122 then return true end                                -- a-z
+    if not b2 then return false end
+    if b1 == 195 then return b2 >= 159 and b2 ~= 183 end                          -- ß à-ÿ
+    return (b1 == 208 and b2 >= 176) or (b1 == 209 and b2 >= 128 and b2 <= 159)   -- а-я ё
+end
+
+-- A line's sentences, which text to speech reads one at a time: a reading
+-- stopped partway carries on from the sentence it stopped in. A sentence
+-- ends at a word ending in . ! or ? when the next word doesn't start with
+-- a small letter, or at 。！？ (Chinese has no spaces). It keeps the quotes
+-- and brackets that close it, even set apart (French: « Va-t’en. »).
+local function SplitSentences(text)
+    local sentences, current, ended = {}, {}, false
+    local function close()
+        local sentence = strtrim(table.concat(current))
+        if sentence ~= "" then sentences[#sentences + 1] = sentence end
+        current, ended = {}, false
+    end
+    for word, space in text:gmatch("(%S+)(%s*)") do
+        if StripClosers(word) == "" then
+            current[#current + 1] = word .. space
+        else
+            if ended and not StartsSmall(word) then close() end
+            ended = false
+            local start = 1
+            while true do
+                local first, last
+                for _, mark in ipairs(CJK_ENDS) do
+                    local s, e = word:find(mark, start, true)
+                    if s and (not first or s < first) then first, last = s, e end
+                end
+                if not first then break end
+                local stop = PastClosers(word, last)
+                current[#current + 1] = word:sub(start, stop)
+                close()
+                start = stop + 1
+            end
+            local rest = word:sub(start)
+            if rest ~= "" then
+                current[#current + 1] = rest .. space
+                ended = EndsSentence(rest)
+            end
+        end
+    end
+    close()
+    return sentences
+end
+
 -- Whether a journal entry ({ title, recap }) has a recording Narration
 -- plays, in the narrator's voice, for its title or any of its lines.
 local function EntryHasRecording(item)
@@ -669,6 +770,22 @@ function Voice:Play(data, shown, index)
         segments = kept
     end
     if #segments == 0 then return end
+    -- Text to speech reads a line a sentence at a time, so a reading stopped
+    -- partway carries on from its sentence (Voice:Resume). A recording plays
+    -- its whole line.
+    local sentences = {}
+    for _, segment in ipairs(segments) do
+        local parts = not segment.clip and SplitSentences(segment.text) or {}
+        if #parts > 1 then
+            for n, text in ipairs(parts) do
+                sentences[#sentences + 1] = { chapter = segment.chapter, entry = segment.entry, paragraph = segment.paragraph,
+                    text = text, pause = n == 1 and segment.pause or SENTENCE_PAUSE }
+            end
+        else
+            sentences[#sentences + 1] = segment
+        end
+    end
+    segments = sentences
     local wasSpeaking = self.speaking or self.sound
     self:Stop()
     self.held = nil
@@ -683,8 +800,9 @@ function Voice:Play(data, shown, index)
     self:SpeakNext(wasSpeaking and 0.15 or 0)
 end
 
--- Carries on with the reading stopped last, from the line it stopped on: the
--- game can't pause speech or a sound file, so that line starts again.
+-- Carries on with the reading stopped last, from the sentence it stopped in
+-- (a recording's whole line): the game can't pause speech or a sound file,
+-- so that sentence starts again.
 function Voice:Resume()
     local held = self.held
     if self.segments or not (held and held.segments[held.pos]) then return end
@@ -934,3 +1052,4 @@ SM.JournalReading = Voice
 SM.JournalStopsOnLeaving = StopsOnLeaving
 SM.GetJournalVoiceButton = GetVoiceButton
 SM.SplitJournalParagraphs = SplitParagraphs
+SM.SplitJournalSentences = SplitSentences
