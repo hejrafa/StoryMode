@@ -501,8 +501,14 @@ function Voice:Finish()
     Voice.UpdateButtons()
 end
 
+-- A reading stopped partway is kept for Voice:Resume (the minimap button's
+-- middle-click carries on with it).
 function Voice:Stop()
     local speaking, sound = self.speaking, self.sound
+    if self.segments then
+        self.held = { segments = self.segments, pos = self.pos, data = self.data,
+            section = self.section, dialogWasOn = self.dialogWasOn }
+    end
     self:Finish()
     if speaking and C_VoiceChat.StopSpeakingText then C_VoiceChat.StopSpeakingText() end
     if sound and StopSound then StopSound(sound) end
@@ -665,6 +671,7 @@ function Voice:Play(data, shown, index)
     if #segments == 0 then return end
     local wasSpeaking = self.speaking or self.sound
     self:Stop()
+    self.held = nil
     self.segments, self.pos, self.data = segments, 1, data
     -- A reading with recordings is Narration's, for its Turn other sounds
     -- down and Stop on leaving.
@@ -674,6 +681,39 @@ function Voice:Play(data, shown, index)
     self.chapter = segments[1].chapter
     Voice.UpdateButtons()
     self:SpeakNext(wasSpeaking and 0.15 or 0)
+end
+
+-- Carries on with the reading stopped last, from the line it stopped on: the
+-- game can't pause speech or a sound file, so that line starts again.
+function Voice:Resume()
+    local held = self.held
+    if self.segments or not (held and held.segments[held.pos]) then return end
+    self.held = nil
+    self.segments, self.pos, self.data = held.segments, held.pos, held.data
+    self.section, self.dialogWasOn = held.section, held.dialogWasOn
+    LowerOtherSounds()
+    self.chapter = self.segments[self.pos].chapter
+    Voice.UpdateButtons()
+    self:SpeakNext(0)
+end
+
+-- What a middle-click on the minimap button (MinimapButton.lua) does:
+-- "stop" a reading, "continue" the one stopped last while Text to speech
+-- or Narration is on, or nil.
+function SM.GetJournalReadingToggle()
+    if Voice.segments then return "stop" end
+    if Voice.held and (CanSpeakText() or CanPlayRecordings()) then return "continue" end
+    return nil
+end
+
+function SM.ToggleJournalReading()
+    local action = SM.GetJournalReadingToggle()
+    if action == "stop" then
+        Voice:Stop()
+    elseif action == "continue" then
+        Voice:Resume()
+    end
+    return action
 end
 
 Voice:SetScript("OnEvent", function(self, event, arg1, arg2)

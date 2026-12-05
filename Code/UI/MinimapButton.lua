@@ -34,6 +34,14 @@ local function ToggleStoryFrame(storyFrame)
     end)
 end
 
+-- Middle-click stops the journal's reading, or carries on with the one
+-- stopped last (ReadAloud.lua), as Spoken's minimap button does.
+local READING_LINES = { stop = "Minimap Tooltip Stop Reading", continue = "Minimap Tooltip Continue Reading" }
+local function AddReadingLine(tooltip)
+    local action = SM.GetJournalReadingToggle()
+    if action then tooltip:AddLine(L[READING_LINES[action]]) end
+end
+
 local function RegisterDataBrokerLauncher(storyFrame)
     if SM.DataBrokerObject or type(LibStub) ~= "function" then return end
 
@@ -46,6 +54,10 @@ local function RegisterDataBrokerLauncher(storyFrame)
         label = L["Addon Name"],
         icon = STORYMODE_ICON_TEXTURE,
         OnClick = function(_, button)
+            if button == "MiddleButton" then
+                SM.ToggleJournalReading()
+                return
+            end
             if button and button ~= "LeftButton" then return end
             ToggleStoryFrame(storyFrame)
         end,
@@ -53,6 +65,7 @@ local function RegisterDataBrokerLauncher(storyFrame)
             if not tooltip or type(tooltip.AddLine) ~= "function" then return end
             tooltip:AddLine(L["Minimap Tooltip Title"])
             tooltip:AddLine(L["Minimap Tooltip Open"])
+            AddReadingLine(tooltip)
         end,
     })
 end
@@ -71,7 +84,7 @@ function SM.CreateMinimapButton(storyFrame, tooltip, bodyColor)
     minimapBtn:SetSize(borderlessButtonSize, borderlessButtonSize)
     minimapBtn:SetFrameStrata("MEDIUM")
     minimapBtn:SetFrameLevel(9)
-    minimapBtn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    minimapBtn:RegisterForClicks("LeftButtonUp", "MiddleButtonUp", "RightButtonUp")
     minimapBtn:SetMovable(true)
     minimapBtn:SetClampedToScreen(true)
     minimapBtn.isMinimapButton = true
@@ -235,9 +248,25 @@ function SM.CreateMinimapButton(storyFrame, tooltip, bodyColor)
         self:SetScript("OnUpdate", nil)
     end)
 
+    local function ShowTooltip(self)
+        tooltip:SetOwner(self, "ANCHOR_LEFT")
+        tooltip:ClearLines()
+        tooltip:AddLine(L["Minimap Tooltip Title"])
+        tooltip:AddLine(L["Minimap Tooltip Open"])
+        AddReadingLine(tooltip)
+        tooltip:AddLine(L["Minimap Tooltip Settings"])
+        tooltip._minW = 0
+        tooltip:Show()
+    end
+
     minimapBtn:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
             ShowIconStyleMenu(self)
+            return
+        end
+        if button == "MiddleButton" then
+            SM.ToggleJournalReading()
+            if self:IsMouseOver() then ShowTooltip(self) end
             return
         end
 
@@ -247,13 +276,7 @@ function SM.CreateMinimapButton(storyFrame, tooltip, bodyColor)
     minimapBtn:SetScript("OnEnter", function(self)
         isHoveringMinimapButton = true
         UpdateIconGlow()
-        tooltip:SetOwner(self, "ANCHOR_LEFT")
-        tooltip:ClearLines()
-        tooltip:AddLine(L["Minimap Tooltip Title"])
-        tooltip:AddLine(L["Minimap Tooltip Open"])
-        tooltip:AddLine(L["Minimap Tooltip Settings"])
-        tooltip._minW = 0
-        tooltip:Show()
+        ShowTooltip(self)
     end)
     minimapBtn:SetScript("OnLeave", function()
         isHoveringMinimapButton = false
