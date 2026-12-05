@@ -35,11 +35,11 @@ local function ToggleStoryFrame(storyFrame)
 end
 
 -- Middle-click stops the journal's reading, or carries on with the one
--- stopped last (ReadAloud.lua), as Spoken's minimap button does.
-local READING_LINES = { stop = "Minimap Tooltip Stop Reading", continue = "Minimap Tooltip Continue Reading" }
+-- stopped last (ReadAloud.lua), as Spoken's minimap button does; the
+-- tooltip says so, in Spoken's words, while Text to speech or Narration
+-- is on.
 local function AddReadingLine(tooltip)
-    local action = SM.GetJournalReadingToggle()
-    if action then tooltip:AddLine(L[READING_LINES[action]]) end
+    if SM.CanToggleJournalReading() then tooltip:AddLine(L["Minimap Tooltip Stop Or Replay"]) end
 end
 
 local function RegisterDataBrokerLauncher(storyFrame)
@@ -266,7 +266,6 @@ function SM.CreateMinimapButton(storyFrame, tooltip, bodyColor)
         end
         if button == "MiddleButton" then
             SM.ToggleJournalReading()
-            if self:IsMouseOver() then ShowTooltip(self) end
             return
         end
 

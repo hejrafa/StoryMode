@@ -824,6 +824,12 @@ function SM.GetJournalReadingToggle()
     return nil
 end
 
+-- Whether the minimap button's tooltip offers the middle-click: Text to
+-- speech or Narration is on, or a reading is going.
+function SM.CanToggleJournalReading()
+    return Voice.segments ~= nil or CanSpeakText() or CanPlayRecordings()
+end
+
 function SM.ToggleJournalReading()
     local action = SM.GetJournalReadingToggle()
     if action == "stop" then
