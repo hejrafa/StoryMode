@@ -28,9 +28,9 @@ end
 -- as Legacy's challenge list does. The search also finds a story by its zone,
 -- chapters, and the quests the player can see (all of them in Guided mode,
 -- the revealed ones in Explorer mode) by title, giver, or the dungeon or raid
--- they're done in; a story found by a quest opens on that quest's card. The
--- filter shows how many stories each choice holds, and the list says so when
--- nothing matches.
+-- they're done in (Attunement for Onyxia's attunement, as their cards say); a
+-- story found by a quest opens on that quest's card. The filter shows how many
+-- stories each choice holds, and the list says so when nothing matches.
 local STATUS_ALL, STATUS_IN_PROGRESS, STATUS_NOT_STARTED, STATUS_COMPLETE = "all", "inProgress", "notStarted", "complete"
 -- Begun and left, with no quest in the log: no filter of its own, so such a
 -- story shows under All stories only.
@@ -128,13 +128,19 @@ local function QuestTextOf(q)
 end
 
 -- A quest's words with the dungeon or raid it's done in, as its card names it.
--- An attunement quest (Onyxia's) leaves its raid out: it isn't done there,
--- and the search should find the quest that is.
+-- An attunement quest (Onyxia's) says Attunement, as its card does, and leaves
+-- its raid out: it isn't done there, and the search should find the quest
+-- that is.
 local placeTextCache = setmetatable({}, { __mode = "k" })
 local function QuestPlaceTextOf(q)
     local text = placeTextCache[q]
     if text then return text end
-    local instance = not q.attunement and SM.GetQuestInstanceName and SM.GetQuestInstanceName(q)
+    local instance
+    if q.attunement then
+        instance = L["Quest Status Attunement"]
+    else
+        instance = SM.GetQuestInstanceName and SM.GetQuestInstanceName(q)
+    end
     text = instance and (QuestTextOf(q) .. "\n" .. FoldCase(instance)) or QuestTextOf(q)
     placeTextCache[q] = text
     return text
@@ -149,9 +155,9 @@ end
 
 -- How well a quest answers the search: 1, its title or giver holds every
 -- word; 2, they do with the dungeon or raid it's done in ("deadmines" finds
--- Destruction in Deadmines before Red Silk Bandanas, a quest in there too);
--- 3 and 4, the same for the words the story's name, zone and chapters lack
--- (missing). nil when it doesn't answer it.
+-- Destruction in Deadmines before Red Silk Bandanas, a quest in there too)
+-- or Attunement; 3 and 4, the same for the words the story's name, zone and
+-- chapters lack (missing). nil when it doesn't answer it.
 local function QuestMatchRank(q, words, missing)
     local text = QuestTextOf(q)
     if HasAllWords(text, words) then return 1 end
