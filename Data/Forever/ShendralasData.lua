@@ -72,21 +72,21 @@ SM.ForeverShendralasData = {
                 { id = 92743, name = "A Conqueror's Crown", npc = "Warug", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
                 { id = 92841, name = "Valley of Bones", npc = "Warug", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
                 { id = 92844, name = "Mountain of Bones", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92846, name = "Outcast Necromancers", location = "the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92847, name = "Corrupting Tears", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
+                { id = 92846, name = "Outcast Necromancers", location = "the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92841 },
+                { id = 92847, name = "Corrupting Tears", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92844 },
                 { id = 92873, name = "Proof of Concept", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
                 { id = 92893, name = "No Mercy for the Weak", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92894, name = "Bone Raising", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
+                { id = 92894, name = "Bone Raising", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92873 },
                 -- Gelkis
                 { id = 1382, name = "Strange Alliance", npc = "Captain Pentigast", faction = "Alliance", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1384, name = "Raid on the Kolkar", npc = "Uthek the Wise", faction = "Alliance", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1370, name = "Stealing Supplies", npc = "Uthek the Wise", faction = "Alliance", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1368, name = "Gelkis Alliance", npc = "Gurda Wildmane", faction = "Horde", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1373, name = "Ongeku", npc = "Uthek the Wise", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
+                { id = 1373, name = "Ongeku", npc = "Uthek the Wise", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 1370 },
                 { id = 93034, name = "Valley of Bones", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 93035, name = "Ravaging Ravagers", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 93037, name = "Outing Outcasts", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 93041, name = "Facing the Truth", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
+                { id = 93037, name = "Outing Outcasts", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 93034 },
+                { id = 93041, name = "Facing the Truth", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 93035 },
                 { id = 93044, name = "A Cleansing Cry", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 93045, name = "Test Your Theory", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
             },
@@ -98,16 +98,16 @@ SM.ForeverShendralasData = {
             recap = "Ride with the Gelkis, and the khan of the Magram is the problem. With so many Magram tied up in the valley their village was nearly empty, and Khan Jehn died in his own home at the hands of outsiders working for the Gelkis.\n\nRide with the Magram, and the khan's death is the news waiting for you when you come back from the front. Orgrul didn't rage about it. Orgrul just handed the necromancy staff back to the Magram, and in a tent by the village lake, Khan Jehn got up again.\n\nWhich ride was mine, I'm keeping to myself. Either way, the khan had a worse week than I did.",
             quests = {
                 -- Gelkis
-                { id = 93058, name = "Saving Our Own", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true } },
-                { id = 93062, name = "Bone Burying", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = 1369, gameVersions = { forever = true } },
-                { id = 93122, name = "Checking Things Out", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true } },
+                { id = 93058, name = "Saving Our Own", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93045 },
+                { id = 93062, name = "Bone Burying", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93045 },
+                { id = 93122, name = "Checking Things Out", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93058 },
                 { id = 93128, name = "Khan Jehn", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true } },
-                { id = 93125, name = "Going Home", npc = "Rokren", location = "the Outcast Hideaway, Shen'dralas", optional = true, hideIf = 1369, gameVersions = { forever = true } },
+                { id = 93125, name = "Going Home", npc = "Rokren", location = "the Outcast Hideaway, Shen'dralas", optional = true, hideIf = 1369, gameVersions = { forever = true }, afterQuest = { 93058, 93062 } },
                 -- Magram
-                { id = 93066, name = "Bristleback Retreat", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
+                { id = 93066, name = "Bristleback Retreat", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = 1373, gameVersions = { forever = true }, afterQuest = { 92893, 92894 } },
                 { id = 93072, name = "Long-Term Solutions", npc = "Hagiak", location = "the Magram Front, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
-                { id = 93129, name = "Threat of Starvation", npc = "Hagiak", location = "the Magram Front, Shen'dralas", parallel = true, hideIf = 1373, gameVersions = { forever = true } },
-                { id = 93188, name = "Return to Orgrul", npc = "Hagiak", location = "the Magram Front, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
+                { id = 93129, name = "Threat of Starvation", npc = "Hagiak", location = "the Magram Front, Shen'dralas", parallel = true, hideIf = 1373, gameVersions = { forever = true }, afterQuest = 93066 },
+                { id = 93188, name = "Return to Orgrul", npc = "Hagiak", location = "the Magram Front, Shen'dralas", hideIf = 1373, gameVersions = { forever = true }, afterQuest = 93072 },
                 { id = 93196, name = "Khan Jehn", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
             },
         },
@@ -122,7 +122,7 @@ SM.ForeverShendralasData = {
                 { id = 96018, name = "Powering the Pylons", npc = "Mordent Evenshade", location = "the ruins outside the temple, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93016, name = "A Brief History Lesson", npc = "Mordent Evenshade", location = "the ruins outside the temple, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93394, name = "Meeting the Magister", npc = "Mordent Evenshade", location = "the ruins outside the temple, Shen'dralas", gameVersions = { forever = true } },
-                { id = 99257, name = "A Heart of Crystal", npc = "Historian Biraxas", location = "inside the temple, Shen'dralas", parallel = true, gameVersions = { forever = true } },
+                { id = 99257, name = "A Heart of Crystal", npc = "Historian Biraxas", location = "inside the temple, Shen'dralas", parallel = true, gameVersions = { forever = true }, afterQuest = 93394 },
                 { id = 99258, name = "Mana Mania", npc = "Historian Biraxas", location = "inside the temple, Shen'dralas", gameVersions = { forever = true } },
             },
         },
@@ -135,7 +135,7 @@ SM.ForeverShendralasData = {
             -- outside the dungeon, so its card names none
             -- (forever-quest-instances.mjs leaves it out).
             quests = {
-                { id = 93341, name = "Forlorn Gardens", npc = "Mithera", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
+                { id = 93341, name = "Forlorn Gardens", npc = "Mithera", location = "the temple, Shen'dralas", gameVersions = { forever = true }, afterQuest = 93394 },
                 { id = 93594, name = "Word of the Woods", npc = "Mithera", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93404, name = "Rot and Regret", npc = "Woodwyrd", location = "the Forlorn Gardens, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93601, name = "Passing the Blame", npc = "Woodwyrd", location = "the Forlorn Gardens, Shen'dralas", gameVersions = { forever = true } },
@@ -147,7 +147,7 @@ SM.ForeverShendralasData = {
                 -- Mithera's side errand once the necklace is gone: no chain on
                 -- Wowhead and it doesn't move the story, so it's optional, and
                 -- last, so the chain's quests done don't mark it passed.
-                { id = 93362, name = "What They've Done to My Peonies", npc = "Mithera", location = "the temple, Shen'dralas", optional = true, gameVersions = { forever = true } },
+                { id = 93362, name = "What They've Done to My Peonies", npc = "Mithera", location = "the temple, Shen'dralas", optional = true, gameVersions = { forever = true }, afterQuest = 93341 },
             },
         },
     },

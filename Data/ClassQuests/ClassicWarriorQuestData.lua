@@ -152,6 +152,7 @@ SM.ClassicWarriorQuestData = {
                 { id = 1824, name = "Trial at the Field of Giants", npc = "Ruga Ragetotem", faction = "Horde", mapID = 1413, x = 0.4460, y = 0.5940, location = "Ruga Ragetotem, The Barrens" },
                 { id = 1825, name = "Speak with Thun'grim", npc = "Ruga Ragetotem", faction = "Horde", mapID = 1413, x = 0.4460, y = 0.5940, location = "Ruga Ragetotem, The Barrens" },
                 { id = 1838, name = "Brutal Armor", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
+                { id = 1848, name = "Brutal Hauberk", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
                 { id = 1839, name = "Ula'elek and the Brutal Gauntlets", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
                 { id = 1842, name = "Satyr Hooves", npc = "Ula'elek", faction = "Horde", mapID = 1411, x = 0.5620, y = 0.7440, location = "Ula'elek, Durotar" },
                 { id = 1843, name = "Brutal Gauntlets", npc = "Ula'elek", faction = "Horde", mapID = 1411, x = 0.5620, y = 0.7440, location = "Ula'elek, Durotar" },
@@ -161,7 +162,6 @@ SM.ClassicWarriorQuestData = {
                 { id = 1841, name = "Velora Nitely and the Brutal Legguards", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
                 { id = 1846, name = "Dragonmaw Shinbones", npc = "Velora Nitely", faction = "Horde", mapID = 1458, x = 0.6240, y = 0.3920, location = "Velora Nitely, Undercity" },
                 { id = 1847, name = "Brutal Legguards", npc = "Velora Nitely", faction = "Horde", mapID = 1458, x = 0.6240, y = 0.3920, location = "Velora Nitely, Undercity" },
-                { id = 1848, name = "Brutal Hauberk", npc = "Thun'grim Firegaze", faction = "Horde", mapID = 1413, x = 0.5720, y = 0.3020, location = "Thun'grim Firegaze, The Barrens" },
             },
         },
         {

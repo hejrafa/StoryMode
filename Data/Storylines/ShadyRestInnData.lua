@@ -128,6 +128,16 @@ SM.ShadyRestInnData = {
             },
         },
         {
+            chapter = "Paval Reethe",
+            faction = "Horde",
+            summary = "A Theramore Guard badge turns up in the ashes, with a name on it: Lieutenant Paval Reethe. Krog in Brackenwall Village will want to know what a Theramore badge was doing at the Shady Rest.",
+            recap = "There was a badge in the ashes as well, Theramore Guard, belonging to a Lieutenant Paval Reethe. I brought it to Krog, and the next thing I knew I was out in the marsh with Ogron, going to ask Reethe a few questions.\n\nOgron did the asking, after a fashion. Reethe was cornered and jumpy and in no mood to chat, and it went the way these things go when everybody in the conversation is armed. Reethe didn't walk away from it.\n\nSo that was our suspect: dead, and quickly. Very tidy. A bit too tidy for my liking. If you wanted a case closed before anyone asked the next question, you couldn't have arranged it better.",
+            quests = {
+                { id = 1269, name = "Lieutenant Paval Reethe", npc = "Theramore Guard Badge" },
+                { id = 1273, name = "Questioning Reethe", npc = "Ogron" },
+            },
+        },
+        {
             chapter = "The Black Shield",
             faction = "Horde",
             summary = "A blackened iron shield sits in the Shady Rest's fireplace, heavy enough to stop a charging kodo. Krog in Brackenwall Village will want to see it before anyone starts drawing conclusions.",
@@ -137,17 +147,7 @@ SM.ShadyRestInnData = {
                 { id = 1321, name = "The Black Shield", displayName = "The Black Shield: Do'gol", npc = "Krog" },
                 { id = 1322, name = "The Black Shield", displayName = "The Black Shield: Do'gol's Findings", npc = "Do'gol" },
                 { id = 1323, name = "The Black Shield", displayName = "The Black Shield: Return to Krog", npc = "Do'gol" },
-                { id = 1276, name = "The Black Shield", displayName = "The Black Shield: Mosarn", npc = "Krog" },
-            },
-        },
-        {
-            chapter = "Paval Reethe",
-            faction = "Horde",
-            summary = "A Theramore Guard badge turns up in the ashes, with a name on it: Lieutenant Paval Reethe. Krog in Brackenwall Village will want to know what a Theramore badge was doing at the Shady Rest.",
-            recap = "There was a badge in the ashes as well, Theramore Guard, belonging to a Lieutenant Paval Reethe. I brought it to Krog, and the next thing I knew I was out in the marsh with Ogron, going to ask Reethe a few questions.\n\nOgron did the asking, after a fashion. Reethe was cornered and jumpy and in no mood to chat, and it went the way these things go when everybody in the conversation is armed. Reethe didn't walk away from it.\n\nSo that was our suspect: dead, and quickly. Very tidy. A bit too tidy for my liking. If you wanted a case closed before anyone asked the next question, you couldn't have arranged it better.",
-            quests = {
-                { id = 1269, name = "Lieutenant Paval Reethe", npc = "Theramore Guard Badge" },
-                { id = 1273, name = "Questioning Reethe", npc = "Ogron" },
+                { id = 1276, name = "The Black Shield", displayName = "The Black Shield: Mosarn", npc = "Krog", afterQuest = 1273 },
             },
         },
         {

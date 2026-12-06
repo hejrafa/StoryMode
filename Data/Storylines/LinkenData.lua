@@ -82,7 +82,7 @@ SM.LinkenData = {
                 { id = 3909, name = "The Videre Elixir", npc = "Donova Snowden", afterQuest = 3908 },
                 -- Gregan makes the elixir; his quest only opens while Donova's is in the log.
                 { id = 4041, name = "The Videre Elixir", npc = "Gregan Brewspewer", parallel = true },
-                { id = 3912, name = "Meet at the Grave", npc = "Donova Snowden" },
+                { id = 3912, name = "Meet at the Grave", npc = "Donova Snowden", afterQuest = 3909 },
                 { id = 3913, name = "A Grave Situation", npc = "Gaeriyan", mapID = 71, x = 0.5400, y = 0.2320, location = "the grave outside Gadgetzan, Tanaris" },
                 { id = 3914, name = "Linken's Sword", npc = "A Conspicuous Gravestone", mapID = 71, x = 0.5300, y = 0.2900, location = "the grave outside Gadgetzan, Tanaris" },
                 { id = 3941, name = "A Gnome's Assistance", npc = "Linken" },

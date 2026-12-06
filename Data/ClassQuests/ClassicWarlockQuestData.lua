@@ -100,7 +100,7 @@ SM.ClassicWarlockQuestData = {
                 { id = 1599, name = "Beginnings", npc = "Alamar Grimm", race = "Gnome", faction = "Alliance", mapID = 1426, x = 0.2860, y = 0.6620, location = "Alamar Grimm, Dun Morogh" },
                 { id = 1470, name = "Piercing the Veil", npc = "Venya Marthand", race = "Scourge", faction = "Horde", mapID = 1420, x = 0.3100, y = 0.6620, location = "Venya Marthand, Tirisfal Glades" },
                 { id = 1485, name = "Vile Familiars", npc = "Ruzan", race = "Orc", faction = "Horde", mapID = 1411, x = 0.4240, y = 0.6900, location = "Ruzan, Durotar" },
-                { id = 1499, name = "Vile Familiars", npc = "Ruzan", race = "Orc", faction = "Horde", optional = true, mapID = 1411, x = 0.4240, y = 0.6900, location = "Ruzan, Durotar" },
+                { id = 1499, name = "Vile Familiars", npc = "Ruzan", race = "Orc", faction = "Horde", optional = true, afterQuest = 1485, mapID = 1411, x = 0.4240, y = 0.6900, location = "Ruzan, Durotar" },
             },
         },
         {
@@ -250,8 +250,8 @@ SM.ClassicWarlockQuestData = {
                 { id = 4963, name = "Shard of an Infernal", npc = "Acolyte Magaz", optional = true, mapID = 1413, x = 0.6260, y = 0.3520, location = "Acolyte Magaz, The Barrens" },
                 { id = 4961, name = "Cleansing of the Orb of Orahil", npc = "Tabetha", mapID = 1445, x = 0.4600, y = 0.5700, location = "Tabetha, Dustwallow Marsh" },
                 { id = 4976, name = "Returning the Cleansed Orb", npc = "Tabetha", mapID = 1445, x = 0.4600, y = 0.5700, location = "Tabetha, Dustwallow Marsh" },
-                { id = 4964, name = "The Completed Orb of Dar'Orahil", npc = "Menara Voidrender", optional = true, mapID = 1413, x = 0.6240, y = 0.3540, location = "Menara Voidrender, The Barrens" },
-                { id = 4975, name = "The Completed Orb of Noh'Orahil", npc = "Menara Voidrender", optional = true, mapID = 1413, x = 0.6240, y = 0.3540, location = "Menara Voidrender, The Barrens" },
+                { id = 4964, name = "The Completed Orb of Dar'Orahil", npc = "Menara Voidrender", optional = true, afterQuest = 4976, mapID = 1413, x = 0.6240, y = 0.3540, location = "Menara Voidrender, The Barrens" },
+                { id = 4975, name = "The Completed Orb of Noh'Orahil", npc = "Menara Voidrender", optional = true, afterQuest = 4976, mapID = 1413, x = 0.6240, y = 0.3540, location = "Menara Voidrender, The Barrens" },
             },
         },
         {

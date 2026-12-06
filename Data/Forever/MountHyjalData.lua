@@ -75,8 +75,8 @@ SM.ForeverMountHyjalData = {
             summary = "The bird the ancients sent you after is a crow, perched by the road below the Felblood Scar. It has strong opinions about the Ashen Reign, the warlocks working fel ash nearby. It also has a plan, and the plan starts with pinecones.",
             recap = "The bird was a crow, and the crow was trouble, the good kind. A warlock outfit was cooking things up out of fel ash below the Felblood Scar, and she wanted it stopped. Her plan started with pinecones.\n\nPrickly ones. Turns out a prickly pinecone, delivered with feeling, ruins a warlock's workstation. I ruined four.\n\nThen she got bold. The warlocks kept a demon in a cage, Felflick, and she dangled an iron key where Felflick could see it. For a shot at freedom, Felflick told me whose bones to fetch and whose soulstone to take. The bones went onto the warlocks' own heap, and something big and foul crawled back out. I put it back down.\n\nAfter all that, Felflick wanted paying. What I did about that stays between me and the crow.",
             quests = {
-                { id = 96262, name = "Prickly Pinecones", npc = "Curious Crow", gameVersions = { forever = true } },
                 { id = 95317, name = "Notation, Notation, Notation", npc = "Curious Crow", gameVersions = { forever = true } },
+                { id = 96262, name = "Prickly Pinecones", npc = "Curious Crow", gameVersions = { forever = true } },
                 { id = 95380, name = "A Prolific Source", npc = "Curious Crow", gameVersions = { forever = true } },
                 { id = 95316, name = "The Experimental Method", npc = "Curious Crow", gameVersions = { forever = true } },
                 { id = 95320, name = "A Curious Question", npc = "Curious Crow", gameVersions = { forever = true } },
@@ -107,7 +107,7 @@ SM.ForeverMountHyjalData = {
             summary = "Ketharas has an idea for turning Ve'han Talongrasp's stolen power back on him, but a hermit's magic won't stretch that far. It will take gifts from the Wild Gods themselves. Ketharas sends you back to the crow, who knows how to ask.",
             recap = "Ketharas had a plan to turn the stolen power back on the thief, and it needed gifts from the gods themselves. So I went shopping among the Wild Gods.\n\nThere's an effigy on a bridge above the Cradle of Tranquility. Touch it and Jereman comes, cleverest of the lot, they say, and Jereman knew exactly who to ask. A fox in the ruins of Dae'gun said the spell could feed on the ashes of Azgalor, one of the Legion's lieutenants, so I took a pinch of a demon lord. Another god wanted a drop of the life the Scourge had stolen, so I took that back off the Scourge. And a jewel from the harpies' nests. The harpies were not consulted.\n\nI came away with a much higher opinion of foxes.",
             quests = {
-                { id = 96930, name = "The Capricious Corvid", npc = "Ketharas", gameVersions = { forever = true } },
+                { id = 96930, name = "The Capricious Corvid", npc = "Ketharas", gameVersions = { forever = true }, afterQuest = 93773 },
                 { id = 96931, name = "Heading Up the Mountain", npc = "Curious Crow", gameVersions = { forever = true } },
                 { id = 96964, name = "A Clever Creature", npc = "Jereman", gameVersions = { forever = true } },
                 { id = 92335, name = "Ashes of the Legion Ascent", npc = "Renalard", gameVersions = { forever = true } },
@@ -122,7 +122,7 @@ SM.ForeverMountHyjalData = {
             summary = "Ketharas has bound the Wild Gods' gifts into the branch and made something new of it: the Staff of the Mountain. Carry it up to Tiala Whitemane at the Summit of Eternity. Ve'han Talongrasp has had his stolen power long enough.",
             recap = "Ketharas bound the gods' gifts into the branch, and out came the Staff of the Mountain. Up at the Summit of Eternity the druids put a name to the enemy: the Blackthorne Pact. Druids who'd lost their immortality, blamed Malfurion for it, and swore they'd take that power back.\n\nThe staff did what it was made for. Point it at one of them and the wards came off, and then it was a plain fight, which suited me. Ve'han's wards came off too, in the lodge under the great tree, and without his stolen power he went down like anybody else.\n\nThe Wild God he'd been trying to devour went home free. The druids thanked me, and offered the hermit a standing welcome, should Ketharas ever want company.\n\nI wouldn't hold my breath.",
             quests = {
-                { id = 90647, name = "The Staff of the Mountain", npc = "Ketharas", gameVersions = { forever = true } },
+                { id = 90647, name = "The Staff of the Mountain", npc = "Ketharas", gameVersions = { forever = true }, afterQuest = { 92317, 92335, 92500 } },
                 { id = 92169, name = "Paying Back the Pact", npc = "Tiala Whitemane", gameVersions = { forever = true } },
                 { id = 92833, name = "Ve'han's Fall", npc = "Tiala Whitemane", gameVersions = { forever = true } },
                 { id = 93521, name = "Challenger of the Gods", location = "Nordrassil Lodge, Mount Hyjal", mapID = 2482, x = 0.7690, y = 0.3540, gameVersions = { forever = true } },

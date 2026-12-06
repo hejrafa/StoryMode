@@ -98,7 +98,7 @@ SM.ShiftingSandsData = {
             summary = "Malfurion and Remulos guide the path to Eranikus. The Nightmare's corruption must be confronted in Moonglade.",
             recap = "The green shard was not won by simple killing. Eranikus had fallen into nightmare, and Remulos needed the corruption named before it could be answered. The defense of Moonglade became a rite before all who came to stand there: shades pouring from the Dream, Remulos holding the line, and Tyrande's grace turning a dragon's rage toward redemption.",
             quests = {
-                { id = 8733, name = "Eranikus, Tyrant of the Dream", npc = "Malfurion Stormrage" },
+                { id = 8733, name = "Eranikus, Tyrant of the Dream", npc = "Malfurion Stormrage", afterQuest = 8555 },
                 { id = 8734, name = "Tyrande and Remulos", npc = "Forest Wisp", mapID = 57, x = 0.3755, y = 0.4792, location = "Forest Wisp, Teldrassil" },
                 { id = 8735, name = "The Nightmare's Corruption", npc = "Keeper Remulos" },
                 { id = 8736, name = "The Nightmare Manifests", npc = "Keeper Remulos" },
@@ -118,7 +118,7 @@ SM.ShiftingSandsData = {
             summary = "Azuregos sends you to Narain Soothfancy, whose ledger runs through goggles, chops, ransom notes, Draconic pages, and the sea.",
             recap = "The blue shard hid grave purpose beneath impossible errands. Azuregos sent you to Narain, and Narain's ledger demanded Molten Core goggles, a great chimaerok meal, a stolen book, a ransom drop, pages from dragons, the fires of Onyxia and Ragnaros, and Neptulon's wrath off Azshara's coast. Strange as it was, each step pulled the shard closer to the scepter.",
             quests = {
-                { id = 8575, name = "Azuregos's Magical Ledger", npc = "Azuregos" },
+                { id = 8575, name = "Azuregos's Magical Ledger", npc = "Azuregos", afterQuest = 8555 },
                 { id = 8576, name = "Translating the Ledger", npc = "Narain Soothfancy" },
                 { id = 8577, name = "Stewvul, Ex-B.F.F.", npc = "Narain Soothfancy" },
                 { id = 8578, name = "Scrying Goggles? No Problem!", npc = "Narain Soothfancy", mapID = 71, x = 0.6500, y = 0.1800, location = "Narain Soothfancy, Tanaris" },

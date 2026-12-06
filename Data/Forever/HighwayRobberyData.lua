@@ -71,7 +71,7 @@ SM.ForeverHighwayRobberyData = {
             summary = "Bibbly F'utzbuckle at Kormek's Hut has seen camps like this before. Caravan gossip blames a band of marauders who fled Desolace with an Alliance marshal on their trail. If one of them is trying to get a boat out, Booty Bay is the place to look.",
             recap = "According to Bibbly, the caravans blamed a band of marauders who ran once a marshal got on their trail. People on the run end up in ports, so I went to Booty Bay and found one of them, Tokal, drinking at the inn. Tokal asked if I was with the marshal, looked me over and decided I wasn't. I'm still working out how to take that.\n\nThe rest of the story cost me a cherry grog. Tokal's crew had robbed those camps, yes, but for pay, not for the Horde. Their boss was a night elf named Illari Duskfeather. She told them which camps to hit and let them keep most of the loot. The rarer finds she kept for herself, and when the marshal closed in, she left them for dead.\n\nTokal isn't out for revenge, but won't stand in the way of anyone who is. Illari had once mentioned a hideout on the Arathi coast.",
             quests = {
-                { id = 79235, name = "On the Lam", npc = "Bibbly F'utzbuckle", gameVersions = { forever = true } },
+                { id = 79235, name = "On the Lam", npc = "Bibbly F'utzbuckle", gameVersions = { forever = true }, afterQuest = 79229 },
                 { id = 79236, name = "Cherry for Your Thoughts?", npc = "Tokal", gameVersions = { forever = true } },
             },
         },
@@ -80,7 +80,7 @@ SM.ForeverHighwayRobberyData = {
             summary = "Tokal says the crew's old boss, Illari Duskfeather, once mentioned a hideout on the coast of the Arathi Highlands. Near the Arathi end of the Thandol Span, a rope bridge crosses to a hillside, and a rowboat waits at the water below.",
             recap = "The rowboat below the Thandol Span goes where no road does, out to a lonely dock on the Arathi coast. Illari Duskfeather was waiting there, and she wanted to know what I was doing on her dock.\n\nShe has her reasons for what happened in Desolace, and how much of them you get to hear depends on who's asking. I'll keep my half of that conversation to myself. It ended with her key in my hand.\n\nThe key opened her cache at the other end of the dock. Inside were a small box and some coin, likely the rarer finds she'd kept from her crew. I took them. The people they were taken from won't be needing them.",
             quests = {
-                { id = 79242, name = "No Honor Among Thieves", npc = "Tokal", gameVersions = { forever = true } },
+                { id = 79242, name = "No Honor Among Thieves", npc = "Tokal", gameVersions = { forever = true }, afterQuest = 79236 },
             },
         },
     },

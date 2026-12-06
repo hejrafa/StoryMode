@@ -185,6 +185,14 @@ end
 -- exclusive choice done once the player has done one of them, which would
 -- hide the taken branch along with the rest.
 function SM.ShouldHideQuest(q)
+    -- A quest for a profession (profession: its skill line) hides from
+    -- players without it, as the game never offers it to them: The Spectral
+    -- Chalice wants a miner, Lorax a blacksmith. Not once it's in the log or
+    -- done, though.
+    if q.profession and not SM.PlayerHasProfession(q.profession)
+        and not SM.IsQuestEntryInLog(q) and not SM.IsQuestEntryComplete(q) then
+        return true
+    end
     if (q.showIf or q.hideIf) and SM.IsQuestEntryInLog(q) then return false end
     if KnowsBranchSpell(q) then return false end
     if q.showIf then
@@ -193,6 +201,23 @@ function SM.ShouldHideQuest(q)
         local ids = type(q.hideIf) == "table" and q.hideIf or { q.hideIf }
         for _, hid in ipairs(ids) do
             if SM.IsQuestComplete(hid) then return true end
+        end
+    end
+    return false
+end
+
+-- Whether a chapter quest's afterQuest leads back to q, directly or through
+-- other quests of the chapter.
+local function ComesAfter(laterQuest, q, chapterQuests, depth)
+    local after = laterQuest.afterQuest
+    if not after or depth > #chapterQuests then return false end
+    for _, afterID in ipairs(type(after) == "table" and after or { after }) do
+        if afterID == q.id or afterID == q.classicId then return true end
+        for _, other in ipairs(chapterQuests) do
+            if other ~= laterQuest and (other.id == afterID or other.classicId == afterID)
+                and ComesAfter(other, q, chapterQuests, depth + 1) then
+                return true
+            end
         end
     end
     return false
@@ -216,9 +241,13 @@ function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
     -- A later quest done means this one was passed. An optional side quest
     -- listed after the main chain says nothing about it, though: turning in
     -- the Vivian Lagrave breadcrumb marked all of The Warchief's Rescue done.
+    -- Nor does one side quest say anything about another, unless it comes
+    -- after it in a chain: turning in Yuka Screwspigot opened the second
+    -- Dark Iron Legacy before the first was done.
     for i = questIndex + 1, #chapterQuests do
         local laterQuest = chapterQuests[i]
-        if laterQuest and not laterQuest.parallel and not (laterQuest.optional and not q.optional)
+        if laterQuest and not laterQuest.parallel
+            and not (laterQuest.optional and not (q.optional and ComesAfter(laterQuest, q, chapterQuests, 1)))
             and SM.IsQuestForPlayer(laterQuest) and not SM.ShouldHideQuest(laterQuest)
             and SM.IsQuestEntryComplete(laterQuest) then
             return true

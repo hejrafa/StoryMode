@@ -265,7 +265,7 @@ SM.ScarletCrusadeData = {
             summary = "Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands and doesn't do small talk. He has orders for you, and they start with a trip home: Varimathras, in the Undercity, is expecting you.",
             recap = "Nathanos Blightcaller doesn't do small talk. I'd taken the Grand Crusader's orders off a dead Scarlet courier, and Nathanos had a better idea than reading them.\n\nHe handed me a rotten apple. One bite and I looked every inch a Scarlet Crusader, and off I went to Tyr's Hand to deliver those orders to the Crusader Lord in person. A whole town of zealots, and me strolling through it with the taste of bad fruit in my mouth. Nobody looked twice. The Crusader Lord took the orders and gave me plenty to carry back.\n\nWhat I brought Nathanos put the Scarlet Oracle, Demetria, on the road to Stratholme with an escort. She never got there.",
             quests = {
-                { id = 6144, name = "The Call to Command", npc = "Nathanos Blightcaller" },
+                { id = 6144, name = "The Call to Command", npc = "Nathanos Blightcaller", afterQuest = 6135 },
                 { id = 6145, name = "The Crimson Courier", npc = "Varimathras" },
                 { id = 6146, name = "Nathanos' Ruse", npc = "Nathanos Blightcaller" },
                 { id = 6147, name = "Return to Nathanos", npc = "Crusader Lord Valdelmar" },

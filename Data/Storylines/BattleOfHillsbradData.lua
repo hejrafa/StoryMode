@@ -88,9 +88,9 @@ SM.BattleOfHillsbradData = {
             recap = "Dun Garok is a dwarven fort down in the south of the foothills, and it was the last thing standing between Darthalia and a finished campaign. Ten mountaineers, eight riflemen, four priests and Captain Ironhill. The riflemen were the worst of it. Dwarves can shoot, and they've had a lot of practice.\n\nOnce Ironhill fell, Darthalia sealed up a commendation and sent me down to the Undercity to hand it to Varimathras. My own praise, sealed, and not for my eyes. I carried it the whole way without peeking and handed it over with a perfectly straight face.\n\nI like to think it was flattering. I'll never know. That's the trouble with sealed letters. They're all about you, and none of them are for you.",
             quests = {
                 -- WoW Forever scouts the dwarves first: orders for Deathstalker Masoj, in the hills north of Dun Garok.
-                { id = 98094, name = "Scout Support", npc = "High Executor Darthalia", gameVersions = { forever = true } },
+                { id = 98094, name = "Scout Support", npc = "High Executor Darthalia", gameVersions = { forever = true }, afterQuest = 528 },
                 { id = 98095, name = "Valuable Vantages", npc = "Deathstalker Masoj", gameVersions = { forever = true } },
-                { id = 541, name = "Battle of Hillsbrad", displayName = "Dun Garok", npc = "High Executor Darthalia" },
+                { id = 541, name = "Battle of Hillsbrad", displayName = "Dun Garok", npc = "High Executor Darthalia", afterQuest = 539 },
                 { id = 550, name = "Battle of Hillsbrad", displayName = "Darthalia's Commendation", npc = "High Executor Darthalia" },
             },
         },
