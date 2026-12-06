@@ -76,7 +76,7 @@ SM.MyzraelData = {
             recapAlliance = "The last lock was the Keystone, and its key, the Rod of Order, belonged to Fozruk. Fozruk is a stone watcher, which is a polite word for a giant, and spends the day walking the Highlands. Finding the giant took a while. Taking the rod took a while longer.\n\nI set the rod in the Keystone and felt the ground shudder. Then the princess, very loud: free, she was free! Not ready to face her old jailers, mind you. She needed time to gather her strength, and when she was ready, someone would have to summon her to the surface. You can guess who.\n\nShe sent me to a friend of hers, Gerrig Bonegrip, in a shop in the Forlorn Cavern of Ironforge. Gerrig had been expecting me, and welcomed me as one who serves a higher cause. Nobody had ever said that about me before either.",
             recapHorde = "The last lock was the Keystone, and its key, the Rod of Order, belonged to Fozruk. Fozruk is a stone watcher, which is a polite word for a giant, and spends the day walking the Highlands. Finding the giant took a while. Taking the rod took a while longer.\n\nI set the rod in the Keystone and felt the ground shudder. Then the princess, very loud: free, she was free! Not ready to face her old jailers, mind you. She needed time to gather her strength, and when she was ready, someone would have to summon her to the surface. You can guess who.\n\nShe sent me to a friend of hers, Zaruk, in Hammerfall. Zaruk had been expecting me, and said that if we were to bring the Lady back to the surface, we had much to discuss. Nobody had ever needed me for anything that grand before.",
             quests = {
-                { id = 652, name = "Breaking the Keystone", npc = "Stone of Inner Binding" },
+                { id = 652, name = "Breaking the Keystone", npc = "Stone of Inner Binding", afterQuest = 651 },
                 { id = 653, name = "Myzrael's Allies", npc = "Keystone", faction = "Alliance" },
                 { id = 688, name = "Myzrael's Allies", npc = "Keystone", faction = "Horde" },
             },
@@ -88,8 +88,8 @@ SM.MyzraelData = {
             recapAlliance = "Gerrig had more to say after that. The higher cause had a name, the Twilight's Hammer, and the Lady was their Lady. To bring her back they needed the Scroll of Myzrael, and one of their own, Theldurin, had lost his mind, scorned their teachings and fled to the Badlands with it.\n\nTheldurin was mad, all right. He said hello seven times, apologized, and took the apology back. But when I mentioned the scroll, he made perfect sense. Summon her? You don't want that, he said. If she comes up, we're all in trouble. Maybe she's already free, gathering her strength.\n\nI had just finished setting her free.\n\nThe scroll had been torn up by enraged rock elementals, who were still fighting over the scraps. I collected the scraps. Theldurin called them our only chance against the evil of Myzrael, and went looking for his scrap-ratchet.",
             recapHorde = "Zaruk had more to say after that. The higher cause had a name, the Twilight's Hammer, and the Lady was their Lady. To bring her back they needed the Scroll of Myzrael, and one of their own, Theldurin, had lost his mind, scorned their teachings and fled to the Badlands with it.\n\nTheldurin was mad, all right. He said hello seven times, apologized, and took the apology back. But when I mentioned the scroll, he made perfect sense. Summon her? You don't want that, he said. If she comes up, we're all in trouble. Maybe she's already free, gathering her strength.\n\nI had just finished setting her free.\n\nThe scroll had been torn up by enraged rock elementals, who were still fighting over the scraps. I collected the scraps. Theldurin called them our only chance against the evil of Myzrael, and went looking for his scrap-ratchet.",
             quests = {
-                { id = 687, name = "Theldurin the Lost", npc = "Gerrig Bonegrip", faction = "Alliance" },
-                { id = 687, name = "Theldurin the Lost", npc = "Zaruk", faction = "Horde" },
+                { id = 687, name = "Theldurin the Lost", npc = "Gerrig Bonegrip", faction = "Alliance", afterQuest = 653 },
+                { id = 687, name = "Theldurin the Lost", npc = "Zaruk", faction = "Horde", afterQuest = 688 },
                 { id = 692, name = "The Lost Fragments", npc = "Theldurin the Lost" },
             },
         },
@@ -98,7 +98,7 @@ SM.MyzraelData = {
             summary = "Theldurin the Lost, hiding in the Badlands, has pieced the Scroll of Myzrael back together with his scrap-ratchet. Read at the Shards of Myzrael, where you first heard her voice, it will call the princess up. Theldurin has some firm ideas about what happens next.",
             recap = "I read the scroll at the Shards of Myzrael, right where the princess first asked me for help, and up she came. Free, rested, and in no mood to thank anyone. She'd promised me once that her gratitude would shake the very foundations of the earth. She meant it literally.\n\nWhen she finally went down, I took her Eldritch Shackles and bound them to the Shards. From somewhere far below came a wail, and then a roar.\n\nThe Shards don't feel warm anymore. They hum with something that wishes the surface ill. Fair enough. If somebody let me out and then put me back, I'd hold a grudge too.\n\nRescuing a princess, it turns out, is only half the job. The other half is putting her back.",
             quests = {
-                { id = 656, name = "Summoning the Princess", npc = "Theldurin the Lost" },
+                { id = 656, name = "Summoning the Princess", npc = "Theldurin the Lost", afterQuest = 692 },
             },
         },
     },

@@ -76,7 +76,7 @@ SM.BattleOfHillsbradData = {
             summary = "Darthalia's list moves on to Hillsbrad itself: the blacksmith, the town hall, and the mine that keeps the town supplied. Report to the High Executor in Tarren Mill for the next set of orders.",
             recap = "After the farms, the town. Darthalia took Hillsbrad apart like a clock: the smithy, the town hall, the mine. I walked out of the town hall with the registry under my arm and the proclamation destroyed behind me. Hard to run a town without a smith, a council or its paperwork.",
             quests = {
-                { id = 529, name = "Battle of Hillsbrad", displayName = "The Blacksmith", npc = "High Executor Darthalia" },
+                { id = 529, name = "Battle of Hillsbrad", displayName = "The Blacksmith", npc = "High Executor Darthalia", afterQuest = 528 },
                 { id = 532, name = "Battle of Hillsbrad", displayName = "The Town Hall", npc = "High Executor Darthalia" },
                 { id = 567, name = "Dangerous!", npc = "WANTED", optional = true, recap = "The best bit, though, was the wanted poster outside the inn in Tarren Mill. Four names on it: a clerk, a citizen, a miner and a farmer, every one of them marked dangerous. A farmer, I can see. A miner, sure. But I'd have paid good money to see the clerk be dangerous." },
                 { id = 539, name = "Battle of Hillsbrad", displayName = "Azureload Mine", npc = "High Executor Darthalia" },

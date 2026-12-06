@@ -77,7 +77,7 @@ SM.AgamandFamilyData = {
             summary = "Coleman Farthing has had his revenge on the Agamands, but says the mills still threaten every Forsaken in Tirisfal. Magistrate Sevren in Brill has heard about your work out there and wants a word.",
             recap = "Coleman sent me on to Magistrate Sevren, and Sevren had heard things about the crypt under the mills. Turns out the Agamands I'd already met weren't the only Agamands. There were older ones down in the dark, generations of them, and not one of them was resting.\n\nSo down I went. Wailing ancestors and rotting ancestors, and the wailing ones are worse. Take my word for it. A rotting ancestor goes down easily enough, but a wailing one stays in your ears for days.\n\nAt the back of it all was Captain Dargol. I brought the captain's skull back to Sevren, and that was the end of the Agamand family's trouble, as far as Brill was concerned. One grave at a time, every one of them left quieter than I found it.",
             quests = {
-                { id = 355, name = "Speak with Sevren", npc = "Coleman Farthing" },
+                { id = 355, name = "Speak with Sevren", npc = "Coleman Farthing", afterQuest = 354 },
                 { id = 408, name = "The Family Crypt", npc = "Magistrate Sevren" },
             },
         },

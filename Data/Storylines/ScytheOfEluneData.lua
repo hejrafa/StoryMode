@@ -65,7 +65,7 @@ SM.ScytheOfEluneData = {
             summary = "The Tome of Mel'Thandris gave Sentinel Melyria a name: Velinde Starsong. Melyria wants to know what became of Velinde, and sends you to Darnassus to ask Thyn'tel Bladeweaver on the Warrior's Terrace.",
             recap = "Darnassus remembered Velinde fondly. Melyria sent me to Thyn'tel Bladeweaver on the Warrior's Terrace, and Thyn'tel handed me the key to Velinde's chest, which had sat in storage since she left.\n\nGoing through somebody else's chest feels like burglary, even with the key. I found what I was after, Velinde's journal, and brought it back with the key.\n\nIt wasn't a confession, exactly. Velinde had used the scythe and the worgen had come, and then she couldn't hold them. So she'd gone looking for help, somewhere a long way from Ashenvale. The journal knew where she'd meant to go. It didn't know whether she'd got there. Neither did anybody in Darnassus.",
             quests = {
-                { id = 1037, name = "Velinde Starsong", npc = "Sentinel Melyria Frostshadow" },
+                { id = 1037, name = "Velinde Starsong", npc = "Sentinel Melyria Frostshadow", afterQuest = 1022 },
                 { id = 1038, name = "Velinde's Effects", npc = "Thyn'tel Bladeweaver" },
             },
         },
@@ -74,7 +74,7 @@ SM.ScytheOfEluneData = {
             summary = "Velinde Starsong left Ashenvale to find help a long way off, and Darnassus hasn't heard from Velinde since. Thyn'tel Bladeweaver thinks the trail starts at the docks. Wharfmaster Dizzywig, in Ratchet, might remember a passenger.",
             recap = "Velinde's trail started at the docks. Thyn'tel sent me to Ratchet, and the wharfmaster there remembered Velinde taking passage to Booty Bay. So I took passage to Booty Bay. Following a priestess's travel plans across the world is a strange way to spend your days.\n\nIn Booty Bay the caravan records had her on the road north. Up through Stranglethorn. Toward Duskwood.\n\nNobody goes to Duskwood on purpose. Velinde apparently did, so I did too, and the road north was as friendly as it always is, which is not at all. At the end of it was Darkshire, where the sun doesn't bother.",
             quests = {
-                { id = 1039, name = "The Barrens Port", npc = "Thyn'tel Bladeweaver" },
+                { id = 1039, name = "The Barrens Port", npc = "Thyn'tel Bladeweaver", afterQuest = 1038 },
                 { id = 1040, name = "Passage to Booty Bay", npc = "Wharfmaster Dizzywig" },
                 { id = 1041, name = "The Caravan Road", npc = "Caravaneer Ruzzgot" },
             },
@@ -84,7 +84,7 @@ SM.ScytheOfEluneData = {
             summary = "Velinde's trail has come all the way to Darkshire, in Duskwood, where the sun doesn't bother. Clerk Daltry, at the town hall, keeps the records. Somebody here must remember a night elf priestess passing through.",
             recap = "Clerk Daltry had no Velinde in any of the Darkshire records. What Daltry did have was a name: Jonathan Carevin. The Carevins hunt the things in Duskwood's woods and have done for a long while, and if anybody in town knew about worgen, it'd be them.\n\nCarevin wasn't thrilled to have a stranger asking about the Scythe of Elune. Fair enough. But we came to an arrangement: whatever I found out there, Darkshire would hear about it too.\n\nWhat I found was in Roland's Doom, an old mine I'd rather not go back to, under a mound of dirt. Not the scythe. Evidence of it. Proof it had been there, in Duskwood, a very long way from home. I took it back to Carevin as promised.",
             quests = {
-                { id = 1042, name = "The Carevin Family", npc = "Clerk Daltry" },
+                { id = 1042, name = "The Carevin Family", npc = "Clerk Daltry", afterQuest = 1041 },
                 { id = 1043, name = "The Scythe of Elune", npc = "Jonathan Carevin" },
             },
         },
@@ -93,7 +93,7 @@ SM.ScytheOfEluneData = {
             summary = "What you dug out of Roland's Doom belongs in Darnassus. Jonathan Carevin, in Darkshire, wants Thyn'tel Bladeweaver to see it, and that means crossing the sea again. Mind it on the boat.",
             recap = "Darnassus again. Carevin sent me back to Thyn'tel Bladeweaver with what I'd found, and that's a long way to carry an answer nobody's going to like.\n\nThyn'tel heard me out. The scythe had been in Duskwood. Velinde's trail had come apart somewhere around Roland's Doom. And whatever she'd called up with it was still loose in the world, in more forests than one.\n\nThyn'tel thanked me and meant it, and looked as uneasy as I've ever seen anyone look while saying thank you. I understood. We had answers now. That was the trouble. None of them came with the scythe attached, and the scythe was still out there somewhere.\n\nI've followed a lot of trails. That's the only one that crossed the whole world and finished on a question.",
             quests = {
-                { id = 1044, name = "Answered Questions", npc = "Jonathan Carevin" },
+                { id = 1044, name = "Answered Questions", npc = "Jonathan Carevin", afterQuest = 1043 },
             },
         },
     },

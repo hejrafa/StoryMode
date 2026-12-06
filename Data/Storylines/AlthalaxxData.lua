@@ -71,7 +71,7 @@ SM.AlthalaxxData = {
             summary = "Delgren the Purifier, at Maestra's Post in Ashenvale, has read Balthule's letter and calls it dire. The Dark Strand has cultists at Ordil'Aran, and one of them carries a soul gem Delgren would very much like to study.",
             recap = "Delgren the Purifier keeps watch at Maestra's Post in Ashenvale, and Delgren read the letter and handed me a list. Soul gems, a tome somebody didn't want to part with, the usual cult leftovers.\n\nThe odd one out was the Highborne. There were souls trapped in Night Run and in Satyrnaar, bound up and waiting for somebody to come along and cut them loose. So I cut them loose. I can't tell you what a Highborne soul does with its freedom, but they didn't hang about to discuss it.\n\nEvery piece I brought back, Delgren said, weakened whatever was holding court at the top of Althalaxx. When there was nothing left to bring, it was back up to Darkshore to tell the scout the time had come.",
             quests = {
-                { id = 970, name = "The Tower of Althalaxx", displayName = "Glowing Soul Gem", npc = "Delgren the Purifier" },
+                { id = 970, name = "The Tower of Althalaxx", displayName = "Glowing Soul Gem", npc = "Delgren the Purifier", afterQuest = 967 },
                 { id = 973, name = "The Tower of Althalaxx", displayName = "Ilkrud Magthrull's Tome", npc = "Delgren the Purifier" },
                 { id = 1140, name = "The Tower of Althalaxx", displayName = "Highborne Souls", npc = "Delgren the Purifier" },
                 { id = 1167, name = "The Tower of Althalaxx", displayName = "Return to Balthule", npc = "Delgren the Purifier" },
@@ -82,7 +82,7 @@ SM.AlthalaxxData = {
             summary = "Balthule Shadowstrike, back at the Tower of Althalaxx, says the time to strike is now. Athrikus Narassin is at the top of the tower, and the warlocks around him are deadlier than any you've met so far.",
             recap = "The Tower of Althalaxx has a great many stairs and a warlock on most of them. Balthule's orders were short: Athrikus Narassin, top of the tower, bring back the head.\n\nSo I took the stairs one at a time and the warlocks the same way. At the top was Narassin, the one who'd gathered the whole Dark Strand there in the first place. All my running about in Ashenvale had taken the edge off whatever power was behind him. There was enough edge left to keep things lively.\n\nI came down with the head and gave it to Balthule, and Balthule sent me straight back to Ashenvale to tell Delgren. That's how it works in those woods, I've learned. Nothing is really finished until somebody in another forest has heard about it.",
             quests = {
-                { id = 1143, name = "The Tower of Althalaxx", displayName = "Athrikus Narassin", npc = "Balthule Shadowstrike" },
+                { id = 1143, name = "The Tower of Althalaxx", displayName = "Athrikus Narassin", npc = "Balthule Shadowstrike", afterQuest = 1167 },
                 { id = 981, name = "The Tower of Althalaxx", displayName = "Report to Delgren", npc = "Balthule Shadowstrike" },
             },
         },

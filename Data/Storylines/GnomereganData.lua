@@ -122,7 +122,7 @@ SM.GnomereganData = {
                 recapHorde = "The gnomes are gone from Gnomeregan, but their machines kept running, and getting through the place took a while.\n\nThe mekgineer with Nogg's combination was Thermaplugg, at the very bottom, and he wasn't taking callers. I took the combination off him the hard way and opened the safe beside him. The rig blueprints were inside. Thermaplugg's engineering notes came out with me too, and those went to Nogg as well.\n\nNogg had known all along I could do it, and wanted me to know that Sovik had had doubts. Then Nogg cleared his throat and got to the point. Every gnomish innovation in that rig would be pulled apart and studied until it was a goblin innovation, and the next shredders would carry the lot.",
             },
             quests = {
-                { id = 2962, name = "The Only Cure is More Green Glow", npc = "Ozzie Togglevolt", faction = "Alliance" },
+                { id = 2962, name = "The Only Cure is More Green Glow", npc = "Ozzie Togglevolt", faction = "Alliance", afterQuest = 2926 },
                 { id = 2929, name = "The Grand Betrayal", npc = "High Tinker Mekkatorque", faction = "Alliance", parallel = true },
                 { id = 80324, name = "The Mad King", npc = "Thermaplugg's Engineering Notes", location = "Gnomeregan", faction = "Alliance", parallel = true, instance = "dungeon", gameVersions = { forever = true } },
                 { id = 2841, name = "Rig Wars", npc = "Nogg", faction = "Horde" },

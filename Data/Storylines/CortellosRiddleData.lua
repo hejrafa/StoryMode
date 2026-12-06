@@ -49,7 +49,7 @@ SM.CortellosRiddleData = {
             summary = "Under a bridge west of Stonard, in the Swamp of Sorrows, Cortello left another scroll. The swamp has not been kind to it. The verse is still readable, just about, and it has somewhere new in mind.",
             recap = "The soggy scroll had another riddle on it, which by then I'd come to expect, and this one wanted me in Dustwallow Marsh. Over the sea. For a bit of paper. I did wonder on the boat what I was doing with myself.\n\nBloodfen Burrow is raptor country, and the Bloodfen raptors are not shy. They treat anybody poking around their home as dinner that's had the decency to walk in. I'll give Cortello this much: nobody was going to stumble on that hiding place by accident.\n\nDown among the raptors, sure enough, there was another scrap. Musty, this one, like it had been waiting a long time for somebody stubborn enough to turn up. I'm very stubborn about treasure.",
             quests = {
-                { id = 625, name = "Cortello's Riddle", npc = "A Soggy Scroll" },
+                { id = 625, name = "Cortello's Riddle", npc = "A Soggy Scroll", afterQuest = 624 },
             },
         },
         {
@@ -57,7 +57,7 @@ SM.CortellosRiddleData = {
             summary = "The musty scroll from Bloodfen Burrow has another verse on it. By now you've boarded a pirate ship, crawled under a bridge and walked into a raptor den on Cortello's say-so. Why stop now?",
             recap = "The musty scroll was the last of them, and it pointed at the Hinterlands, at the great waterfall on the eastern coast. By then I'd boarded a pirate ship, crawled under a bridge and walked into a raptor den on the strength of a stranger's handwriting. You'd think I'd have learned something. I had not.\n\nUnder the falls, there it was: Cortello's treasure. An actual chest, the kind you hope for as a child and stop believing in once you're grown.\n\nI won't tell you what was in it. Not because it was disappointing. Because I've told this story enough times to know that once you say what's in the chest, everyone stops listening. Cortello paid well for the trouble. Leave it at that.",
             quests = {
-                { id = 626, name = "Cortello's Riddle", npc = "Musty Scroll", mapID = 70, x = 0.3100, y = 0.6600, location = "Bloodfen Burrow, southwestern Dustwallow Marsh" },
+                { id = 626, name = "Cortello's Riddle", npc = "Musty Scroll", afterQuest = 625, mapID = 70, x = 0.3100, y = 0.6600, location = "Bloodfen Burrow, southwestern Dustwallow Marsh" },
             },
         },
     },

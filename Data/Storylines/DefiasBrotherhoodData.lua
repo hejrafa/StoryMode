@@ -174,7 +174,7 @@ SM.DefiasBrotherhoodData = {
             summary = "Gryan Stoutmantle knows a good deal more about the Defias now, but not where they hide. One of his scouts has spotted a Defias messenger on the roads around Moonbrook, and messengers carry things.",
             recap = "A name's a fine thing, but Gryan wanted an address. So I watched the roads south of Moonbrook until a Defias messenger came strolling along with a letter, and we settled the question of who'd be delivering it. Me. To Gryan.\n\nWhat really helped was the Defias Traitor, who turned up at Sentinel Hill ready to show us where the rest of them were hiding. All it took was walking a turncoat down to Moonbrook alive, and the road to Moonbrook is not a friendly road. I kept the Traitor breathing right up to the hole in the ground they'd been using for a front door.\n\nThe old mine. Of course it was the mine.",
             quests = {
-                { id = 142, name = "The Defias Brotherhood", displayName = "The Messenger", npc = "Gryan Stoutmantle" },
+                { id = 142, name = "The Defias Brotherhood", displayName = "The Messenger", npc = "Gryan Stoutmantle", afterQuest = 141 },
                 { id = 155, name = "The Defias Brotherhood", displayName = "The Traitor", npc = "The Defias Traitor" },
                 { id = 214, name = "Red Silk Bandanas", npc = "Scout Riell", optional = true, afterQuest = 155 },
             },
@@ -185,7 +185,7 @@ SM.DefiasBrotherhoodData = {
             recap = "The Deadmines. You go in expecting a mine, and you get one, and then a goblin foundry, and then a cave so big there's a whole ship sitting in it. A proper ship, cannons and all, under Westfall. Whoever dug that place out knew their trade.\n\nEdwin VanCleef was up on the deck, and he did not go quietly. Gryan wanted his head, and I carried it out into the daylight and all the way up to Sentinel Hill.\n\nThere was a letter on VanCleef, too. Addressed to the City Architect in Stormwind, and never sent. That's another story.",
             quests = {
                 { id = 2040, name = "Underground Assault", npc = "Shoni the Shilent", optional = true, recapAfter = 2, recap = "Shoni the Shilent in Stormwind had asked me to fetch a Gnoam Sprecklesprocket while I was down there. I couldn't tell you what one is. Shoni knew, and Shoni was paying, and that was enough for me." },
-                { id = 166, name = "The Defias Brotherhood", displayName = "VanCleef's Head", npc = "Gryan Stoutmantle" },
+                { id = 166, name = "The Defias Brotherhood", displayName = "VanCleef's Head", npc = "Gryan Stoutmantle", afterQuest = 155 },
                 { id = 92753, name = "Destruction in Deadmines", npc = "Alba Fairmoon", optional = true, gameVersions = { forever = true }, recap = "Alba Fairmoon at Sentinel Hill had traced the poison in Westfall's soil to a forge hidden in the Deadmines, and handed me something labeled Extra-Destructive Explosives. I found the forge and tucked them in close. Then I walked back out at a very respectful pace." },
                 { id = 92819, name = "Destruction in Deadmines", npc = "Alba Fairmoon", optional = true, gameVersions = { forever = true }, recap = "Alba was waiting in the hills behind Moonbrook, wearing the look people get right before something loud. I pressed the button. Somewhere under Westfall a forge stopped being a forge, and for the first time in years the soil had a chance. Best thing I ever did with a button." },
                 { id = 167, name = "Oh Brother. . .", npc = "Wilder Thistlenettle", optional = true, recap = "Wilder Thistlenettle got out when the tunnel came down in the mine under Moonbrook, but the foreman, Wilder's brother, didn't. Wilder asked me for the Explorers' League badge the foreman never went anywhere without. I brought the badge back, and Wilder had already guessed what that meant." },
@@ -213,7 +213,7 @@ SM.DefiasBrotherhoodData = {
             summary = "Bazil Thredd had a regular visitor in the Stockade lately: a quiet man whose papers said Maelik. Warden Thelwater had suspicions, wrote down what he looked like, and sealed it for Baros Alexston.",
             recap = "The warden had written down what that visitor looked like and sealed it, and I carried the envelope across Stormwind like it might go off. It went from hand to hand until it reached Shaw, and Shaw told me to look up an old friend.\n\nThe old friend sold cheese. Elling Trias, in the Trade District, behind a counter stacked with wheels of the stuff, and SI:7 the whole time. Half the city has bought cheddar off that man and never known.\n\nTrias sent me up to the castle to meet Tyrion, who had a plan and a little mechanical spy to carry it out. The plan needed silk cloth and two fresh apples. I've been handed some strange shopping lists in my time. That one was for catching a traitor, and it had apples on it.",
             quests = {
-                { id = 392, name = "The Curious Visitor", npc = "Warden Thelwater" },
+                { id = 392, name = "The Curious Visitor", npc = "Warden Thelwater", afterQuest = 391 },
                 { id = 393, name = "Shadow of the Past", npc = "Baros Alexston" },
                 { id = 350, name = "Look to an Old Friend", npc = "Master Mathias Shaw" },
                 { id = 2745, name = "Infiltrating the Castle", npc = "Elling Trias" },
@@ -225,7 +225,7 @@ SM.DefiasBrotherhoodData = {
             summary = "Up at Stormwind Keep, Tyrion's spybot has its disguise and Tyrion has arranged a meeting. Lord Gregor Lescovar will be waiting in the castle garden for Marzon the Silent Blade. Tyrion wants you close enough to hear every word.",
             recap = "The spybot did its work, and I ended up crouched in the castle garden, waiting on a meeting. Lord Gregor Lescovar, an actual lord of Stormwind, came out to talk business with Marzon the Silent Blade. For somebody called the Silent Blade, Marzon talked plenty. I let them get it all said.\n\nThen I stood up. Neither of them enjoyed that part.\n\nAfter that the story went up the ladder, one important person at a time, until I was carrying a report into the keep for the king. It started with thieves in a Northshire vineyard. It ended in the royal garden with a lord.\n\nI don't know what the king made of it. I do know there was one fewer lord at dinner.",
             quests = {
-                { id = 434, name = "The Attack!", npc = "Tyrion" },
+                { id = 434, name = "The Attack!", npc = "Tyrion", afterQuest = 2746 },
                 { id = 394, name = "The Head of the Beast", npc = "Elling Trias" },
                 { id = 395, name = "Brotherhood's End", npc = "Master Mathias Shaw" },
                 { id = 396, name = "An Audience with the King", npc = "Baros Alexston" },

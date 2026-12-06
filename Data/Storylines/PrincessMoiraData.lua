@@ -129,7 +129,7 @@ SM.PrincessMoiraData = {
             summary = "King Magni has heard enough. His orders from the High Seat are plain: back into Blackrock Depths, through the Dark Iron city to Emperor Dagran Thaurissan, and bring Princess Moira home.",
             recap = "Magni's orders were plain. Back into Blackrock Depths, kill Emperor Dagran Thaurissan, and bring Moira home.\n\nBlackrock Depths is a city, not a cellar, and the emperor sits at the far end of it. We got there. We did the first part. The emperor went down, and I turned around to rescue the princess.\n\nThe princess did not want rescuing. She'd married him, and she was mourning her husband. She also had news. She was carrying his child, and that child would be heir to Ironforge.\n\nThat news went back to her father by way of me. Of every report I've ever made, that's the one where I most wished I'd taken the long road. Magni wanted his daughter back. What he got was a grandchild, and a problem nobody could kill.",
             quests = {
-                { id = 4362, name = "The Fate of the Kingdom", npc = "King Magni Bronzebeard" },
+                { id = 4362, name = "The Fate of the Kingdom", npc = "King Magni Bronzebeard", afterQuest = 4361 },
                 { id = 4363, name = "The Princess's Surprise", npc = "Princess Moira Bronzebeard" },
             },
         },
@@ -152,7 +152,7 @@ SM.PrincessMoiraData = {
             summary = "Kharan Mighthammer's news is too big to keep in a prison cell. Princess Moira Bronzebeard is in the hands of the Dark Irons, and Thrall needs to hear it in Orgrimmar. The Warchief will want something done about it.",
             recap = "Thrall heard me out and sent me back in to kill the emperor and free the princess from his spell.\n\nI did the killing. The princess did not look like anyone under a spell. She looked like a widow, carrying the emperor's child, an heir with a claim on Ironforge. I took that back to Orgrimmar and watched the Warchief do some very careful thinking.",
             quests = {
-                { id = 4002, name = "The Eastern Kingdoms", npc = "Thrall" },
+                { id = 4002, name = "The Eastern Kingdoms", npc = "Thrall", afterQuest = 4001 },
                 { id = 4003, name = "The Royal Rescue", npc = "Thrall" },
                 { id = 4004, name = "The Princess Saved?", npc = "Princess Moira Bronzebeard" },
             },

@@ -77,19 +77,26 @@ for _, file in ipairs(files) do
                                         otherKeys[field] = (otherKeys[field] or 0) + 1
                                     end
                                 end
-                                -- afterQuest names quests (an ID or a list) in the same chapter, each for a side the quest is for.
+                                -- afterQuest names quests (an ID or a list) in the story, in the
+                                -- chapter or another one, each for a side the quest is for.
                                 if quest.afterQuest ~= nil then
                                     local list = type(quest.afterQuest) == "table" and quest.afterQuest or { quest.afterQuest }
+                                    local side = quest.faction or chapter.faction
                                     for _, afterID in ipairs(list) do
                                         local found = false
-                                        for _, other in ipairs(chapter.quests) do
-                                            if type(other) == "table" and other.id == afterID and other ~= quest
-                                                and (other.faction == nil or quest.faction == nil or other.faction == quest.faction) then
-                                                found = true
+                                        for _, section in ipairs({ "prereqs", "chapters", "insurrection" }) do
+                                            for _, otherChapter in ipairs(data[section] or {}) do
+                                                for _, other in ipairs(type(otherChapter.quests) == "table" and otherChapter.quests or {}) do
+                                                    local otherSide = type(other) == "table" and (other.faction or otherChapter.faction)
+                                                    if type(other) == "table" and other.id == afterID and other ~= quest
+                                                        and (otherSide == nil or side == nil or otherSide == side) then
+                                                        found = true
+                                                    end
+                                                end
                                             end
                                         end
                                         if not found then
-                                            report(file, ("%s %q: quest %s %q has afterQuest %s, which isn't in the chapter for its side")
+                                            report(file, ("%s %q: quest %s %q has afterQuest %s, which isn't in the story for its side")
                                                 :format(key, chapterName, tostring(quest.id), tostring(quest.name), tostring(afterID)))
                                         end
                                     end

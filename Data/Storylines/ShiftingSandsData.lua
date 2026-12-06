@@ -88,7 +88,7 @@ SM.ShiftingSandsData = {
             summary = "At the Scarab Wall, Anachronos shows the old war and names the broken road a scepter bearer must follow.",
             recap = "The red tear outside Ahn'Qiraj was memory made visible. Anachronos let the past speak: the night elves, dragons, and qiraji locked in a war old enough to feel mythic. The scepter had broken across dragonflights and tragedies. To open the gates, the champion would have to follow those wounds into the Emerald Dream, Blackwing Lair, and Azshara's blue-dragon riddles.",
             quests = {
-                { id = 8305, name = "Long Forgotten Memories", npc = "Anachronos" },
+                { id = 8305, name = "Long Forgotten Memories", npc = "Anachronos", afterQuest = 8303 },
                 { id = 8519, name = "A Pawn on the Eternal Board", npc = "Crystalline Tear" },
                 { id = 8555, name = "The Charge of the Dragonflights", npc = "Anachronos" },
             },
@@ -110,7 +110,7 @@ SM.ShiftingSandsData = {
             summary = "Vaelastrasz gives little time for ceremony. The red shard must be claimed before the chance is lost.",
             recap = "The red shard was the bluntest path and perhaps the cruelest. Vaelastrasz, already broken by Nefarian, could only point toward the master of Blackwing Lair and set a clock running. The shard was taken from Nefarian under pressure, a raid victory folded into the long duty of the scepter.",
             quests = {
-                { id = 8730, name = "Nefarius's Corruption", npc = "Vaelastrasz the Corrupt" },
+                { id = 8730, name = "Nefarius's Corruption", npc = "Vaelastrasz the Corrupt", afterQuest = 8555 },
             },
         },
         {
@@ -140,7 +140,7 @@ SM.ShiftingSandsData = {
             summary = "With the three shards restored, take up the Scepter of the Shifting Sands and return to the Scarab Gong.",
             recap = "When the shards were whole, the matter no longer belonged to one champion. The Might of Kalimdor waited on the war effort, the armies at the wall, and all who had prepared for the gates to open. The gong turned a repaired scepter into history: Ahn'Qiraj opened, and the war beyond the Scarab Wall began.",
             quests = {
-                { id = 8742, name = "The Might of Kalimdor", npc = "Anachronos" },
+                { id = 8742, name = "The Might of Kalimdor", npc = "Anachronos", afterQuest = { 8729, 8730, 8741 } },
                 { id = 8743, name = "Bang a Gong!", npc = "Scarab Gong", mapID = 81, x = 0.2868, y = 0.8914, location = "the Scarab Wall, Silithus" },
                 { id = 8744, name = "A Carefully Wrapped Present", displayName = "Treasure of the Timeless One", npc = "Jonathan the Revelator", mapID = 81, x = 0.2868, y = 0.8914, location = "the Scarab Wall, Silithus" },
             },

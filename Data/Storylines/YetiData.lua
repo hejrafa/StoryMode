@@ -65,7 +65,7 @@ SM.YetiData = {
             summary = "Umi Rumplesnicker's project is finished, and she has already written to her friends in Everlook, Gadgetzan and Un'Goro Crater to say a surprise is coming. Somebody has to deliver it. Umi, in Everlook, is looking at you.",
             recap = "Umi had written ahead to tell her friends a surprise was coming. The surprise was me, with her mechanical yeti in my pack.\n\nFirst stop, right there in Everlook: Legacki. I switched the yeti on, it went stomping over roaring its head off, and Legacki jumped a foot in the air, called me a big meanie and guessed who'd put me up to it in one try. Umi, it turns out, is always playing jokes on Legacki.\n\nThen the long road south. In Gadgetzan the next friend also guessed Umi. At Marshal's Refuge in Un'Goro, Quixxil didn't guess anything. Quixxil ran. The yeti followed. Quixxil asked it why. It roared, which I suppose is an answer.\n\nBack in Everlook, Umi was thrilled. That would teach them to make fun of her ideas, she said. I didn't mention what Legacki had told me. Some secrets you keep.",
             quests = {
-                { id = 5163, name = "Are We There, Yeti?", displayName = "Umi's Friends", npc = "Umi Rumplesnicker" },
+                { id = 5163, name = "Are We There, Yeti?", displayName = "Umi's Friends", npc = "Umi Rumplesnicker", afterQuest = 977 },
             },
         },
     },

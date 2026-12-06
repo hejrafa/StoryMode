@@ -79,7 +79,7 @@ SM.LinkenData = {
             summary = "Donova Snowden at Frostfire Hot Springs in Winterspring has an idea about Linken's sword, and it needs a rare brew, the Videre Elixir. Gregan Brewspewer, in northern Feralas, knows how to come by one.",
             recap = "Donova Snowden took one look at Linken's sword and decided the answer was in a graveyard. Getting there was the strange part.\n\nIt took a trip to Feralas for something called the Videre Elixir, and then the graveyard outside Gadgetzan, where Donova's instructions were very clear. Drink the elixir by the gravestone. I drank it. I died.\n\nThat was the plan, mind you. As a ghost I could meet Gaeriyan, who told me which grave to look at once I had a body again. So I walked back to my body, got up, found the gravestone, and came away with a better sword than the one I'd brought.\n\nFirst time I ever died on instructions. Strangely restful.",
             quests = {
-                { id = 3909, name = "The Videre Elixir", npc = "Donova Snowden" },
+                { id = 3909, name = "The Videre Elixir", npc = "Donova Snowden", afterQuest = 3908 },
                 -- Gregan makes the elixir; his quest only opens while Donova's is in the log.
                 { id = 4041, name = "The Videre Elixir", npc = "Gregan Brewspewer", parallel = true },
                 { id = 3912, name = "Meet at the Grave", npc = "Donova Snowden" },
@@ -94,7 +94,7 @@ SM.LinkenData = {
             summary = "Eridan Bluewind, at the Emerald Sanctuary in southern Felwood, has the next piece of Linken's story. It starts with a silver heart, made from silvery claws and an irontree heart. Felwood's wildlife is still using both.",
             recap = "Eridan Bluewind, up in Felwood, knew what Linken had been trying to make: a silver heart.\n\nThat took a fistful of silvery claws and an irontree heart, which meant arguing with a good deal of local wildlife, and then a book. The Book of Aquor. Carry the lot down to Tanaris, open the book, and out comes Aquementas, a water elemental, standing in the middle of the desert.\n\nAquementas did not care to be summoned. Once we'd settled that, the claws and the heart had become the Silver Totem of Aquementas, and I carried it back to Linken.\n\nA water elemental, called up in the driest place I know, to make a totem for a gnome who couldn't remember where he'd been. You couldn't make that up. I didn't.",
             quests = {
-                { id = 4084, name = "Silver Heart", npc = "Eridan Bluewind" },
+                { id = 4084, name = "Silver Heart", npc = "Eridan Bluewind", afterQuest = 3942 },
                 { id = 4005, name = "Aquementas", npc = "Eridan Bluewind" },
                 { id = 3961, name = "Linken's Adventure", npc = "J.D. Collie" },
             },
@@ -104,7 +104,7 @@ SM.LinkenData = {
             summary = "Linken, back at Marshal's Refuge, has one last job, and it's what the Silver Totem is for. On Fire Plume Ridge, Blazerunner guards a cave behind an aura nothing gets through. Nearly nothing. It's dangerous to go alone.",
             recap = "Linken had one more job, and it was the reason for the totem. Fire Plume Ridge, just south of the Refuge. That's where Blazerunner lives, wrapped in a protective aura nothing gets through. Nothing except a silver totem made out of a water elemental.\n\nSomebody once said it's dangerous to go alone. I went anyway. I held up the totem, the aura went out like a candle in the rain, and Blazerunner turned out to be a lot less impressive without it. In the cave beyond sat the Golden Flame, and I carried it back to Linken.\n\nHe still doesn't remember everything. But he has his sword, his flame and an adventure to show for it. I have a story nobody believes. Tell it in any tavern and watch them smile at you like you've had one too many.",
             quests = {
-                { id = 3962, name = "It's Dangerous to Go Alone", npc = "Linken" },
+                { id = 3962, name = "It's Dangerous to Go Alone", npc = "Linken", afterQuest = 3961 },
             },
         },
     },

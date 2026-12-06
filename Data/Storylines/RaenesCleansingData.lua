@@ -71,7 +71,7 @@ SM.RaenesCleansingData = {
             summary = "Raene has read Teronis' journal, and it points to Shael'dryn, who keeps a moonwell east of Iris Lake. Shael'dryn knows what Teronis was after. Getting it will take you into some of Ashenvale's less pleasant corners.",
             recap = "Shael'dryn, at the moonwell, knew exactly what Teronis had been after: Dartol's Rod, broken into pieces and hidden around the worst corners of Ashenvale. So it was a scavenger hunt, with twisted treants up toward Felwood holding one of the pieces and not in a sharing mood.\n\nThe pommel was the low point. It was down in the Dor'danil barrow den, and I'll spare you exactly where I found it. I washed my hands for a week.\n\nOnce the rod was whole I took it to a hidden shrine to wake it up again, and still nobody had told me what the thing actually did. That came later. It involved fur.",
             quests = {
-                { id = 1026, name = "Raene's Cleansing", displayName = "Iron Shaft", npc = "Shael'dryn" },
+                { id = 1026, name = "Raene's Cleansing", displayName = "Iron Shaft", npc = "Shael'dryn", afterQuest = 1024 },
                 { id = 1027, name = "Raene's Cleansing", displayName = "Iron Pommel", npc = "Shael'dryn" },
                 { id = 1028, name = "Raene's Cleansing", displayName = "Hidden Shrine", npc = "Shael'dryn" },
                 { id = 1055, name = "Raene's Cleansing", displayName = "Return to Shael'dryn", npc = "Hidden Shrine", location = "the hidden shrine, Ashenvale" },
@@ -83,7 +83,7 @@ SM.RaenesCleansingData = {
             summary = "Raene Wolfrunner, back in Astranaar, has a use for Dartol's Rod. A few of Ashenvale's furbolg still aren't corrupted, and Raene wants you to talk to one. The rod, apparently, will help with the introductions.",
             recap = "Here's what Dartol's Rod does: you use it, and you're a furbolg. Raene wanted me to find one of the few furbolg left uncorrupted, and apparently walking up in my own skin was not the way to start that conversation.\n\nKrolg was the one, southeast of Mystral Lake. Krolg had no love for the night elves and blamed them for what had happened to the furbolg. Didn't hide it, either. But Ran Bloodtooth's lot had gone bad, and Krolg wanted Ran dead.\n\nSo I obliged. Four of the Bloodtooth guards, then Ran, and Ran's skull came home with me.\n\nRaene got the skull and the rod back. I kept the memory of having fur. Not my look, honestly. And itchy.",
             quests = {
-                { id = 1030, name = "Raene's Cleansing", displayName = "Find Krolg", npc = "Raene Wolfrunner" },
+                { id = 1030, name = "Raene's Cleansing", displayName = "Find Krolg", npc = "Raene Wolfrunner", afterQuest = 1029 },
                 { id = 1045, name = "Raene's Cleansing", displayName = "Ran Bloodtooth", npc = "Krolg" },
                 { id = 1046, name = "Raene's Cleansing", displayName = "Return to Raene", npc = "Krolg" },
             },

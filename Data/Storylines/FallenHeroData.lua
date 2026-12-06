@@ -96,7 +96,7 @@ SM.FallenHeroData = {
             recapHorde = "With the orders read, the Fallen Hero told me the rest of it. What happened to the soldiers who crossed into the Blasted Lands, and what Razelikh the Defiler's people did with them after. Out there the dead don't get to rest. They get bound to stones and put to work.\n\nSo he gave me a job: set them loose, eighteen of them, at the Stones of Binding. The catch is that you have to stay close to the stone while you work, or the whole thing comes apart. Nobody tells you how hard it is to fight well while rooted to one spot.\n\nWhen it was done, he didn't thank me, exactly. He started remembering names.",
             quests = {
                 { id = 2783, name = "Petty Squabbles", npc = "Ambassador Ardalan", faction = "Alliance" },
-                { id = 2801, name = "A Tale of Sorrow", npc = "Fallen Hero of the Horde" },
+                { id = 2801, name = "A Tale of Sorrow", npc = "Fallen Hero of the Horde", afterQuest = 2623 },
                 { id = 2681, name = "The Stones That Bind Us", npc = "Fallen Hero of the Horde" },
             },
         },
@@ -105,7 +105,7 @@ SM.FallenHeroData = {
             summary = "The Fallen Hero of the Horde has two names for you. Corporal Thund Splithoof is waiting near the road into the Blasted Lands. Lieutenant Kirith is another matter: nobody knows what became of the lieutenant.",
             recap = "Once the stones were quiet, the Fallen Hero gave me a name: Corporal Thund Splithoof, one of his own. Thund was waiting near the road into the Blasted Lands, with a spectral lockbox and something inside it for me. The dead, it turns out, pay their debts.\n\nThe second name was Lieutenant Kirith. Find out what became of Kirith, the Fallen Hero said. So I went looking, and out at the Serpent's Coil I found what was left: a spirit, with news.\n\nI carried the news back to the road. The Fallen Hero took it in, and then said two words I didn't expect from an old soldier of the Horde. Demon hunter.",
             quests = {
-                { id = 2702, name = "Heroes of Old", displayName = "The Splithoof Shard", npc = "Fallen Hero of the Horde" },
+                { id = 2702, name = "Heroes of Old", displayName = "The Splithoof Shard", npc = "Fallen Hero of the Horde", afterQuest = 2681 },
                 { id = 2701, name = "Heroes of Old", displayName = "Corporal Thund", npc = "Corporal Thund Splithoof" },
                 { id = 2721, name = "Kirith", npc = "Fallen Hero of the Horde" },
                 { id = 2743, name = "The Cover of Darkness", npc = "Spirit of Kirith" },
@@ -116,7 +116,7 @@ SM.FallenHeroData = {
             summary = "The Fallen Hero of the Horde has a name for you, and it's a long way off: Loramus Thalipedes, a demon hunter who lives by the Bay of Storms in Azshara. Loramus has a story of his own.",
             recap = "The demon hunter was Loramus Thalipedes, who lives on the coast of Azshara by the Bay of Storms. Loramus told me his story, then worked a spell of enlightenment while I stood there waiting, and when it was done I understood the problem. Razelikh is warded, and getting through that ward takes the beast's name.\n\nThe name came by way of a temple down by the water, whose lord wanted Hetaera dead first and the heads brought as proof. All three of them. Bloodied, beaten and bruised, which tells you how that fight went.\n\nLast came twenty chunks of Azsharite, hidden all over southern Azshara, and a felhound to sniff them out. Best partner I had that year. Never said a word.",
             quests = {
-                { id = 2744, name = "The Demon Hunter", npc = "Fallen Hero of the Horde" },
+                { id = 2744, name = "The Demon Hunter", npc = "Fallen Hero of the Horde", afterQuest = 2743 },
                 { id = 3141, name = "Loramus", npc = "Loramus Thalipedes" },
                 { id = 3508, name = "Breaking the Ward", npc = "Loramus Thalipedes" },
                 { id = 3509, name = "The Name of the Beast", displayName = "Lord Arkkoroc", npc = "Loramus Thalipedes" },
@@ -130,7 +130,7 @@ SM.FallenHeroData = {
             summary = "Loramus Thalipedes has packed your Azsharite into a shipment for Galvan the Ancient, in northern Stranglethorn Vale. It's most of the world away from Azshara, and Loramus has very particular plans for what's inside.",
             recap = "The demon hunter packed the Azsharite into a shipment and sent me off with it to Galvan the Ancient, in northern Stranglethorn. That's one end of the world to the other, near enough, hauling a crate of crystal somebody had very particular plans for.\n\nGalvan is called the Ancient for a reason, and nobody hurries Galvan. I stood by while the forge did its work, and what came out of the fire was Felbane, made for the one job ordinary steel can't do. Razelikh's lieutenants can't be killed by anything else.\n\nThen I carried it all the way back to the Blasted Lands, to the Fallen Hero on his road. I'd like to think it was the first good news he'd had since he died.",
             quests = {
-                { id = 3621, name = "The Formation of Felbane", npc = "Loramus Thalipedes" },
+                { id = 3621, name = "The Formation of Felbane", npc = "Loramus Thalipedes", afterQuest = 3602 },
                 { id = 3625, name = "Enchanted Azsharite Fel Weaponry", npc = "Galvan the Ancient" },
                 { id = 3626, name = "Return to the Blasted Lands", npc = "Galvan the Ancient" },
             },
@@ -140,7 +140,7 @@ SM.FallenHeroData = {
             summary = "The Fallen Hero of the Horde has a use for Felbane. Razelikh the Defiler keeps three lieutenants in the Blasted Lands, each wearing a piece of a shattered amulet, and ordinary steel won't finish any of them.",
             recap = "Razelikh kept three lieutenants, and each of them wore a piece of a shattered amulet. None of them could die until Felbane had weakened them, and the weapons only had so much in them. Use them wisely, the Fallen Hero said. I did. Mostly.\n\nThree pieces made one, and with that I went up the Rise of the Defiler to see the demon himself. The Fallen Hero had a name for him by then. Rakh'likh.\n\nI came back with the demon's severed horn, and the Ward of the Defiler with it, so the Fallen Hero could destroy that ward before it fell into the wrong hands. He didn't get his soldiers back. He got the horn.",
             quests = {
-                { id = 3627, name = "Uniting the Shattered Amulet", npc = "Fallen Hero of the Horde" },
+                { id = 3627, name = "Uniting the Shattered Amulet", npc = "Fallen Hero of the Horde", afterQuest = 3626 },
                 { id = 3628, name = "You Are Rakh'likh, Demon", npc = "Fallen Hero of the Horde" },
             },
         },

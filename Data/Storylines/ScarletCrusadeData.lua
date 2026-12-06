@@ -223,7 +223,7 @@ SM.ScarletCrusadeData = {
             recapHorde = "When Varimathras asks you for something, you say yes, and you say it quickly. What the dreadlord wanted was the Scarlet Monastery's leadership dead, all four of them, kennel to altar.\n\nThe one I remember is the Cathedral. We put down the Scarlet Commander, and High Inquisitor Whitemane came in behind him and stood him right back up, which I thought was poor sportsmanship. So we knocked them both down together, and this time nobody got up. Herod, back in the Armory, had told us he'd been waiting for a real challenge. I hope we lived up to it.\n\nBack in the Royal Quarter I made my report. Varimathras looked pleased, which is the most worrying thing a dreadlord can do.",
             quests = {
                 { id = 1048, name = "Into The Scarlet Monastery", npc = "Varimathras", faction = "Horde" },
-                { id = 1053, name = "In the Name of the Light", npc = "Raleigh the Devout", faction = "Alliance" },
+                { id = 1053, name = "In the Name of the Light", npc = "Raleigh the Devout", faction = "Alliance", afterQuest = 1052 },
             },
         },
         {

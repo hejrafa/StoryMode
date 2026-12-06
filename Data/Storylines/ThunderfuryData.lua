@@ -72,7 +72,7 @@ SM.ThunderfuryData = {
             summary = "Highlord Demitrian, in his ruined camp in Silithus, knows how to free the Windseeker from his prison. It takes both halves of the Bindings, ten bars of elementium, and the Essence of the Firelord, which only Ragnaros can give up.",
             recap = "Demitrian's list was short. Both halves of the Bindings. Ten bars of elementium to fortify his vessel. And the Essence of the Firelord, which you only get by destroying Ragnaros' body at the bottom of Molten Core.\n\nThe second half of the Bindings took its own sweet time, same as the first. Ragnaros took some persuading. The elementium took everything else. Every bar wants ten bars of arcanite and a fiery core besides, so a hundred bars of arcanite went into a sword I hadn't even seen yet. I stopped counting the gold. The banker didn't.\n\nWhen I finally laid it all out, Demitrian didn't thank me. He called on his Master to rise and break his bonds, and told me to behold him who is older than existence.\n\nSo I beheld. He was free, and he was not in a grateful mood.",
             quests = {
-                { id = 7786, name = "Thunderaan the Windseeker", npc = "Highlord Demitrian", class = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE" }, instance = "raid" },
+                { id = 7786, name = "Thunderaan the Windseeker", npc = "Highlord Demitrian", class = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE" }, afterQuest = 7785, instance = "raid" },
             },
         },
         {
@@ -80,7 +80,7 @@ SM.ThunderfuryData = {
             summary = "The Dormant Wind Kissed Blade is in your hands, and it sleeps. Highlord Demitrian, at the Ravaged Twilight Camp in Silithus, has the craft to wake it. Go and ask him. Firmly.",
             recap = "For someone who'd spent ages in a prison that had been riding around in my bags, Prince Thunderaan came out swinging. It took forty of us to put him down. When he went, he left a sword behind, dormant, with the wind still moving in it.\n\nDemitrian was a different man by then. He cowered. He begged me to spare him and hand over the blade, and he'd wake it with the very materials I'd brought for his Master's return. Then I could leave him to reshape his pathetic life. His words. I didn't argue with any of them.\n\nSo he made it. Thunderfury, Blessed Blade of the Windseeker. It takes longer to say than to swing, and far longer to get than either.\n\nNow and then someone in a tavern asks, did someone say Thunderfury? Someone did. It was me.",
             quests = {
-                { id = 7787, name = "Rise, Thunderfury!", npc = "Prince Thunderaan", class = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE" } },
+                { id = 7787, name = "Rise, Thunderfury!", npc = "Prince Thunderaan", class = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE" }, afterQuest = 7786 },
             },
         },
     },

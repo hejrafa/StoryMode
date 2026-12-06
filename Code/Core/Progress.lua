@@ -566,22 +566,38 @@ function SM.GetQuestLockReason(data, ch, questIndex)
     end
 
     local currentQuest = ch.quests and questIndex and ch.quests[questIndex] or nil
-    -- A quest that needs particular quests in the chapter first (afterQuest:
-    -- an ID, or a list of them) waits for each one that's for the player,
-    -- optional or not: the game won't offer it before. A list covers a quest
-    -- that needs each side's version of a step, or several steps.
+    -- A quest that needs particular quests first (afterQuest: an ID, or a list
+    -- of them) waits for each one that's for the player, optional or not: the
+    -- game won't offer it before. A list covers a quest that needs each side's
+    -- or class's version of a step, or several steps. The quest is looked for
+    -- in the chapter, then in the story's other chapters: a chapter that
+    -- carries on another's chain starts with a quest the game only offers
+    -- once that chain's last step is done (The Eastern Kingdoms, after What
+    -- Is Going On?), so its card says so instead of offering Track Quest.
     local after = currentQuest and currentQuest.afterQuest
-    if after and ch.quests then
-        for _, afterID in ipairs(type(after) == "table" and after or { after }) do
-            for i, q in ipairs(ch.quests) do
+    if after then
+        local function Find(quests, afterID)
+            for i, q in ipairs(quests or {}) do
                 -- On Forever a quest may carry Forever's ID, with the data's in classicId.
                 if q ~= currentQuest and (q.id == afterID or q.classicId == afterID)
                     and SM.IsQuestForPlayer(q) and not SM.ShouldHideQuest(q) then
-                    if not SM.IsQuestEffectivelyComplete(i, ch.quests) then
-                        return string.format(L["Lock Complete Previous Quest Format"], QuestLink(q))
-                    end
-                    break
+                    return q, i
                 end
+            end
+        end
+        for _, afterID in ipairs(type(after) == "table" and after or { after }) do
+            local q, i = Find(ch.quests, afterID)
+            local quests = ch.quests
+            if not q then
+                for _, other in ipairs(SM.GetAllChapters(data)) do
+                    if other ~= ch then
+                        q, i = Find(other.quests, afterID)
+                        if q then quests = other.quests; break end
+                    end
+                end
+            end
+            if q and not SM.IsQuestEffectivelyComplete(i, quests) then
+                return string.format(L["Lock Complete Previous Quest Format"], QuestLink(q))
             end
         end
     end

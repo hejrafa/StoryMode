@@ -138,9 +138,9 @@ SM.ClassicBlacksmithingData = {
             summary = "Galvan has sent you to Gadgetzan, in Tanaris, to meet Trenton Lighthammer, the old smith's finest pupil. Trenton can teach you about ornate mithril, and has a blacksmithing championship to get ready for.",
             recap = "Trenton Lighthammer is known in Gadgetzan as the Mithril Kid. Galvan had taught each of us half of the ornate mithril set and left us to find each other, and Trenton saw the plan straight away. So we traded, piece for piece, until we both knew all of it.\n\nThe boots meant the most to Trenton. At last year's All-Valley Blacksmithing Championship, a rival from the Venture Co. Foundry swept his leg, and ornate mithril boots kept him going to the win. This year he wanted the pants too. When we were done, Trenton declared me unsweepable.\n\nAfter that I stood and watched Trenton work. Then I was handed an insignia very like the one I'd given McGavan, and named a blacksmith of the Mithril Order. Galvan had the last word, and a signet worth far more than what I'd given up.",
             quests = {
-                { id = 2771, name = "A Good Head On Your Shoulders", npc = "Trenton Lighthammer" },
-                { id = 2772, name = "The World At Your Feet", npc = "Trenton Lighthammer", parallel = true },
-                { id = 2773, name = "The Mithril Kid", npc = "Trenton Lighthammer", parallel = true },
+                { id = 2771, name = "A Good Head On Your Shoulders", npc = "Trenton Lighthammer", afterQuest = 2764 },
+                { id = 2772, name = "The World At Your Feet", npc = "Trenton Lighthammer", parallel = true, afterQuest = 2764 },
+                { id = 2773, name = "The Mithril Kid", npc = "Trenton Lighthammer", parallel = true, afterQuest = 2764 },
                 { id = 3321, name = "Did You Lose This?", npc = "Trenton Lighthammer" },
                 { id = 2765, name = "Expert Blacksmith!", npc = "Galvan the Ancient" },
             },

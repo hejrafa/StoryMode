@@ -63,7 +63,7 @@ SM.KingsTributeData = {
             summary = "Sara Balloo's plea is in King Magni's hands now, up on the High Seat in Ironforge. The king has read it and made up his mind. It involves the Grand Mason, and it involves you.",
             recap = "Kings get a lot of letters. Magni read Sara's and decided Sully Balloo would have a memorial, and that the Grand Mason would build it.\n\nThe Grand Mason took one look at the commission and decided only the best stone would do: Alterac Granite, five pieces of it. Long way to go for rocks. Very good rocks, I'm told. I carried every one of them back to Ironforge and felt each of them in my shoulders the next morning.\n\nThen I reported back to the king, and Sully got his memorial. Kings hand out a lot of things, titles and medals and land. A stone for one soldier nobody else was out looking for isn't the grandest of them. I liked it best.",
             quests = {
-                { id = 686, name = "A King's Tribute", displayName = "Magni's Commission", npc = "King Magni Bronzebeard" },
+                { id = 686, name = "A King's Tribute", displayName = "Magni's Commission", npc = "King Magni Bronzebeard", afterQuest = 683 },
                 { id = 689, name = "A King's Tribute", displayName = "Alterac Granite", npc = "Grand Mason Marblesten" },
                 { id = 700, name = "A King's Tribute", displayName = "The Memorial", npc = "Grand Mason Marblesten" },
             },

@@ -77,7 +77,7 @@ SM.MissingCourierData = {
             summary = "All the wreck gave up was a knife, and Ginro Hearthkindle thinks it can still tell you something. Take it to Quintis Jonespyre, up in Feathermoon's treehouse, who can read where a thing has been.",
             recap = "Ginro's next idea was a new one on me. Take the knife to Quintis Jonespyre, who can hold a thing and read where it's been.\n\nSo Quintis held the knife and told me what it remembered. Raschal, hauling two big leather backpacks inland. Raschal, fretting about Woodpaw gnolls the whole way. And Raschal, not noticing the water elementals forming up behind him.\n\nThat last part was not encouraging.\n\nHandy trick, psychometry. I'd hate to have it at a dinner party, though. Imagine picking up somebody's fork. Still, it beat a week of turning over rocks, and now we knew where to look: inland, toward the gnolls, after a courier who'd had a worse day than anyone had guessed.",
             quests = {
-                { id = 4129, name = "The Knife Revealed", npc = "Ginro Hearthkindle" },
+                { id = 4129, name = "The Knife Revealed", npc = "Ginro Hearthkindle", afterQuest = 4127 },
                 { id = 4130, name = "Psychometric Reading", npc = "Quintis Jonespyre" },
             },
         },
@@ -86,7 +86,7 @@ SM.MissingCourierData = {
             summary = "The knife points inland, to the Woodpaw gnolls of southern Feralas. Ginro Hearthkindle wants their camps searched for Raschal's belongings, or for Raschal. Gnolls are not known for returning lost property.",
             recap = "The Woodpaw camps are about what you'd expect. Gnolls, bones, a smell you take home with you. I went through them looking for anything of Raschal's and found both his packs, pinned to a tree like a trophy, Feathermoon insignia and all.\n\nThe other thing in the packs was a note, and the note changed the whole picture. Raschal had seen strange insect creatures south of the gnoll camps, and gone to have a look.\n\nNot lost, then. Not dragged off by gnolls, either. Our courier had gone looking for trouble on purpose. I liked him already.",
             quests = {
-                { id = 4131, name = "The Woodpaw Gnolls", npc = "Ginro Hearthkindle" },
+                { id = 4131, name = "The Woodpaw Gnolls", npc = "Ginro Hearthkindle", afterQuest = 4130 },
                 { id = 4281, name = "Thalanaar Delivery", npc = "Undelivered Parcel", optional = true, recapAfter = 1, recap = "Inside was a parcel he'd never delivered, meant for Falfindel Waywarder in Thalanaar. I took it there myself. A courier's job ought to get finished, even if the courier can't finish it." },
             },
         },
@@ -95,7 +95,7 @@ SM.MissingCourierData = {
             summary = "Raschal's note points south of the Woodpaw camps, to a place called the Writhing Deep. Whatever he went to look at down there, he hasn't come back from it. Go and find him, or what's left of him.",
             recap = "South of the gnolls there's a hole in the ground called the Writhing Deep, and it's full of Zukk'ash. Insects, big ones, all legs and mandibles. Somewhere in there was Raschal, or what was left of him.\n\nWhat was left of him turned out to be all of him, sealed up in a pod. I got him out, and he had a report to make.\n\nBack at Feathermoon, Shandris Feathermoon read that report and sent me straight to Darnassus with it, where somebody finally put a name to what was under Feralas.\n\nSilithid.\n\nI went out looking for one lost courier and came back with a warning for all of Kalimdor. Not bad for a knife in the mud.",
             quests = {
-                { id = 4135, name = "The Writhing Deep", npc = "Large Leather Backpacks" },
+                { id = 4135, name = "The Writhing Deep", npc = "Large Leather Backpacks", afterQuest = 4131 },
                 { id = 4265, name = "Freed from the Hive", npc = "Zukk'ash Pod" },
                 { id = 4266, name = "A Hero's Welcome", npc = "Ginro Hearthkindle" },
                 { id = 4267, name = "Rise of the Silithid", npc = "Shandris Feathermoon" },

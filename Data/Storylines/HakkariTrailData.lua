@@ -116,7 +116,7 @@ SM.HakkariTrailData = {
             summary = "Whatever the screecher spirits told Yeh'kinya, it had to do with an old troll prophecy written on tablets. The first two Mosh'aru tablets are in Zul'Farrak, among the sand trolls, and Yeh'kinya would very much like to read them.",
             recap = "The prophecy, it turned out, was written on tablets, and the tablets were in Zul'Farrak. Where else. Sand, heat, sand trolls, more sand. I brought two of them back and Yeh'kinya read them like a letter from home.\n\nThe tablets spoke of an ancient egg from the days of the old troll empires, and that egg sat in a cave at the top of Jintha'Alor, with every Vilebranch in the Hinterlands between me and it. I went up. I came down with the egg. The Vilebranch had a lot to say about that, most of it at the tops of their voices.\n\nYeh'kinya held it like a newborn. I've seen parents with less care.",
             quests = {
-                { id = 3527, name = "The Prophecy of Mosh'aru", npc = "Yeh'kinya" },
+                { id = 3527, name = "The Prophecy of Mosh'aru", npc = "Yeh'kinya", afterQuest = 3520 },
                 { id = 4787, name = "The Ancient Egg", npc = "Yeh'kinya" },
                 { id = 2861, name = "Tabetha's Task", npc = "Ursyn Ghull", optional = true, breadcrumbFor = 2846 },
                 { id = 2846, name = "Tiara of the Deep", npc = "Tabetha", optional = true, recap = "Tabetha keeps a farm out in the Dustwallow muck, and while she was away somebody raided it and made off with her Tiara of the Deep. It turned up on Hydromancer Velratha, a sand troll in Zul'Farrak. I brought it home, and Tabetha apologized for having been so sharp with me, which almost never happens." },
@@ -155,7 +155,7 @@ SM.HakkariTrailData = {
             summary = "Yeh'kinya has the ancient egg from Jintha'Alor and now wants it filled with the essence of Hakkar. That means the very bottom of the sunken Temple of Atal'Hakkar, in the Swamp of Sorrows. Don't go alone.",
             recap = "Then Yeh'kinya told me what the egg was for. It was a vessel, and he wanted it filled. With Hakkar.\n\nSo down into the Temple of Atal'Hakkar I went, the sunken one in the Swamp of Sorrows, and not alone, because that place doesn't take visitors one at a time. At the very bottom, in the Sanctum of the Fallen God, the Avatar of Hakkar rose up to meet us. Big. Winged. Furious. We put it down, I used the egg, and the egg drank in the essence of a god like dry ground takes rain.\n\nI carried it back to Tanaris in my pack, between my bedroll and my supper, and felt it the whole way.\n\nLooking back, that was the moment to start asking questions. I didn't. It was a very nice egg.",
             quests = {
-                { id = 3528, name = "The God Hakkar", npc = "Yeh'kinya" },
+                { id = 3528, name = "The God Hakkar", npc = "Yeh'kinya", afterQuest = 4787 },
                 { id = 3380, name = "The Sunken Temple", npc = "Witch Doctor Uzer'i", faction = "Horde", optional = true },
                 { id = 3445, name = "The Sunken Temple", npc = "Angelas Moonbreeze", faction = "Alliance", optional = true },
                 { id = 3444, name = "The Stone Circle", npc = "Marvon Rivetseeker", optional = true, recap = "Marvon Rivetseeker had left something called the Stone Circle in a workshop in Ratchet and wanted it fetched. I fetched it, and Marvon had plans for it." },
@@ -184,7 +184,7 @@ SM.HakkariTrailData = {
             summary = "Prospector Ironboot at Steamwheedle Port has a question about the Mosh'aru tablets: how many do you think there are? Two more lie in Zul'Mashar, in the Eastern Plaguelands, and the prospector would like them brought back.",
             recap = "Back in Steamwheedle Port, Prospector Ironboot stopped me with a question. Did I know there were six Mosh'aru tablets? Not two. Six. Yeh'kinya had somehow forgotten to mention the other four.\n\nTwo of them were in Zul'Mashar, out in the Eastern Plaguelands, which is a fine place to visit if you enjoy being chewed on. The last two were in Lower Blackrock Spire, which is worse. I fetched all four, and Ironboot read the whole set.\n\nRead whole, the prophecy said something else entirely. Two tablets sounded like a way to keep Hakkar out of the world. Six sounded like a way to let him back in.\n\nI thought about that egg, and every mile I'd carried it. I'd been a great help to somebody. I just hadn't asked who.",
             quests = {
-                { id = 5065, name = "The Lost Tablets of Mosh'aru", npc = "Prospector Ironboot" },
+                { id = 5065, name = "The Lost Tablets of Mosh'aru", npc = "Prospector Ironboot", afterQuest = 3528 },
                 { id = 4788, name = "The Final Tablets", npc = "Prospector Ironboot" },
             },
         },
@@ -196,7 +196,7 @@ SM.HakkariTrailData = {
             summary = "Prospector Ironboot has read all six Mosh'aru tablets and thinks it's time you and Yeh'kinya had a talk. Yeh'kinya is still at Steamwheedle Port, just down the way. The walk is the easy part.",
             recap = "The prospector reckoned I ought to go and have a word with Yeh'kinya. The prospector was right.\n\nI won't give you the whole conversation. The short of it was that Hakkar the Soulflayer was coming back into the world through Zul'Gurub, and the trolls who meant to meet him there were the Zandalar. Somebody had to carry word to their man Molthor, out on Yojamba Isle off the coast of Stranglethorn. That was me.\n\nSo a job that started with a bramble and three dead screechers ended with me on a beach full of Zandalar, with Zul'Gurub the obvious next stop.\n\nThat one's a story for another night. Buy the next round and I might tell it.",
             quests = {
-                { id = 8181, name = "Confront Yeh'kinya", npc = "Prospector Ironboot" },
+                { id = 8181, name = "Confront Yeh'kinya", npc = "Prospector Ironboot", afterQuest = 4788 },
                 { id = 8182, name = "The Hand of Rastakhan", npc = "Prospector Ironboot" },
             },
         },

@@ -148,7 +148,7 @@ SM.OnyxiaData = {
             summary = "Ragged John's tale ended with Marshal Windsor dragged off to a prison. Marshal Maxwell at Morgan's Vigil wants to know what became of him, and the trail leads into Blackrock Depths, under Blackrock Mountain.",
             recap = "Ragged John's tale ended in a Dark Iron prison, so down into Blackrock Depths I went, and there was Marshal Windsor in a cell, finished. They'd taken his proof, and with it whatever had been holding him up. He sent me back to give Maxwell the bad news.\n\nHe'd have stayed finished, too, if a crumpled note hadn't turned up in the Depths. One look at it and the marshal was back. His papers were with a golem lord and a general down there, and neither of them wanted to give anything back. I didn't take it personally.\n\nOnce Windsor had his papers, he wanted his gear and his friends out of their cells, in that order. Blackrock Depths had opinions about that. We got both anyway.",
             quests = {
-                { id = 4241, name = "Marshal Windsor", npc = "Marshal Maxwell" },
+                { id = 4241, name = "Marshal Windsor", npc = "Marshal Maxwell", afterQuest = 4224 },
                 { id = 4242, name = "Abandoned Hope", npc = "Marshal Windsor" },
                 { id = 4264, name = "A Crumpled Up Note", npc = "A Crumpled Up Note" },
                 { id = 4282, name = "A Shred of Hope", npc = "Marshal Windsor" },
@@ -161,7 +161,7 @@ SM.OnyxiaData = {
             summary = "Marshal Maxwell at Morgan's Vigil has word from Marshal Windsor: he's bound for Stormwind and wants you there when he arrives. Go to the city gates and find Squire Rowe, who will let Windsor know you've come.",
             recap = "A squire at the gates of Stormwind had one job that day: let Marshal Windsor know I'd come. Then Windsor arrived, and we walked into the city together, and I kept him alive all the way up to the keep. That took some doing.\n\nIn the throne room he faced Lady Katrana Prestor, the most trusted voice at court, and called her by her real name. Onyxia. The whole court got a good look at what had been whispering in the Highlord's ear all this time.\n\nShe killed him for it, right there. But the secret was out, and there's no spell in the world that puts that back.\n\nI never got to buy him a drink. So this one's his.",
             quests = {
-                { id = 6402, name = "Stormwind Rendezvous", npc = "Marshal Maxwell", attunement = true },
+                { id = 6402, name = "Stormwind Rendezvous", npc = "Marshal Maxwell", attunement = true, afterQuest = 4322 },
                 { id = 6403, altIds = { 99435 }, name = "The Great Masquerade", npc = "Reginald Windsor", attunement = true },
             },
         },
@@ -171,7 +171,7 @@ SM.OnyxiaData = {
             summary = "Highlord Bolvar Fordragon in Stormwind Keep hands you a fragment of the Dragon's Eye. Someone out there can restore its power. That is the whole of what anyone knows about them, so the search may take a while.",
             recap = "Afterward the Highlord handed me a fragment of something called the Dragon's Eye and told me to find someone who could restore its power. Who? Nobody knew. Where? Nobody knew that either. All anyone could say for certain was that such a someone existed. I've had better directions from drunks.\n\nThe someone turned out to be Haleh, up at Mazthoril in Winterspring, and Haleh's price for the Drakefire Amulet was the blood of the black dragonflight's champion. General Drakkisath, on his throne at the top of Blackrock Spire.\n\nI went up with friends. Drakkisath had a great many guards and a bad temper, and by the end a lot less blood. Haleh made the amulet. Onyxia keeps a lair down in Dustwallow Marsh, and now I can let myself in.",
             quests = {
-                { id = 6501, name = "The Dragon's Eye", npc = "Highlord Bolvar Fordragon", attunement = true },
+                { id = 6501, name = "The Dragon's Eye", npc = "Highlord Bolvar Fordragon", attunement = true, afterQuest = 6403 },
                 { id = 6502, name = "Drakefire Amulet", npc = "Haleh" },
                 { id = 5001, name = "Bijou's Belongings", npc = "Bijou", optional = true },
                 { id = 5002, name = "Message to Maxwell", npc = "Bijou", optional = true, afterQuest = 5001 },
@@ -222,7 +222,7 @@ SM.OnyxiaData = {
             summary = "Thrall, in Grommash Hold, wants you to find Rexxar, the Champion of the Horde. Rexxar walks the paths of Desolace somewhere between Stonetalon and Feralas and doesn't wait for visitors. Expect to walk.",
             recap = "Finding Rexxar is a job in itself. He walks the roads of Desolace somewhere between Stonetalon and Feralas, which is a great deal of road. I walked most of it before I caught him walking the rest.\n\nHe sent me with his testament to Myranda the Hag in the Western Plaguelands. Myranda deals in deception, and deception has ingredients. This batch needed twenty eyes off the black dragonspawn in Blackrock Spire. I didn't ask why eyes. Myranda didn't say.\n\nWhat came back was an amulet. Wear it into Emberstrife's den in Dustwallow Marsh, and a black dragon looks at you and sees family. I stood there in somebody else's scales making polite conversation with a dragon. Still one of my better performances.",
             quests = {
-                { id = 6567, name = "The Champion of the Horde", npc = "Thrall" },
+                { id = 6567, name = "The Champion of the Horde", npc = "Thrall", afterQuest = 6566 },
                 { id = 6568, name = "The Testament of Rexxar", displayName = "Mistress of Deception", npc = "Rexxar" },
                 { id = 6569, name = "Oculus Illusions", npc = "Myranda the Hag" },
                 { id = 6570, name = "Emberstrife", npc = "Myranda the Hag" },
@@ -234,7 +234,7 @@ SM.OnyxiaData = {
             summary = "Emberstrife, in a den deep in the Wyrmbog of Dustwallow Marsh, won't take you on faith. The test is skulls: one from a champion of each of the blue, green, bronze and red dragonflights.",
             recap = "Emberstrife wanted proof, and dragons keep their proof in skulls. Four of them, one from the champion of each of the other flights: blue up in Winterspring, green in the Swamp of Sorrows, red on the road to Grim Batol, and bronze guarding the Caverns of Time. That's a lot of map for one shopping list, and not one of them went down easy.\n\nI hauled the lot back to the Wyrmbog, still wearing my borrowed face, and came away with a dull old amulet and one large problem. The next step was inside Blackrock Spire, and the disguise wouldn't hold up in there.\n\nThe charade was over. So I went to find Rexxar again, which, as you'll remember, takes a while.",
             quests = {
-                { id = 6582, name = "The Test of Skulls, Scryer", npc = "Emberstrife", attunement = true },
+                { id = 6582, name = "The Test of Skulls, Scryer", npc = "Emberstrife", attunement = true, afterQuest = 6570 },
                 { id = 6583, name = "The Test of Skulls, Somnus", npc = "Emberstrife", attunement = true },
                 { id = 6584, name = "The Test of Skulls, Chronalis", npc = "Emberstrife", attunement = true },
                 { id = 6585, name = "The Test of Skulls, Axtroz", npc = "Emberstrife", attunement = true },
@@ -247,7 +247,7 @@ SM.OnyxiaData = {
             summary = "Rexxar, back on the roads of Desolace, knows what the amulet still lacks: the blood of General Drakkisath, champion of the black dragonflight. The general keeps his throne at the top of Blackrock Spire, and a great many guards around it.",
             recap = "Rexxar took one look at the dull amulet and knew what it needed: blood. General Drakkisath's, to be exact, champion of the black dragonflight, who keeps his throne at the very top of Blackrock Spire.\n\nNo disguise this time. We went up the hard way, through everything the Spire had, and into the throne room behind the Halls of Ascension. Drakkisath did not want to part with any of his blood. By the end he'd parted with all of it.\n\nRexxar did the rest and handed me the Drakefire Amulet. Four skulls, twenty eyes, one borrowed face and a dead general went into that thing. If Onyxia ever wonders who's knocking, it's me.",
             quests = {
-                { id = 6602, name = "Blood of the Black Dragon Champion", npc = "Rexxar" },
+                { id = 6602, name = "Blood of the Black Dragon Champion", npc = "Rexxar", afterQuest = 6601 },
                 { id = 7761, name = "Blackhand's Command", startItem = 18987, location = "Blackrock Mountain, near Blackrock Spire", optional = true, recap = "On the way up to the Spire, a quartermaster was carrying a letter from Rend Blackhand, mostly insults, saying only those with the Mark of Drakkisath could use the Orb of Command into Blackwing Lair, and the general guards the brand himself. With the general past guarding anything, I pressed my hand to the smoldering brand. I didn't flinch, much." },
                 { id = 4981, name = "Operative Bijou", npc = "Lexlort", optional = true },
                 { id = 4982, name = "Bijou's Belongings", npc = "Bijou", optional = true, afterQuest = 4981 },

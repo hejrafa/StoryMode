@@ -140,7 +140,7 @@ SM.ScholomanceData = {
             summary = "Magistrate Marduke, another of Caer Darrow's ghosts, wants the lich Ras Frostwhisper destroyed, and has some advice: before you fight a lich, find out who it used to be. That trail starts in the ruins of Stromgarde.",
             recap = "Ras Frostwhisper haunts Scholomance, and Ras is a lich. Magistrate Marduke, another of Caer Darrow's ghosts, had a theory about liches. You don't kill one. You remind it that it used to be a man, and then you kill the man.\n\nSo I went looking for the man. In the ruins of Stromgarde I found his Keepsake of Remembrance. Leonid Barthalomew at Light's Hope knew what to do with it, and what to do was carry it into Stratholme and set it on the unholy ground called Menethil's Gift. I won't describe that place. You've either been or you're lucky.\n\nBack in Scholomance, I held the Soulbound Keepsake up to the lich, and for one moment Ras Frostwhisper was a mortal again.\n\nIt was a short moment. Marduke got the head.",
             quests = {
-                { id = 5461, name = "The Human, Ras Frostwhisper", npc = "Magistrate Marduke" },
+                { id = 5461, name = "The Human, Ras Frostwhisper", npc = "Magistrate Marduke", afterQuest = 5384 },
                 { id = 5462, name = "The Dying, Ras Frostwhisper", npc = "Magistrate Marduke" },
                 { id = 5463, name = "Menethil's Gift", npc = "Leonid Barthalomew the Revered" },
                 { id = 5464, name = "Menethil's Gift", npc = "Menethil's Gift", mapID = 23, x = 0.3076, y = 0.1621, location = "Stratholme" },  -- inside the instance; the pin is its gate
