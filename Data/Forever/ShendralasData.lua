@@ -131,14 +131,15 @@ SM.ForeverShendralasData = {
             requiredLevel = 35,
             summary = "Mithera, at the temple in Shen'dralas, once kept a garden nearby and left treants to guard the flowers. Now Mithera wonders what became of them. Go and look in on the Forlorn Gardens. The name isn't encouraging.",
             recap = "Mithera's garden had gone wild and mean, and the necklace that woke its treants was missing from its shrine. Her old friend Woodwyrd was still there, dead and still feeling the flames. I put Woodwyrd out with a vial of water from the depths of Maraudon, which is not a sentence I ever expected to say.\n\nThe thieves were quilboar. Kog'thug the Brave owned up to it, which was brave, I suppose, but the necklace was with Kog'thug's mate now, and the two of them weren't speaking. Peace took a bouquet from the very garden they'd robbed and the blood of Agamaggan from Razorfen Downs. Not Razorfen Kraul. Kog'thug made very sure I knew the difference.\n\nThe necklace went home with its magic spent. Still from her daughter, though.",
-            -- Agamaggan's Blood takes place in Razorfen Downs, but the game tags
-            -- it only Elite, so the story marks it (instance =).
+            -- Agamaggan's Blood names Razorfen Downs, but its blood is found
+            -- outside the dungeon, so its card names none
+            -- (forever-quest-instances.mjs leaves it out).
             quests = {
                 { id = 93341, name = "Forlorn Gardens", npc = "Mithera", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93594, name = "Word of the Woods", npc = "Mithera", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93404, name = "Rot and Regret", npc = "Woodwyrd", location = "the Forlorn Gardens, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93601, name = "Passing the Blame", npc = "Woodwyrd", location = "the Forlorn Gardens, Shen'dralas", gameVersions = { forever = true } },
-                { id = 93604, name = "Agamaggan's Blood", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", instance = "dungeon", gameVersions = { forever = true } },
+                { id = 93604, name = "Agamaggan's Blood", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
                 { id = 93606, name = "Not on Squealing Terms", npc = "Kog'thug the Brave", location = "Bristleback Retreat, Shen'dralas", gameVersions = { forever = true } },
                 -- Begun by the Forlorn Necklace (item 260247, Wowhead Forever),
                 -- which the card shows in place of a giver.

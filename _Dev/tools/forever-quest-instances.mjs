@@ -149,6 +149,13 @@ const fromObjective = (id) => {
   return first;
 };
 
+// Quests done outside the dungeon their objective names, each checked in the
+// game: Agamaggan's Blood's Virulent Blood is outside Razorfen Downs. They get
+// no dungeon, but count as a place of their own, so their chapter isn't one
+// dungeon's and its other quests don't take Maraudon.
+const OUTSIDE = new Set([93604]);
+const OUTDOORS = "outdoors";
+
 const result = new Map();   // quest ID -> area ID
 const how = { sort: 0, objective: 0, chapter: 0 };
 for (const chapter of chapters) {
@@ -156,7 +163,7 @@ for (const chapter of chapters) {
   for (const ids of chapter.ids) {
     for (const id of ids) {
       const filed = sorts.has(id) ? resolveSort(sorts.get(id)) : null;
-      const area = filed || fromObjective(id);
+      const area = OUTSIDE.has(id) ? OUTDOORS : filed || fromObjective(id);
       if (area) { found.set(ids[0], area); how[filed ? "sort" : "objective"]++; break; }
     }
   }
@@ -229,6 +236,7 @@ const BY_HAND = new Map([
 ]);
 const storyIDs = new Set(chapters.flatMap((c) => c.ids.flat()));
 for (const [id, area] of BY_HAND) if (storyIDs.has(id)) result.set(id, area);
+for (const [id, area] of result) if (area === OUTDOORS) result.delete(id);
 for (const [id, area] of result) result.set(id, canon(area));
 const lines = [...result].sort((a, b) => a[0] - b[0]).map(([id, area]) => `    [${id}] = ${area},  -- ${nameOf(area)}`);
 const out = [

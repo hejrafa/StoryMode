@@ -375,7 +375,6 @@ SM.ForeverQuestInstances = {
     [92753] = 1581,  -- The Deadmines
     [92819] = 1581,  -- The Deadmines
     [93404] = 2100,  -- Maraudon
-    [93604] = 722,  -- Razorfen Downs
     [93680] = 16544,  -- City of Dalaran
     [94789] = 491,  -- Razorfen Kraul
     [94907] = 16842,  -- Krol'dok Stronghold
