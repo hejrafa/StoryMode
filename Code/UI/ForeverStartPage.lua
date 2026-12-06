@@ -174,12 +174,6 @@ local SETTINGS = {
         explain = QuestModeExplanation,
     },
     {
-        label = "Setting Available Quests Only", kind = "check", indent = 1,
-        get = function() return SM.GetAvailableQuestsOnly() end,
-        set = function(value) SM.SetAvailableQuestsOnly(value) end,
-        explain = function() return L["Setting Available Quests Only Text"] end,
-    },
-    {
         label = "Setting Minimap Button", kind = "check",
         available = function() return SM.SetMinimapButtonShown ~= nil end,
         get = function() return not (StoryModeDB and StoryModeDB.minimapButtonHidden) end,

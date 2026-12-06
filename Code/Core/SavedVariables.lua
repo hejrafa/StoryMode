@@ -67,6 +67,9 @@ function SM.ApplySavedVariableDefaults()
     end
     -- Voices had an Off choice; Narration turns the recordings off now.
     StoryModeDB.journalRecordedVoicesOff = nil
+    -- Available quests only (hide cards that can't be picked up yet) was a
+    -- setting for a short while.
+    StoryModeDB.availableQuestsOnly = nil
     -- Narration was one switch for the whole reading. Narration (the
     -- recordings) and Text to speech each have their own now: off, it
     -- turns both off.
@@ -120,18 +123,6 @@ end
 
 function SM.IsExplorerMode()
     return SM.GetQuestCardMode() == "explorer"
-end
-
--- Whether a chapter leaves out the cards of quests the player can't pick up
--- yet: each appears once it can be. One choice for the whole account; off
--- until the player turns it on.
-function SM.GetAvailableQuestsOnly()
-    return StoryModeDB and StoryModeDB.availableQuestsOnly == true or false
-end
-
-function SM.SetAvailableQuestsOnly(value)
-    if not StoryModeDB then return end
-    StoryModeDB.availableQuestsOnly = value and true or nil
 end
 
 local function GetCharacterRecord(create)
