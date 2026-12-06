@@ -122,6 +122,18 @@ function SM.IsExplorerMode()
     return SM.GetQuestCardMode() == "explorer"
 end
 
+-- Whether a chapter leaves out the cards of quests the player can't pick up
+-- yet: each appears once it can be. One choice for the whole account; off
+-- until the player turns it on.
+function SM.GetAvailableQuestsOnly()
+    return StoryModeDB and StoryModeDB.availableQuestsOnly == true or false
+end
+
+function SM.SetAvailableQuestsOnly(value)
+    if not StoryModeDB then return end
+    StoryModeDB.availableQuestsOnly = value and true or nil
+end
+
 local function GetCharacterRecord(create)
     if not StoryModeDB then return nil end
     local characterKey = CharacterKey()

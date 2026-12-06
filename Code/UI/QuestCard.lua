@@ -327,6 +327,15 @@ local function GetQuestCardText(questID)
     return text
 end
 
+-- The objective a quest's card shows: its quest text, or for an item step
+-- (quest.item), which has none, the objective the story's data writes. The
+-- story search reads it too, so "pyron" finds Disharmony of Flame.
+function SM.GetQuestCardObjectiveText(quest)
+    if not quest then return nil end
+    return GetQuestCardText(quest.id)
+        or (quest.objective and SM.ApplyGenderTokens(quest.objective)) or nil
+end
+
 -- The game's own tag for a quest done in a dungeon or raid ("Dungeon",
 -- "Raid", in the player's language) and the quest log's icon for it, or nil.
 -- QuestInfo 81 is a dungeon; 62, 88 and 89 are raids.
@@ -800,8 +809,7 @@ local function CreateLegacyQuestCard(parent)
         local objectives = (undiscovered or offerOnly) and {} or GetCardObjectives(self, done)
         -- An item step (quest.item) has no quest text of its own: the story's
         -- data writes its objective.
-        local objectiveText = not (undiscovered or offerOnly) and (GetQuestCardText(quest and quest.id)
-            or (quest and quest.objective and SM.ApplyGenderTokens(quest.objective))) or nil
+        local objectiveText = not (undiscovered or offerOnly) and SM.GetQuestCardObjectiveText(quest) or nil
         local giverText = undiscovered and L["Quest Undiscovered Text"] or GetQuestGiverText(data, quest)
         -- A card opens when its closed face can't show everything: several
         -- objectives, or text cut short at the closed card's lines (measured

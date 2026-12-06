@@ -146,6 +146,18 @@ local function QuestPlaceTextOf(q)
     return text
 end
 
+-- A quest's words with what its card asks of the player as well: the
+-- objective ("Slay Overmaster Pyron"), when the client has the quest's text.
+local objectiveTextCache = setmetatable({}, { __mode = "k" })
+local function QuestObjectiveTextOf(q)
+    local text = objectiveTextCache[q]
+    if text then return text end
+    local objective = SM.GetQuestCardObjectiveText and SM.GetQuestCardObjectiveText(q)
+    text = objective and (QuestPlaceTextOf(q) .. "\n" .. FoldCase(objective)) or QuestPlaceTextOf(q)
+    objectiveTextCache[q] = text
+    return text
+end
+
 local function HasAllWords(text, words)
     for _, word in ipairs(words) do
         if not text:find(word, 1, true) then return false end
@@ -157,15 +169,23 @@ end
 -- word; 2, they do with the dungeon or raid it's done in ("deadmines" finds
 -- Destruction in Deadmines before Red Silk Bandanas, a quest in there too)
 -- or Attunement; 3 and 4, the same for the words the story's name, zone and
--- chapters lack (missing). nil when it doesn't answer it.
-local function QuestMatchRank(q, words, missing)
+-- chapters lack (missing); 5 and 6, its objective holds them ("pyron" finds
+-- Disharmony of Flame), unless hideObjective (Explorer mode's next quest,
+-- whose card doesn't show it). nil when it doesn't answer it.
+local function QuestMatchRank(q, words, missing, hideObjective)
     local text = QuestTextOf(q)
     if HasAllWords(text, words) then return 1 end
     local placeText = QuestPlaceTextOf(q)
     if placeText ~= text and HasAllWords(placeText, words) then return 2 end
-    if #missing == 0 then return nil end
-    if HasAllWords(text, missing) then return 3 end
-    if placeText ~= text and HasAllWords(placeText, missing) then return 4 end
+    if #missing > 0 then
+        if HasAllWords(text, missing) then return 3 end
+        if placeText ~= text and HasAllWords(placeText, missing) then return 4 end
+    end
+    if hideObjective then return nil end
+    local objectiveText = QuestObjectiveTextOf(q)
+    if objectiveText == placeText then return nil end
+    if HasAllWords(objectiveText, words) then return 5 end
+    if #missing > 0 and HasAllWords(objectiveText, missing) then return 6 end
     return nil
 end
 
@@ -191,7 +211,7 @@ local function SearchStory(data, words)
     for chapterIndex, ch in ipairs(SM.GetAllChapters(data)) do
         if not ch.replayable then
             for questIndex, q in ipairs(ch.quests or {}) do
-                local rank = QuestMatchRank(q, words, missing)
+                local rank = QuestMatchRank(q, words, missing, explorer and nextQuestID ~= nil and q.id == nextQuestID)
                 if rank and (not bestRank or rank < bestRank)
                     and SM.IsQuestForPlayer(q) and not SM.ShouldHideQuest(q)
                     and (not explorer or SM.IsQuestDiscovered(questIndex, ch.quests, nextQuestID)) then

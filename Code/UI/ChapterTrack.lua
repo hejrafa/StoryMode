@@ -623,6 +623,11 @@ LayoutSelectedChapter = function()
     -- Quest cards — skipped for replayable chapters (button is the sole interaction point)
     local nextQuest = SM.FindNextQuest(data)
     local nextQuestID = nextQuest and nextQuest.id
+    -- Available quests only (a setting): a card the player can't pick up yet
+    -- stays hidden until they can. A chapter that hasn't opened at all keeps
+    -- its first card, so it still says what to do first.
+    local availableOnly = SM.GetAvailableQuestsOnly and SM.GetAvailableQuestsOnly()
+    local anyCardShown, firstLockedCard = false, nil
 
     for i, q in ipairs(ch.quests) do
         if not dQuestCards[i] then
@@ -709,8 +714,15 @@ LayoutSelectedChapter = function()
             end
             card:Show()
             end
+            if availableOnly and lockReason then
+                card:Hide()
+                firstLockedCard = firstLockedCard or card
+            else
+                anyCardShown = true
+            end
         end
     end
+    if firstLockedCard and not anyCardShown then firstLockedCard:Show() end
     for i = #ch.quests + 1, #dQuestCards do dQuestCards[i]:Hide() end
 
     -- For chapters with no quests, show a full achievement card instead.
