@@ -257,6 +257,25 @@ function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
     return false
 end
 
+-- Whether an afterQuest no longer holds up the quest that names it. A main
+-- quest counts as passed once a later one is done. A side quest doesn't: it
+-- has to be done itself, or a quest that comes after it. Finishing the
+-- Fordrings' chapter opened All Along the Watchtowers to players who had
+-- never done Clear the Way, which the game wants first.
+local function IsAfterQuestMet(questIndex, chapterQuests)
+    local q = chapterQuests[questIndex]
+    if not q.optional then return SM.IsQuestEffectivelyComplete(questIndex, chapterQuests) end
+    if SM.IsQuestEntryInLog(q) then return false end
+    if SM.IsQuestEntryComplete(q) then return true end
+    for _, other in ipairs(chapterQuests) do
+        if other ~= q and SM.IsQuestForPlayer(other) and SM.IsQuestEntryComplete(other)
+            and ComesAfter(other, q, chapterQuests, 1) then
+            return true
+        end
+    end
+    return false
+end
+
 -- Explorer mode reveals a quest once it's done, in the log or passed, or
 -- it's the one the story sends the player to next (nextQuestID, from
 -- SM.FindNextQuest); its card shows nothing of the others. Passing an
@@ -625,7 +644,7 @@ function SM.GetQuestLockReason(data, ch, questIndex)
                     end
                 end
             end
-            if q and not SM.IsQuestEffectivelyComplete(i, quests) then
+            if q and not IsAfterQuestMet(i, quests) then
                 return string.format(L["Lock Complete Previous Quest Format"], QuestLink(q))
             end
         end

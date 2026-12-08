@@ -145,9 +145,9 @@ SM.ClassicHunterQuestData = {
             quests = {
                 { id = 7632, name = "The Ancient Leaf", npc = "Ancient Petrified Leaf", mapID = 77, x = 0.4800, y = 0.2400, location = "Irontree Woods, Felwood" },
                 { id = 7633, name = "An Introduction", npc = "Vartrus the Ancient", mapID = 1448, x = 0.4880, y = 0.2420, location = "Vartrus the Ancient, Felwood", gameVersions = { classicEra = true, tbc = true, forever = false } },
-                { id = 7636, name = "Stave of the Ancients", foreverOptional = true, npc = "Vartrus the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Vartrus the Ancient, Irontree Woods, Felwood" },
-                { id = 7635, name = "A Proper String", foreverOptional = true, npc = "Stoma the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Stoma the Ancient, Irontree Woods, Felwood" },
-                { id = 7634, name = "Ancient Sinew Wrapped Lamina", foreverOptional = true, npc = "Hastat the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Hastat the Ancient, Irontree Woods, Felwood" },
+                { id = 7636, name = "Stave of the Ancients", foreverOptional = true, afterQuest = 7632, npc = "Vartrus the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Vartrus the Ancient, Irontree Woods, Felwood" },
+                { id = 7635, name = "A Proper String", foreverOptional = true, afterQuest = 7632, npc = "Stoma the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Stoma the Ancient, Irontree Woods, Felwood" },
+                { id = 7634, name = "Ancient Sinew Wrapped Lamina", foreverOptional = true, afterQuest = 7632, npc = "Hastat the Ancient", mapID = 77, x = 0.4800, y = 0.2400, location = "Hastat the Ancient, Irontree Woods, Felwood" },
             },
         },
     },
