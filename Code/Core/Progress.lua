@@ -630,7 +630,9 @@ function SM.GetQuestLockReason(data, ch, questIndex)
             end
         end
     end
-    if questIndex and questIndex > 1 and not (currentQuest and currentQuest.parallel) then
+    -- A side quest waits only for the quests its afterQuest names, not for the
+    -- main chain listed before it: Ramstein doesn't need Demetria dead.
+    if questIndex and questIndex > 1 and not (currentQuest and (currentQuest.parallel or currentQuest.optional)) then
         local prevIndex = questIndex - 1
         local prevQuest = ch.quests and ch.quests[prevIndex]
         while prevQuest and (prevQuest.optional or not SM.IsQuestForPlayer(prevQuest) or SM.ShouldHideQuest(prevQuest)) do
