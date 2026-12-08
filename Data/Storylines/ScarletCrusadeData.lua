@@ -252,9 +252,6 @@ SM.ScarletCrusadeData = {
                 { id = 5243, name = "Houses of the Holy", npc = "Leonid Barthalomew the Revered", optional = true, recap = "Leonid Barthalomew the Revered calls undeath an illness, Leonid's own included, and gets on with the work regardless. The work this time was the Argent Dawn's spare holy water, sitting in supply crates in Stratholme. The Scourge won't touch holy water, but the vermin in those crates hadn't heard." },
                 { id = 5281, name = "The Restless Souls", npc = "Caretaker Alen", optional = true, mapID = 23, x = 0.7941, y = 0.6372, recap = "Caretaker Alen at Light's Hope Chapel told me the dead of Stratholme can't rest, and that a man named Egan was trying to do something about it. All anyone knew was that Egan had last been seen around Stratholme, so that's where I looked." },
                 { id = 5282, name = "The Restless Souls", npc = "Egan", optional = true, afterQuest = 5281, recap = "Egan lives out in Terrordale on hatred of the Scourge, and handed me a blaster for the ghosts in Stratholme's streets. Blast a ghost and the soul steps out of it, blast it again and it's free. After fifteen of those, Egan asked whether I'd seen his mother." },
-                { id = 6133, name = "The Ranger Lord's Behest", npc = "Nathanos Blightcaller", faction = "Horde", optional = true },
-                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller", faction = "Horde", optional = true, afterQuest = 6133, recap = "Nathanos Blightcaller doesn't hand out favors. First I had to go to the Quel'Lithien lodge in the north of the Eastern Plaguelands for the Quel'Thalas Registry, and thin out the rangers, pathstriders and woodsmen camped there. Then Nathanos wanted Duskwing, a bat that hunts north of Marris Stead, or at least a patch of its fur. After that, apparently, we could talk." },
-                { id = 6163, name = "Ramstein", npc = "Nathanos Blightcaller", faction = "Horde", optional = true, afterQuest = 6135, recap = "Nathanos Blightcaller has a grudge with a face on it: Ramstein the Gorger stood over him when he died defending his own farm, and he hunted it across the wastes until it hid in Stratholme. I brought him the head. He spat and said it was going on his wall." },
                 { id = 5122, name = "The Medallion of Faith", npc = "Aurius", optional = true },
                 { id = 5125, name = "Aurius' Reckoning", npc = "Aurius", optional = true, afterQuest = 5122, recap = "Aurius was holed up in a Stratholme chapel, the only thing keeping him from turning death knight. With the Medallion of Faith back from a Scarlet zealot he could leave, and he went straight for Baron Rivendare. He was dying when it was over, but he said his soul was saved, and seemed to think that the better bargain." },
             },
@@ -262,14 +259,22 @@ SM.ScarletCrusadeData = {
         {
             chapter = "Tyr's Hand",
             faction = "Horde",
-            summary = "Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands and doesn't do small talk. He has orders for you, and they start with a trip home: Varimathras, in the Undercity, is expecting you.",
+            summary = "Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands and doesn't do small talk. He has errands for you first, all of them out in the wastes. Do them well and he'll have orders for you too.",
             recap = "Nathanos Blightcaller doesn't do small talk. I'd taken the Grand Crusader's orders off a dead Scarlet courier, and Nathanos had a better idea than reading them.\n\nHe handed me a rotten apple. One bite and I looked every inch a Scarlet Crusader, and off I went to Tyr's Hand to deliver those orders to the Crusader Lord in person. A whole town of zealots, and me strolling through it with the taste of bad fruit in my mouth. Nobody looked twice. The Crusader Lord took the orders and gave me plenty to carry back.\n\nWhat I brought Nathanos put the Scarlet Oracle, Demetria, on the road to Stratholme with an escort. She never got there.",
             quests = {
-                { id = 6144, name = "The Call to Command", npc = "Nathanos Blightcaller", afterQuest = 6135 },
+                -- Nathanos's errands: the first three open Duskwing and The Corpulent
+                -- One, and those two open The Call to Command and Ramstein.
+                { id = 6022, name = "To Kill With Purpose", npc = "Nathanos Blightcaller" },
+                { id = 6042, name = "Un-Life's Little Annoyances", npc = "Nathanos Blightcaller", parallel = true },
+                { id = 6133, name = "The Ranger Lord's Behest", npc = "Nathanos Blightcaller", parallel = true },
+                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller", afterQuest = { 6022, 6042, 6133 }, recapAfter = 0, recap = "Nathanos Blightcaller doesn't hand out favors. First I had to go to the Quel'Lithien lodge in the north of the Eastern Plaguelands for the Quel'Thalas Registry, and thin out the rangers, pathstriders and woodsmen camped there. Then Nathanos wanted Duskwing, a bat that hunts north of Marris Stead, or at least a patch of its fur. After that, apparently, we could talk." },
+                { id = 6136, name = "The Corpulent One", npc = "Nathanos Blightcaller", parallel = true, afterQuest = { 6022, 6042, 6133 } },
+                { id = 6144, name = "The Call to Command", npc = "Nathanos Blightcaller", afterQuest = { 6135, 6136 } },
                 { id = 6145, name = "The Crimson Courier", npc = "Varimathras" },
                 { id = 6146, name = "Nathanos' Ruse", npc = "Nathanos Blightcaller" },
                 { id = 6147, name = "Return to Nathanos", npc = "Crusader Lord Valdelmar" },
                 { id = 6148, name = "The Scarlet Oracle, Demetria", npc = "Nathanos Blightcaller" },
+                { id = 6163, name = "Ramstein", npc = "Nathanos Blightcaller", optional = true, afterQuest = { 6135, 6136 }, recap = "Nathanos Blightcaller has a grudge with a face on it: Ramstein the Gorger stood over him when he died defending his own farm, and he hunted it across the wastes until it hid in Stratholme. I brought him the head. He spat and said it was going on his wall." },
             },
         },
         {
