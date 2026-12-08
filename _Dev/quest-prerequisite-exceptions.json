@@ -1,0 +1,15 @@
+{
+  "exceptions": [
+    {
+      "quest": 4961,
+      "needs": 4962,
+      "reason": "Cleansing of the Orb of Orahil takes either shard, and afterQuest can only wait for all the quests it names."
+    },
+    {
+      "quest": 1661,
+      "needs": 4485,
+      "client": "tbc",
+      "reason": "Questie's Classic data and cmangos have no prerequisite for The Tome of Nobility: 4485 and 4486 only send paladins to Duthorian Rall."
+    }
+  ]
+}

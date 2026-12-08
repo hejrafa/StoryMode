@@ -200,6 +200,16 @@ node _Dev/tools/localization-audit.mjs .
 node _Dev/tools/localization-prose-quality-pass.mjs .
 node _Dev/tools/recap-coverage.mjs . --strict
 node _Dev/tools/validate-story-data.mjs .
+node _Dev/tools/story-progress-check.mjs .
+node _Dev/tools/story-prerequisite-check.mjs .
+```
+
+Run the last one after adding or moving quests. It plays every story as every race and class and reports cards that open before the game would offer the quest, cards that never open, and a next quest the player can't take yet. `--leads` also lists quests the game wants first that a story doesn't have. What each quest needs comes from Questie's public data, kept in the ignored `.forever-scan-cache` (`--refresh` reads it again), so the release build leaves this check out. Where Questie is wrong, add the quest to `_Dev/quest-prerequisite-exceptions.json` with the reason.
+
+To see one story's cards the way a character with certain quests done sees them:
+
+```bash
+LEVEL=60 STORY="The Scarlet Crusade" CHAPTERS="Tyr's Hand" DONE="6022 6042 6133" lua _Dev/tools/story-harness.lua "$PWD" StoryMode_Camelot.toc forever /dev/null Horde locks Scourge
 ```
 
 ## Release Publishing
