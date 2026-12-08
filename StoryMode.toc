@@ -113,6 +113,10 @@ Code\UI\Banners.lua
 Code\UI\MinimapButton.lua
 Code\UI\LoadingScreenBrowser.lua
 Code\UI\FactionCards.lua
+Code\UI\TrackButtons.lua
+Code\UI\QuestCardTooltip.lua
+Code\UI\QuestCardText.lua
+Code\UI\LegacyQuestCard.lua
 Code\UI\QuestCard.lua
 Code\UI\LeftContextPanel.lua
 Code\UI\StoryTab.lua
@@ -122,4 +126,6 @@ Code\UI\ScarletTab.lua
 Code\UI\ProgressTab.lua
 Code\UI\ChapterTrack.lua
 Code\UI\StoryList.lua
+Code\UI\StoryTrackButton.lua
+Code\UI\StoryDetail.lua
 Code\StoryMode.lua

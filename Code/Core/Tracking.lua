@@ -342,7 +342,7 @@ end
 
 -- Where Story Mode may not open the world map (SM.MapIsRestricted), the
 -- game can, in Blizzard's own code, when an action button acts after the
--- click has tracked the quest (Map buttons, QuestCard.lua). Neither does
+-- click has tracked the quest (Map buttons, TrackButtons.lua). Neither does
 -- where the map isn't restricted (Story Mode opens it there) or without map
 -- pins (the Quest Objectives filter is off).
 local function MapActionWanted()

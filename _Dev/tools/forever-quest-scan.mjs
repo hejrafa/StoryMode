@@ -429,7 +429,7 @@ async function loadForeverStories(hiddenQuests = []) {
 }
 
 // The quests whose objective line a Forever quest card shows: each story
-// step's own ID (its foreverId there), the one QuestCard.lua's
+// step's own ID (its foreverId there), the one QuestCardText.lua's
 // GetQuestCardText looks up. A step's altIds only count it done; no card
 // shows their text. text writes these lines and audit checks them.
 function cardQuestIds(stories) {
