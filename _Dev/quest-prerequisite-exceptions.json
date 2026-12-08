@@ -10,6 +10,16 @@
       "needs": 4485,
       "client": "tbc",
       "reason": "Questie's Classic data and cmangos have no prerequisite for The Tome of Nobility: 4485 and 4486 only send paladins to Duthorian Rall."
+    },
+    {
+      "quest": 93759,
+      "needs": 94479,
+      "reason": "Players are offered The Bounty of Nature right after Ketharas's seeds and eggs (Questie's own play records); One Person's Trash starts from an object and leads into another chain."
+    },
+    {
+      "quest": 92468,
+      "needs": 94374,
+      "reason": "94374 is the Dwarf shamans' step. Skyborne shamans of either side do 92467 on Zephras Isle, which the story has."
     }
   ]
 }

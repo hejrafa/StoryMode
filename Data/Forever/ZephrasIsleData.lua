@@ -174,6 +174,7 @@ SM.ForeverZephrasIsleData = {
                 { id = 94493, name = "A Sacrifice in Vain", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94485, name = "Tears of the Lady", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94486, name = "Feathers for Binding", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
+                { id = 94487, name = "Unwanted and Unworthy", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94488, name = "The Ties That Bind", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94489, name = "The Wounds of Betrayal", npc = "Elegael Thornpaw", gameVersions = { forever = true } },
                 { id = 94490, name = "Ripped Missive", startItem = 265476, location = "Shadowgale Forest, Zephras Isle", gameVersions = { forever = true } },

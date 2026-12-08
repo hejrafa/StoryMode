@@ -80,8 +80,8 @@ SM.ForeverShendralasData = {
                 -- Gelkis
                 { id = 1382, name = "Strange Alliance", npc = "Captain Pentigast", faction = "Alliance", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1384, name = "Raid on the Kolkar", npc = "Uthek the Wise", faction = "Alliance", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1370, name = "Stealing Supplies", npc = "Uthek the Wise", faction = "Alliance", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1368, name = "Gelkis Alliance", npc = "Gurda Wildmane", faction = "Horde", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
+                { id = 1370, name = "Stealing Supplies", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 1373, name = "Ongeku", npc = "Uthek the Wise", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 1370 },
                 { id = 93034, name = "Valley of Bones", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
                 { id = 93035, name = "Ravaging Ravagers", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },

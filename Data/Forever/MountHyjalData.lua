@@ -26,6 +26,7 @@ SM.ForeverMountHyjalData = {
     npcLocations = {
         ["Greta Mosshoof"] = { mapID = 1448, x = 0.5120, y = 0.8220, location = "Emerald Sanctuary, Felwood" },
         ["Ketharas"] = { mapID = 2482, x = 0.7320, y = 0.8180, location = "the hermit's cave, Mount Hyjal" },
+        ["Hyacinth"] = { mapID = 2482, x = 0.5400, y = 0.8420, location = "the ancients' outpost, Mount Hyjal" },
         ["Fraxinus"] = { mapID = 2482, x = 0.5360, y = 0.8440, location = "the ancients' outpost, Mount Hyjal" },
         ["Curious Crow"] = { mapID = 2482, x = 0.4820, y = 0.8580, location = "the road below the Felblood Scar, Mount Hyjal" },
         ["Felflick"] = { mapID = 2482, x = 0.4940, y = 0.7720, location = "the entrance to the Felblood Scar, Mount Hyjal" },
@@ -44,6 +45,7 @@ SM.ForeverMountHyjalData = {
         ["Dendrite Starblaze"] = 11769,
         -- Quest givers' models from Wowhead's WoW Forever data.
         ["Ketharas"] = 139519,
+        ["Hyacinth"] = 2722,
         ["Fraxinus"] = 131608,
         ["Curious Crow"] = 140365,
         ["Felflick"] = 143840,
@@ -65,8 +67,16 @@ SM.ForeverMountHyjalData = {
                 { id = 91952, name = "The Source of the Corruption", npc = "Greta Mosshoof", gameVersions = { forever = true } },
                 { id = 95568, name = "Seeds for a New Season", npc = "Ketharas", gameVersions = { forever = true } },
                 { id = 95569, name = "Hope for Hatchlings", npc = "Ketharas", gameVersions = { forever = true } },
-                { id = 90487, name = "Ancient Allies", location = "the hermit's cave, Mount Hyjal", mapID = 2482, x = 0.7320, y = 0.8180, gameVersions = { forever = true } },
-                { id = 92959, name = "The Dying Ancients", location = "the ancients' outpost, Mount Hyjal", mapID = 2482, x = 0.5360, y = 0.8440, gameVersions = { forever = true } },
+                -- Ketharas's errands: the seeds open Violence Into Verdure, the seeds and
+                -- eggs open The Bounty of Nature, and Ancient Allies needs them all.
+                { id = 93747, name = "Violence Into Verdure", npc = "Ketharas", parallel = true, gameVersions = { forever = true }, afterQuest = 95568 },
+                { id = 93759, name = "The Bounty of Nature", npc = "Ketharas", parallel = true, gameVersions = { forever = true }, afterQuest = { 95568, 95569 } },
+                { id = 95611, name = "Rites of Respect", npc = "Ketharas", parallel = true, gameVersions = { forever = true }, afterQuest = 93759 },
+                { id = 90487, name = "Ancient Allies", npc = "Ketharas", gameVersions = { forever = true }, afterQuest = { 93747, 95611 } },
+                { id = 91754, name = "Rub Some Dirt In It", npc = "Hyacinth", gameVersions = { forever = true } },
+                { id = 91755, name = "Leaves to Ligatures", npc = "Hyacinth", parallel = true, gameVersions = { forever = true }, afterQuest = 90487 },
+                { id = 91770, name = "Bark Bite", npc = "Hyacinth", gameVersions = { forever = true }, afterQuest = { 91754, 91755 } },
+                { id = 92959, name = "The Dying Ancients", npc = "Fraxinus", gameVersions = { forever = true } },
                 { id = 95766, name = "Fine Feathered Friend", npc = "Fraxinus", gameVersions = { forever = true } },
             },
         },

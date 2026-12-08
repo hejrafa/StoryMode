@@ -14,8 +14,9 @@ local addonName, SM = ...
 --   `parallel`; it leads to Noble Deaths (512, rings from Strahnbrad).
 --   Assassin's Contract (522) starts from an item the Shadowy Assassins drop
 --   in and around Southshore > Baron's Demise (523).
---   Horde: WANTED: Baron Vardus (566), a poster in Tarren Mill, to High
---   Executor Darthalia.
+--   Horde: WANTED: Syndicate Personnel (549) > WANTED: Baron Vardus (566), both
+--   from a poster in Tarren Mill, to High Executor Darthalia. cmangos doesn't
+--   link the two, but the poster only asks for Vardus after 549.
 --   Both: Strahnbrad Mystery (95534, WoW Forever's own) starts from the Singed
 --   Note, which Syndicate Wizards and Argus Shadow Mages drop in Strahnbrad.
 --   Fire damage on both bellows of the town's forge (Alterac Mountains 60.96,
@@ -23,7 +24,7 @@ local addonName, SM = ...
 --   Zanden in Southshore (Alliance) or Shara Blazen in Tarren Mill (Horde).
 --   The Encrypted Letter chain (511 > 514 > 525 > 537) is left out.
 -- Levels the game asks for: 505, 510 and 512 need 26, 522 and 523 need 30,
--- 566 needs 35 and 95534 needs 25. A chapter can't lock by faction, so the
+-- 549 needs 17, 566 needs 35 and 95534 needs 25. A chapter can't lock by faction, so the
 -- Vardus chapter asks for the Alliance's 30.
 
 SM.ForeverStrahnbradData = {
@@ -95,7 +96,7 @@ SM.ForeverStrahnbradData = {
             chapter = "Baron Vardus",
             requiredLevel = 30,
             summaryAlliance = "Shadowy Assassins still slip into Southshore now and then, and one of them carries a contract. Take it and bring it to Magistrate Maleb in the town hall, who will want to know whose name is on it.",
-            summaryHorde = "A wanted poster in Tarren Mill names Baron Vardus, one of the old Alterac nobles who lead the Syndicate up in the mountains. High Executor Darthalia will pay for his head.",
+            summaryHorde = "A wanted poster in Tarren Mill names Baron Vardus, one of the old Alterac nobles who lead the Syndicate up in the mountains. High Executor Darthalia will pay for his head, but first the poster asks for some of the gang's rogues and watchmen.",
             recapAlliance = "The Syndicate hadn't given up on Southshore. Their assassins still slipped into town now and then, and one I killed was carrying a contract, which seems careless for someone in that trade. I took it to Maleb.\n\nAfter reading it, the magistrate wanted the head of Baron Vardus, one of the nobles who lead the Syndicate. Vardus moves around the Alterac Mountains, so finding him took some walking, and getting the head off him took less time than that. I brought it back down to Southshore and handed it over.",
             recapHorde = "There's a wanted poster up in Tarren Mill for Baron Vardus. The Syndicate is a gang of thieves led by what's left of Alterac's nobility, and Vardus is one of those nobles. The poster still calls him Baron, which is more courtesy than most wanted men get.\n\nHigh Executor Darthalia wanted his head. Vardus moves around the Alterac Mountains, so finding him took some walking, and getting the head off him took less time than that. I carried it back down to Tarren Mill and collected the bounty from Darthalia.",
             quests = {
@@ -103,6 +104,7 @@ SM.ForeverStrahnbradData = {
                 -- Assassins drop in and around Southshore.
                 { id = 522, name = "Assassin's Contract", startItem = 3668, faction = "Alliance", mapID = 1424, x = 0.4820, y = 0.5930, location = "the Shadowy Assassins, Southshore, Hillsbrad Foothills", gameVersions = { forever = true } },
                 { id = 523, name = "Baron's Demise", npc = "Magistrate Henry Maleb", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 549, name = "WANTED: Syndicate Personnel", npc = "WANTED", faction = "Horde", gameVersions = { forever = true } },
                 { id = 566, name = "WANTED: Baron Vardus", npc = "WANTED", faction = "Horde", gameVersions = { forever = true } },
             },
         },

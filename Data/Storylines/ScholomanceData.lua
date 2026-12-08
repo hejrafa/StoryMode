@@ -37,6 +37,8 @@ SM.ScholomanceData = {
         ["Betina Bigglezink"] = { mapID = 23, x = 0.8140, y = 0.5940, location = "Light's Hope Chapel, Eastern Plaguelands" },
         ["Alchemist Arbington"] = { mapID = 22, x = 0.4300, y = 0.8400, location = "Chillwind Camp, Western Plaguelands" },
         ["Apothecary Dithers"] = { mapID = 22, x = 0.8300, y = 0.6900, location = "the Bulwark, Tirisfal Glades" },
+        ["Tinkee Steamboil"] = { mapID = 36, x = 0.6520, y = 0.2380, location = "Flame Crest, Burning Steppes" },
+        ["Felnok Steelspring"] = { mapID = 83, x = 0.6140, y = 0.3840, location = "Everlook, Winterspring" },
         ["Krinkle Goodsteel"] = { mapID = 71, x = 0.5150, y = 0.2800, location = "Gadgetzan, Tanaris" },
         ["Araj the Summoner"] = { mapID = 22, x = 0.4500, y = 0.6900, location = "the ruins of Andorhal, Western Plaguelands" },
         ["Eva Sarkhoff"] = { mapID = 22, x = 0.7000, y = 0.7300, location = "Caer Darrow, Western Plaguelands" },
@@ -66,6 +68,7 @@ SM.ScholomanceData = {
     npcDisplayIDs = {
         -- Lead-up quest givers: AzerothCore creature_template_model (same models as Classic).
         ["Tinkee Steamboil"] = 9791,
+        ["Felnok Steelspring"] = 10655,
         -- Quest givers' models from the cmangos Classic database.
         ["Commander Ashlam Valorfist"] = 10151,
         ["High Executor Derrington"] = 10150,
@@ -146,7 +149,13 @@ SM.ScholomanceData = {
                 { id = 5464, name = "Menethil's Gift", npc = "Menethil's Gift", mapID = 23, x = 0.3076, y = 0.1621, location = "Stratholme" },  -- inside the instance; the pin is its gate
                 { id = 5465, name = "Soulbound Keepsake", npc = "Leonid Barthalomew the Revered" },
                 { id = 5466, name = "The Lich, Ras Frostwhisper", npc = "Magistrate Marduke" },
-                { id = 4734, name = "Egg Freezing", npc = "Tinkee Steamboil", optional = true, mapID = 36, x = 0.6520, y = 0.2380 },
+                -- Tinkee only hands over the egg freezer after the errands for Felnok Steelspring.
+                { id = 4726, name = "Broodling Essence", npc = "Tinkee Steamboil", optional = true },
+                { id = 4808, name = "Felnok Steelspring", npc = "Tinkee Steamboil", optional = true, afterQuest = 4726 },
+                { id = 4809, name = "Chillwind Horns", npc = "Felnok Steelspring", optional = true, afterQuest = 4808 },
+                { id = 4810, name = "Return to Tinkee", npc = "Felnok Steelspring", optional = true, afterQuest = 4809, recap = "Tinkee Steamboil at Flame Crest had invented the Draco-Incarcinatrix 900 and wanted eight broodling essences caught with it from the black broodlings of the Burning Steppes. I caught them. Then Tinkee had a letter for Felnok Steelspring in Everlook, Felnok wanted eight uncracked chillwind horns, and what came of it was a package that had to go all the way back to Flame Crest. Gnomes invent things. Couriers walk them around." },
+                { id = 4907, name = "Tinkee Steamboil", npc = "Felnok Steelspring", optional = true, afterQuest = 4810, breadcrumbFor = 4734 },
+                { id = 4734, name = "Egg Freezing", npc = "Tinkee Steamboil", optional = true, afterQuest = 4810, mapID = 36, x = 0.6520, y = 0.2380 },
                 { id = 4735, name = "Egg Collection", npc = "Tinkee Steamboil", optional = true, afterQuest = 4734, mapID = 36, x = 0.6520, y = 0.2380, recap = "Tinkee Steamboil at Flame Crest had built a gadget for freezing black dragon eggs solid and needed someone to try it in the Rookery atop the Spire. It worked, so I went back up and collected eight. Freeze them first, Tinkee said, or they might hatch before you get them, which is advice you only need once." },
                 { id = 5522, name = "Leonid Barthalomew", npc = "Tinkee Steamboil", optional = true, afterQuest = 4735, mapID = 36, x = 0.6520, y = 0.2380 },
                 { id = 5531, name = "Betina Bigglezink", npc = "Leonid Barthalomew the Revered", optional = true, afterQuest = 5522 },
