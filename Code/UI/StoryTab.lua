@@ -84,7 +84,7 @@ function SM.LayoutStoryTab(data, w, contentW, visibleContentW)
                 -- takes the plain click, as Classic does. Where the world map
                 -- is restricted the button opens it on the quest after
                 -- tracking it, as a quest card does (Map buttons,
-                -- QuestCard.lua): its click is PreClick then, and the game's
+                -- TrackButtons.lua): its click is PreClick then, and the game's
                 -- own OnClick must stay.
                 if SM.IsClassicClient() or SM.Client.isForever or not SM.CanRunMacroScripts() then
                     SM.SetSecureOverlayActive(false)

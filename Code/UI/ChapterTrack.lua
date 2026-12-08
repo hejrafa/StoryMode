@@ -59,7 +59,7 @@ local dTrackLeftBtn, dTrackLeftTex, dTrackRightBtn, dTrackRightTex
 local dChapterTitle, dChapterSummary, dChapterNote, dMarkViewedBtn, dChapterAchievement
 -- Full-size achievement card for chapters that have no quest list.
 local dChapterAchievementCard
--- WoW Forever: the Legacy challenge cards after a chapter's quests (QuestCard.lua), made when first needed.
+-- WoW Forever: the Legacy challenge cards after a chapter's quests (LegacyQuestCard.lua), made when first needed.
 local dLegacyChallengeCards = {}
 local dTrackNodes = {}
 local dTrackArrows = {}

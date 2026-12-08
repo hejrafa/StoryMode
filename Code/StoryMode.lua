@@ -1,16 +1,6 @@
 local addonName, SM = ...
 local L = SM.L
 
--- Exposed for Code/Core/Progress.lua so lore/replayable chapter progress can read
--- the selected story without coupling that module to the UI implementation.
-local currentStoryData = nil  -- assigned by UpdateStoryDetail
-function SM.GetCurrentStoryData()
-    return currentStoryData
-end
-function SM.SetCurrentStoryData(data)
-    currentStoryData = data
-end
-
 local allQuestlines = SM.GetAllQuestlines()
 
 function SM.AreAllStoriesFinished()
@@ -46,8 +36,6 @@ local SOLID = SM.SOLID_TEXTURE
 local STORYMODE_BG_TEXTURE = SM.StoryModeBgTexture
 local STORYMODE_LAYOUT_TEXTURE = SM.StoryModeLayoutTexture
 local COVER_FADE_MASK_TEXTURE = SM.CoverFadeMaskTexture
-local HERITAGE_ICON_BY_RACE = SM.HeritageIconByRace
-local HERITAGE_ICON_FALLBACK = SM.HeritageIconFallback
 
 local FRAME_W  = 1012
 local FRAME_H  = 550
@@ -213,8 +201,6 @@ tabScarletHit:SetPoint("TOPLEFT", tabScarletLabel, "TOPLEFT", -4, 4)
 tabScarletHit:SetPoint("BOTTOMRIGHT", tabScarletLabel, "BOTTOMRIGHT", 4, -4)
 tabScarletHit:Hide()
 
-local activeTab = "story"
-
 -- Kept for backward compat in UpdateStoryDetail
 local smHeaderSub = SM.NoShadow(rightHeader:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"))
 smHeaderSub:SetPoint("RIGHT", rightHeader, "RIGHT", -56, 0)
@@ -313,7 +299,6 @@ if detailScrollbar then
     SM.UpdateScrollbarVisibility(detailScroll)
 end
 
-local DP  = 32   -- divider padding (left/right)
 local CP  = SM.ForeverWindow and 40 or 80   -- content padding (left/right); the Forever window's detail is narrower
 
 -- ── Intro (visible when no story is selected) ──────────────────────────────
@@ -499,117 +484,8 @@ local sIntro = SM.NoShadow(detailChild:CreateFontString(nil, "ARTWORK", "QuestFo
 sIntro:SetJustifyH("LEFT"); sIntro:SetSpacing(4); sIntro:SetWordWrap(true)
 sIntro:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
 
--- CTA button on story tab (big red Trading Post style)
--- The visible button is a standard Button so it can anchor freely to
--- FontStrings during layout. An invisible action button (sTrackBtnSecure,
--- created further below) sits on top of it; that overlay is what receives
--- the click and runs the tracking calls (OpenWorldMap / AddQuestWatch /
--- SetSuperTracked* / SetUserWaypoint) through its macro, away from
--- Blizzard's quest-reward money-frame path.
--- Where the world map is restricted, the button itself is also an action
--- button that opens the map on the quest it tracks, as quest cards do
--- (Map buttons, QuestCard.lua); the overlay, where it's used, sits on top.
-local sTrackBtnTemplate = C_XMLUtil and C_XMLUtil.GetTemplateInfo
-    and C_XMLUtil.GetTemplateInfo("SharedButtonLargeTemplate")
-    and "SharedButtonLargeTemplate" or "UIPanelButtonTemplate"
-local sTrackBtnMapTemplate, sTrackBtnOpensMap = SM.MapButtonTemplate(sTrackBtnTemplate)
-local sTrackBtn = CreateFrame("Button", nil, detailChild, sTrackBtnMapTemplate)
-if sTrackBtnOpensMap then SM.SetUpMapButton(sTrackBtn) end
-sTrackBtn:SetSize(240, 40)
-sTrackBtn:SetText(L["Button Begin Story"])
-sTrackBtn:RegisterForClicks("AnyUp")
-sTrackBtn.lockReason = nil
-
--- Pending action queued by PreClick; consumed by the overlay's macro.
-local pendingSecureTrack = nil
-function SM.QueueSecureTrack(data, quest)
-    pendingSecureTrack = { data = data, quest = quest }
-end
-
--- Called from the macro via /run. Code run by /run is tainted like any addon
--- code, so this doesn't make the tracking calls secure; where the world map
--- is restricted, Tracking.lua keeps them off the map instead
--- (SM.MapIsRestricted). SM.ExecuteTrackButton resolves at call time.
-function StoryMode_ExecuteSecureTrack()
-    local pending = pendingSecureTrack
-    pendingSecureTrack = nil
-    if not pending then return end
-    SM.ExecuteTrackButton(pending.data, pending.quest)
-end
-
--- Invisible action button over sTrackBtn, parented to detailChild.
--- InsecureActionButtonTemplate, not SecureActionButtonTemplate: the secure
--- one is a protected frame, and a protected frame makes its parents
--- protected too, so in combat the whole window (this page, its scroll
--- frame, the window itself) could no longer be hidden, sized or placed.
--- Hiding the window as combat starts, and background layouts in combat,
--- then failed with "Interface action failed because of an AddOn". The
--- insecure one acts only out of combat, which is all this button needs:
--- the window closes when combat starts and can't open during it.
--- SM.SyncSecureOverlay() places it over sTrackBtn from sTrackBtn's rect
--- after every layout pass.
-local sTrackBtnSecure = CreateFrame("Button", "StoryModeTrackButton", detailChild, "InsecureActionButtonTemplate")
-sTrackBtnSecure:SetSize(240, 40)
-sTrackBtnSecure:SetPoint("TOPLEFT", detailChild, "TOPLEFT", 0, 0)
-sTrackBtnSecure:RegisterForClicks("AnyUp")
-sTrackBtnSecure:SetAttribute("type", "macro")
-sTrackBtnSecure:SetAttribute("macrotext", "/run StoryMode_ExecuteSecureTrack()")
-sTrackBtnSecure:SetFrameLevel((sTrackBtn:GetFrameLevel() or 0) + 5)
-sTrackBtnSecure:Hide()
-
-function SM.SyncSecureOverlay()
-    if not sTrackBtnSecure.isActive or not sTrackBtn:IsShown() then
-        sTrackBtnSecure:Hide()
-        return
-    end
-    local btnLeft, btnTop = sTrackBtn:GetLeft(), sTrackBtn:GetTop()
-    local parLeft, parTop = detailChild:GetLeft(), detailChild:GetTop()
-    if not (btnLeft and btnTop and parLeft and parTop) then return end
-    sTrackBtnSecure:ClearAllPoints()
-    sTrackBtnSecure:SetPoint("TOPLEFT", detailChild, "TOPLEFT",
-        btnLeft - parLeft, btnTop - parTop)
-    sTrackBtnSecure:SetSize(sTrackBtn:GetWidth(), sTrackBtn:GetHeight())
-    sTrackBtnSecure:Show()
-end
-
-function SM.SetSecureOverlayActive(active)
-    pendingSecureTrack = nil
-    sTrackBtnSecure.isActive = active == true
-    if not active then
-        sTrackBtnSecure:SetScript("PreClick", nil)
-        sTrackBtnSecure:Hide()
-    else
-        SM.SyncSecureOverlay()
-    end
-end
-
--- Re-sync when sTrackBtn resizes (content fonts reflowing, etc.).
--- Layout code calls SM.SyncSecureOverlay() explicitly after re-anchoring.
-sTrackBtn:HookScript("OnSizeChanged", SM.SyncSecureOverlay)
-sTrackBtn:HookScript("OnShow", SM.SyncSecureOverlay)
-
--- Forward hover events to the visible button so its template highlight and
--- lock-reason tooltip keep working while the overlay sits on top.
-sTrackBtnSecure:SetScript("OnEnter", function()
-    sTrackBtn:LockHighlight()
-    local fn = sTrackBtn:GetScript("OnEnter")
-    if fn then fn(sTrackBtn) end
-end)
-sTrackBtnSecure:SetScript("OnLeave", function()
-    sTrackBtn:UnlockHighlight()
-    local fn = sTrackBtn:GetScript("OnLeave")
-    if fn then fn(sTrackBtn) end
-end)
-sTrackBtn:SetScript("OnEnter", function(self)
-    if self.lockReason then
-        SMTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        SMTooltip:ClearLines()
-        SMTooltip:AddLine(L["Tooltip Story Locked"], 1, 1, 1)
-        SMTooltip:AddLine(self.lockReason, 1.0, 0.82, 0.35, true)
-        SMTooltip:Show()
-    end
-end)
-sTrackBtn:SetScript("OnLeave", function() SMTooltip:Hide() end)
+-- Begin or Continue Story, and the action button over it (StoryTrackButton.lua).
+local sTrackBtn, sTrackBtnSecure, sTrackBtnTemplate = SM.CreateStoryTrackButton(detailChild)
 
 local sCompleteText = SM.NoShadow(detailChild:CreateFontString(nil, "ARTWORK", "QuestFont_Huge"))
 sCompleteText:SetTextColor(0.40, 0.82, 0.35)
@@ -726,8 +602,6 @@ local storyElements = { sIntro, sTrackBtn, sCompleteText }
 local journalElements = { sJournalHeader, sJournalSubline, sJournalEmptyTitle, sJournalEmptyText, sFactionHeader }
 local scarletElements = { sScarletTitle, sScarletCount, sScarletCountBtn }
 
-local FactionUI = SM.FactionUI
-
 -- ════════════════════════════════════════════════════════════════════════════
 -- PROGRESS TAB elements
 -- ════════════════════════════════════════════════════════════════════════════
@@ -827,6 +701,29 @@ SM.DetailUI = {
     aCoverDivider = adventureCoverFrame.divider,
     aCoverLevel = adventureCoverFrame.level,
     sIntro = sIntro,
+    adventureCoverFrame = adventureCoverFrame,
+    heroFrame = heroFrame,
+    heroPort = heroPort,
+    heroIcon = heroIcon,
+    HERO_ICON = HERO_ICON,
+    smHeaderSub = smHeaderSub,
+    C_SCARLET = C_SCARLET,
+    tabStoryLabel = tabStoryLabel,
+    tabStoryHit = tabStoryHit,
+    tabProgressLabel = tabProgressLabel,
+    tabProgressHit = tabProgressHit,
+    tabJournalLabel = tabJournalLabel,
+    tabJournalHit = tabJournalHit,
+    tabScarletLabel = tabScarletLabel,
+    tabScarletHit = tabScarletHit,
+    introText = introText,
+    SetIntroVisible = SetIntroVisible,
+    LayoutIntro = LayoutIntro,
+    storyElements = storyElements,
+    journalElements = journalElements,
+    progressElements = progressElements,
+    scarletElements = scarletElements,
+    dCompleteText = dCompleteText,
     sTrackBtn = sTrackBtn,
     sTrackBtnSecure = sTrackBtnSecure,
     sCompleteText = sCompleteText,
@@ -864,291 +761,13 @@ SM.DetailUI = {
     QCARD_GAP = track.QCARD_GAP,
 }
 
-function SM.ShowDetail(show)
-    -- Always hide both frames here. When opening a new story, the hero icon
-    -- and adventure cover both still hold the previous story's content, and
-    -- ShowTab (which runs from the deferred LayoutDetailTab) is what reveals
-    -- the correct frame once the new texture/title have been assigned. Showing
-    -- heroFrame eagerly here caused a 1–2 frame flicker of the old content.
-    heroFrame:Hide()
-    aCoverFrame:Hide()
-end
-
-function SM.ShowTab(tab)
-    -- Each tab sets the page's height; the Story tab fits it to its button.
-    SM.FitDetailPageTo(nil)
-    -- Hide all tab-specific elements
-    for _, el in ipairs(storyElements) do el:Hide() end
-    for _, el in ipairs(journalElements) do el:Hide() end
-    for _, entry in ipairs(sJournalEntries) do entry.title:Hide(); entry.body:Hide(); if entry.voice then entry.voice:Hide() end end
-    for _, el in ipairs(progressElements) do el:Hide() end
-    for _, el in ipairs(scarletElements) do el:Hide() end
-    for _, entry in ipairs(sScarletSections) do entry.title:Hide(); entry.body:Hide() end
-    for _, row in ipairs(sScarletHuntRows) do row.text:Hide(); row.strike:Hide() end
-    SM.HideChapterTrack()
-    sTrackBtn:Hide(); sCompleteText:Hide()
-    dCompleteText:Hide()
-    aCoverFrame:Hide()
-    FactionUI:HideAll()
-    heroFrame:Hide()
-    heroPort:Show()
-    heroFrame:SetHeight(HERO_ICON + 60)
-    dTitle:ClearAllPoints()
-    dTitle:SetPoint("TOP", heroPort, "BOTTOM", 0, -12)
-    if tab ~= "story" then
-        SM.SetSecureOverlayActive(false)
-    end
-
-    if tab == "story" then
-        heroFrame:Hide()
-        aCoverFrame:Show()
-        for _, el in ipairs(storyElements) do el:Show() end
-    elseif tab == "journal" then
-        for _, el in ipairs(journalElements) do el:Show() end
-    elseif tab == "scarlet" then
-        for _, el in ipairs(scarletElements) do el:Show() end
-    elseif tab == "progress" then
-        heroPort:Hide()
-        heroFrame:SetHeight(50)
-        dTitle:ClearAllPoints()
-        dTitle:SetPoint("TOP", heroFrame, "TOP", 0, -18)
-        heroFrame:Show()
-        for _, el in ipairs(progressElements) do el:Show() end
-    end
-end
-
-function SM.SetActiveTab(tab)
-    activeTab = tab
-    if SM.ForeverWindow then SM.ForeverWindow.SetDetailTab(tab) end
-    tabStoryLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-    tabProgressLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-    tabJournalLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-    tabScarletLabel:SetTextColor(C_SCARLET[1], C_SCARLET[2], C_SCARLET[3])
-    if tab == "story" then
-        tabStoryLabel:SetTextColor(1, 1, 1)
-    elseif tab == "journal" then
-        tabJournalLabel:SetTextColor(1, 1, 1)
-    elseif tab == "scarlet" then
-        tabScarletLabel:SetTextColor(1, 1, 1)
-    else
-        tabProgressLabel:SetTextColor(1, 1, 1)
-    end
-end
-
 SM.ShowDetail(false)
-function SM.HideInitialDetailElements()
-    for _, el in ipairs(storyElements) do el:Hide() end
-    for _, el in ipairs(journalElements) do el:Hide() end
-    for _, el in ipairs(progressElements) do el:Hide() end
-    for _, el in ipairs(scarletElements) do el:Hide() end
-end
-
 SM.HideInitialDetailElements()
-
--- ════════════════════════════════════════════════════════════════════════════
--- UpdateStoryDetail  +  LayoutDetailTab
--- ════════════════════════════════════════════════════════════════════════════
-
--- ── Layout the currently active tab ─────────────────────────────────────────
--- The per-tab branches each live in their own local function so that the
--- dispatcher does not exceed Lua's 60-upvalue limit.
-
-function SM.LayoutDetailTab()
-    local data = currentStoryData
-    if not data then return end
-
-    local w = detailChild:GetWidth()
-    local contentW = w - CP * 2
-    local visibleContentW = w - 34
-
-    SM.ShowTab(activeTab)
-    if SM.UpdateLeftPanelForTab then
-        SM.UpdateLeftPanelForTab(activeTab, data)
-    end
-
-    local divW = w - DP * 2
-    if divW < 20 then divW = 400 end
-
-    if activeTab == "story" then
-        SM.LayoutStoryTab(data, w, contentW, visibleContentW)
-    elseif activeTab == "journal" then
-        SM.LayoutJournalTab(data, w, contentW, visibleContentW)
-    elseif activeTab == "scarlet" then
-        SM.LayoutScarletTab(data, w, contentW, visibleContentW)
-    elseif activeTab == "progress" then
-        SM.LayoutProgressTab(data, w, contentW, visibleContentW)
-    end
-end
-
--- ── Tab hover + click handlers ──────────────────────────────────────────────
--- silent: the caller already played the tab sound (the Forever side tabs do).
-function SM.SelectDetailTab(tab, silent)
-    if activeTab == tab or not currentStoryData then return end
-    if not silent then PlaySound(SOUNDKIT.IG_CHARACTER_INFO_TAB) end
-    SM.SetActiveTab(tab)
-    detailScroll:SetVerticalScroll(0)
-    SM.LayoutDetailTab()
-end
 
 if skinLayout then
     SM.ForeverWindow.AddDetailTabs(storyFrame, function(tab) SM.SelectDetailTab(tab, true) end)
 end
-
-tabStoryHit:SetScript("OnEnter", function()
-    if activeTab ~= "story" then tabStoryLabel:SetTextColor(1, 1, 1) end
-end)
-tabStoryHit:SetScript("OnLeave", function()
-    if activeTab ~= "story" then tabStoryLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3]) end
-end)
-tabStoryHit:SetScript("OnClick", function() SM.SelectDetailTab("story") end)
-
-tabProgressHit:SetScript("OnEnter", function()
-    if activeTab ~= "progress" then tabProgressLabel:SetTextColor(1, 1, 1) end
-end)
-tabProgressHit:SetScript("OnLeave", function()
-    if activeTab ~= "progress" then tabProgressLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3]) end
-end)
-tabProgressHit:SetScript("OnClick", function() SM.SelectDetailTab("progress") end)
-
-tabJournalHit:SetScript("OnEnter", function()
-    if activeTab ~= "journal" then tabJournalLabel:SetTextColor(1, 1, 1) end
-end)
-tabJournalHit:SetScript("OnLeave", function()
-    if activeTab ~= "journal" then tabJournalLabel:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3]) end
-end)
-tabJournalHit:SetScript("OnClick", function() SM.SelectDetailTab("journal") end)
-
-tabScarletHit:SetScript("OnEnter", function()
-    if activeTab ~= "scarlet" then tabScarletLabel:SetTextColor(1, 1, 1) end
-end)
-tabScarletHit:SetScript("OnLeave", function()
-    if activeTab ~= "scarlet" then tabScarletLabel:SetTextColor(C_SCARLET[1], C_SCARLET[2], C_SCARLET[3]) end
-end)
-tabScarletHit:SetScript("OnClick", function() SM.SelectDetailTab("scarlet") end)
-
--- ── Main entry point ────────────────────────────────────────────────────────
-function SM.UpdateStoryDetail(data)
-    -- Another story, or the start page, opens at its top. Kept where the
-    -- last page was scrolled to, it started there and crept up as its page
-    -- was measured again (SM.FitDetailPageTo) and came out shorter.
-    if data ~= currentStoryData then detailScroll:SetVerticalScroll(0) end
-    if not data then
-        currentStoryData = nil
-        SM.ShowDetail(false)
-        -- Hide all tab elements
-        for _, el in ipairs(storyElements) do el:Hide() end
-        for _, el in ipairs(journalElements) do el:Hide() end
-        for _, entry in ipairs(sJournalEntries) do entry.title:Hide(); entry.body:Hide(); if entry.voice then entry.voice:Hide() end end
-        for _, el in ipairs(progressElements) do el:Hide() end
-        for _, el in ipairs(scarletElements) do el:Hide() end
-        for _, entry in ipairs(sScarletSections) do entry.title:Hide(); entry.body:Hide() end
-        for _, row in ipairs(sScarletHuntRows) do row.text:Hide(); row.strike:Hide() end
-        SM.HideChapterTrack()
-        sTrackBtn:Hide(); sCompleteText:Hide()
-        SM.SetSecureOverlayActive(false)
-        dCompleteText:Hide()
-        introText:SetText(SM.ShowFinishedIntro() and L["Intro Text Complete"] or L["Intro Text"])
-        SetIntroVisible(true)
-        heroIcon:SetTexture(nil)
-        smHeaderSub:SetText("")
-        SM.SetActiveTab("story")
-        -- Hide tabs on intro page
-        tabStoryLabel:Hide(); tabProgressLabel:Hide(); tabJournalLabel:Hide()
-        tabStoryHit:Hide(); tabProgressHit:Hide(); tabJournalHit:Hide()
-        tabScarletLabel:Hide(); tabScarletHit:Hide()
-        if SM.ForeverWindow then SM.ForeverWindow.ShowStory(nil) end
-        LayoutIntro()
-        C_Timer.After(0, function()
-            local w = detailScroll:GetWidth()
-            if w > 20 then
-                detailChild:SetWidth(w)
-            end
-            C_Timer.After(0, function()
-                LayoutIntro()
-            end)
-        end)
-        return
-    end
-
-    currentStoryData = data
-    SetIntroVisible(false); SM.ShowDetail(true)
-    tabStoryLabel:Show(); tabProgressLabel:Show(); tabJournalLabel:Show()
-    tabStoryHit:Show(); tabProgressHit:Show(); tabJournalHit:Show()
-
-    local showScarletTab = data.secretTab == true
-        and SM.IsScarletCrusaderRevealed and SM.IsScarletCrusaderRevealed()
-    tabScarletLabel:SetShown(showScarletTab)
-    tabScarletHit:SetShown(showScarletTab)
-    if activeTab == "scarlet" and not showScarletTab then
-        SM.SetActiveTab("story")
-    end
-    if SM.ForeverWindow then SM.ForeverWindow.ShowStory(data, showScarletTab) end
-
-    -- Portrait icon (creature portrait or texture)
-    heroIcon:SetTexture(nil)
-    if data.portraitDisplayID then
-        heroIcon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-        SetPortraitTextureFromCreatureDisplayID(heroIcon, data.portraitDisplayID)
-        if not heroIcon:GetTexture() then
-            local fallback = data.race and HERITAGE_ICON_BY_RACE[data.race]
-            heroIcon:SetTexCoord(0.16, 0.84, 0.12, 0.88)
-            if not (fallback and SM.SafeSetTexture(heroIcon, fallback)) then
-                SM.SafeSetTexture(heroIcon, HERITAGE_ICON_FALLBACK)
-            end
-        end
-    else
-        local iconID
-        if data.achievementID then
-            local _,_,_,_,_,_,_,_,_,achIcon = GetAchievementInfo(data.achievementID)
-            if achIcon and achIcon ~= 0 then iconID = achIcon end
-        end
-        iconID = data.icon or iconID
-        if iconID and iconID ~= 0 then
-            heroIcon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-            if not SM.SafeSetTexture(heroIcon, iconID) then
-                local fallback = data.race and HERITAGE_ICON_BY_RACE[data.race]
-                heroIcon:SetTexCoord(0.16, 0.84, 0.12, 0.88)
-                if not (fallback and SM.SafeSetTexture(heroIcon, fallback)) then
-                    SM.SafeSetTexture(heroIcon, HERITAGE_ICON_FALLBACK)
-                end
-            end
-        else
-            local fallback = data.race and HERITAGE_ICON_BY_RACE[data.race]
-            heroIcon:SetTexCoord(0.16, 0.84, 0.12, 0.88)
-            if not (fallback and SM.SafeSetTexture(heroIcon, fallback)) then
-                SM.SafeSetTexture(heroIcon, HERITAGE_ICON_FALLBACK)
-            end
-        end
-    end
-
-    local displayTitle = data.title
-    if (not displayTitle or displayTitle == "") and data.achievementID then
-        local _, achName = GetAchievementInfo(data.achievementID)
-        if achName then displayTitle = achName end
-    end
-
-    smHeaderSub:SetText("")
-    dTitle:SetText(displayTitle)
-    SM.ApplyAdventureCoverFrame(adventureCoverFrame, data, displayTitle)
-    sIntro:SetText(SM.GetStoryIntroText(data))
-
-    -- Layout the active tab
-    SM.ScheduleLayout(function()
-        local w = detailChild:GetWidth()
-        if w > 20 then sIntro:SetWidth(w - CP * 2) end
-        SM.LayoutDetailTab()
-    end)
-end
-
--- ════════════════════════════════════════════════════════════════════════════
--- Left panel: category dividers + card building
--- ════════════════════════════════════════════════════════════════════════════
-
-function SM.RefreshCurrentStoryDetail(data)
-    if storyFrame:IsShown() and currentStoryData and (not data or currentStoryData == data) then
-        SM.UpdateStoryDetail(currentStoryData)
-    end
-end
+SM.SetUpDetailTabs()
 
 storyFrame:SetScript("OnShow", function()
     PlaySound(SOUNDKIT.IG_MAINMENU_OPEN)
