@@ -3,7 +3,7 @@ local L = SM.L
 
 -- What a Legacy quest card (LegacyQuestCard.lua) says about its quest: the
 -- objective, and the dungeon or raid it's done in. The story list's search
--- (StoryList.lua) reads the same text.
+-- (StorySearch.lua) reads the same text.
 
 -- The quest's objective line in the client's language, with the game's $
 -- tokens filled in: Data/Forever/QuestText/<locale>.lua, which only the

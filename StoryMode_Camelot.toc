@@ -138,6 +138,7 @@ Code\UI\JournalTab.lua
 Code\UI\ScarletTab.lua
 Code\UI\ProgressTab.lua
 Code\UI\ChapterTrack.lua
+Code\UI\StorySearch.lua
 Code\UI\StoryList.lua
 Code\UI\StoryTrackButton.lua
 Code\UI\StoryDetail.lua

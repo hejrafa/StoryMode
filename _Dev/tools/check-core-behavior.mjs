@@ -10,6 +10,7 @@ const requiredModules = [
   "Code\\UI\\Pools.lua",
   "Code\\UI\\Tooltip.lua",
   "Code\\UI\\LoadingScreenBrowser.lua",
+  "Code\\UI\\StorySearch.lua",
   "Code\\UI\\StoryList.lua",
 ];
 const maxStoryModeLocals = 160;
