@@ -28,6 +28,7 @@ SM.ForeverStoryLevels = {
     ["Lost in Battle"] = { 14, 20 },
     ["Lost in the Thicket"] = { 21, 31 },
     ["Master of the Wild Leather"] = { 30, 55 },
+    ["Mechanical Romance"] = { 55, 62 },
     ["Nothing But The Truth"] = { 37, 42 },
     ["Poor Old Blanchy"] = { 8, 14 },
     ["Raene's Cleansing"] = { 18, 30 },

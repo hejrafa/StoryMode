@@ -103,6 +103,7 @@ Data\Forever\ExcavationSiteData.lua
 Data\Forever\HallOfThanesData.lua
 Data\Forever\DawnWakerData.lua
 Data\Forever\StrahnbradData.lua
+Data\Forever\MechanicalRomanceData.lua
 Code\Core\Compatibility.lua
 Code\Core\VoicePacks.lua
 Code\Core\SavedVariables.lua

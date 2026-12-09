@@ -108,6 +108,7 @@ local contentRegistry = {
     { key = "ForeverDalaranData", category = "Short Stories" },
     { key = "ForeverHallOfThanesData", category = "Short Stories" },
     { key = "ForeverStrahnbradData", category = "Short Stories" },
+    { key = "ForeverMechanicalRomanceData", category = "Short Stories" },
 
     { key = "SylvanasData", category = "Character Stories" },
     { key = "JainaData", category = "Character Stories" },
