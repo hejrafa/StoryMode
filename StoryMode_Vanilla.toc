@@ -97,6 +97,7 @@ Code\UI\LegacyQuestCard.lua
 Code\UI\QuestCard.lua
 Code\UI\LeftContextPanel.lua
 Code\UI\StoryTab.lua
+Code\UI\ReadingVolumes.lua
 Code\UI\ReadAloud.lua
 Code\UI\JournalTab.lua
 Code\UI\ScarletTab.lua
