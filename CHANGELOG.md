@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.2.2
+
+### Stories
+- About 200 quest cards that wait for another quest now say which one to complete first, and offer Track Quest only once you can pick the quest up, instead of sending you to a quest giver who has nothing for you yet. Among them are the first quests of 99 chapters that carry on another chapter's chain, such as The Eastern Kingdoms in The Warchief's Rescue, and the Blackrock Depths side quests in The Princess of Ironforge
+- For the Horde, The Scarlet Crusade's Tyr's Hand starts with the errands Nathanos Blightcaller asks for first: To Kill With Purpose, Un-Life's Little Annoyances and The Ranger Lord's Behest, then Duskwing, Oh How I Hate Thee... and The Corpulent One, then The Call to Command. Ramstein is a side quest at the end of the chapter
+- The Key to Scholomance adds Tinkee Steamboil's errands before Egg Freezing
+- In The Shady Rest Inn, Paval Reethe comes before The Black Shield, and in The Warrior's Trials, Brutal Hauberk comes after Brutal Armor
+- On Burning Crusade Classic, The Brazier of Invocation has its steps for Alliance shamans and Horde paladins
+- Quests for a profession, such as The Spectral Chalice for miners, show only if you have that profession, or once they're in your quest log or done
+- Dark Iron Legacy's tracking says to come to Blackrock Mountain as a ghost, since Franclorn Forgewright only appears to ghosts
+
+### Narration
+- Middle-click the minimap button to stop the Journal's reading, and middle-click it again to replay it from where it stopped, as with Spoken. Its tooltip says so, and launchers such as Titan Panel take the middle-click too
+- Text to speech reads one sentence at a time, so a replay starts at the sentence it stopped in. A voice pack's recording starts its line again
+
+### WoW Forever
+- The story search also reads what each quest asks you to do, so searching Overmaster Pyron's name finds Disharmony of Flame for the Horde
+- Searching "Attunement" finds Onyxia's attunement quests
+- Agamaggan's Blood no longer says Razorfen Downs, since its blood is found outside the dungeon
+- Azshara Reclaimed starts with Eyes of the Sentinels, Slay the Spitelash comes earlier, and Beneath Nordrassil leads to Get to the Roots of It
+- The Dying God adds the other errands of Ketharas and Hyacinth
+- The Fate of Zephras adds Unwanted and Unworthy, and Strahnbrad Mystery adds WANTED: Syndicate Personnel
+- A New Plague adds Deathguard Linnea's two patrols before The Wrath of Rath'mael
+- The Valley of Bones shows Stealing Supplies to the Horde too
+
+### Fixes
+- A side quest waits only for the quests the game asks for: Test of Endurance no longer says to finish Compendium of the Fallen first
+- A side quest no longer counts as done because a later quest is: All Along the Watchtowers waits for Clear the Way, and the second Dark Iron Legacy for the first
+- The druids' A Lesson to Learn counts the right quest for each faction
+
+### Localization
+- All new text is in every client language
+
+### Maintenance
+- Bumped addon metadata to `2.2.2`
+- The quest card and window code is split into smaller files
+- A new check plays every story as every race and class and compares its quest order with the game's
+
 ## 2.2.1
 
 ### Stories
