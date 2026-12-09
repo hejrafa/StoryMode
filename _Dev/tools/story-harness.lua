@@ -767,7 +767,7 @@ if mode == "sentences" then
         local lines, pieces, odd, shown = 0, 0, {}, 0
         for row in io.lines(root .. "/Locales/" .. loc .. ".lua") do
             local value = row:match('^L%[".-"%]%s*=%s*"(.*)"$')
-            if value and value:find("\\n\\n", 1, true) and not row:find('^L%["Release Notes') then
+            if value and value:find("\\n\\n", 1, true) then
                 value = value:gsub('\\"', '"'):gsub("\\n", "\n")
                 for line in value:gmatch("[^\n]+") do
                     local parts = SM.SplitJournalSentences(line)

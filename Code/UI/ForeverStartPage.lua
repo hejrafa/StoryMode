@@ -16,11 +16,8 @@ local UpdateJournalPage, GetAtlasFile = window.UpdateJournalPage, window.GetAtla
 -- chapter's title, the letter ending in its closing, and a red wax seal with
 -- the Story Mode rune pressed into the page's bottom left corner, across from
 -- the page number and not quite straight, all in the spellbook's ink. The
--- seal warms under the mouse, and a click on it opens hidden pages turned by
--- the same paging control: the credits, centred like a film's, then each
--- version's release notes, newest first, a page each (more where they run
--- long; each L["Release Notes <version>"], made from CHANGELOG.md by
--- _Dev/tools/release-notes.mjs). Back from the credits is the letter.
+-- seal warms under the mouse, and a click on it opens a hidden page: the
+-- credits, centred like a film's. Back from the credits is the letter.
 -- Page 2 has the settings, laid out like DialogueUI's: under a Settings
 -- heading with the spellbook's divider, a list on the left two thirds and,
 -- right of a rule (the divider's line turned upright, fading out at both
@@ -49,13 +46,6 @@ local START = {
     -- The credits: under the title and subline, a role in faint ink, its
     -- names in a larger hand, and space before the next role.
     creditsTop = 26, roleGap = 4, nameGap = 2, creditGap = 18, roleAlpha = 0.7, contactH = 18,
-    -- The release notes: their line spacing, the room kept above the page's
-    -- bottom for the paging control, and the page's height before layout.
-    notesSpacing = 3, notesBottom = 44, pageFallback = 490,
-    -- A bullet's text hangs in a column this far in, so its wrapped lines
-    -- line up under its first; a little space between bullets and more
-    -- between sections.
-    bulletIndent = 14, bulletGap = 4, sectionGap = 14,
     seal = { file = "Interface\\AddOns\\StoryMode\\Art\\Decor\\wax_seal", size = 84, x = 64, y = 72, byX = 56, byY = -4, turn = -0.14 }, -- _Dev/art/wax-seal.py
     -- splitH: the settings list and the rule beside it, tall enough for
     -- nine rows. More (a voice pack's Narration and Text to speech both
@@ -591,7 +581,7 @@ local function ShowStartPageNumber(n)
     startPage.page, startPage.hidden = n, false
     startPage.first:SetShown(n == 1 or not startPage.pager)
     startPage.second:SetShown(n == 2 or not startPage.pager)
-    if startPage.third then startPage.third:Hide() end
+    if startPage.credits then startPage.credits:Hide() end
     -- One divider per page shown: under the letter's greeting, under Settings.
     local width, used = startPage.contentW or 0, 0
     if n == 1 or not startPage.pager then
@@ -611,92 +601,18 @@ local function ShowStartPageNumber(n)
     end
 end
 
--- A page of notes, laid out in the notes area: headings across the page,
--- and bullets as a dot with the text in its own column beside it. The
--- strings are made as pages need them and kept.
-local function NoteHeading(i)
-    local heading = startPage.noteHeadings[i]
-    if not heading then
-        heading = InkedText(startPage.notesArea, "QuestFont")
-        heading:SetJustifyH("LEFT")
-        heading:SetSpacing(START.notesSpacing)
-        startPage.noteHeadings[i] = heading
-    end
-    return heading
-end
-
-local function NoteBullet(i)
-    local bullet = startPage.noteBullets[i]
-    if not bullet then
-        bullet = { dot = InkedText(startPage.notesArea, "QuestFont"), text = InkedText(startPage.notesArea, "QuestFont") }
-        bullet.dot:SetText("•")
-        bullet.text:SetJustifyH("LEFT")
-        bullet.text:SetSpacing(START.notesSpacing)
-        startPage.noteBullets[i] = bullet
-    end
-    return bullet
-end
-
-local function ShowNotes(lines)
-    local width, area = startPage.contentW or 0, startPage.notesArea
-    local y, headings, bullets = 0, 0, 0
-    for _, line in ipairs(lines) do
-        y = y + line.gap
-        if line.kind == "heading" then
-            headings = headings + 1
-            local heading = NoteHeading(headings)
-            heading:ClearAllPoints()
-            heading:SetPoint("TOPLEFT", area, "TOPLEFT", 0, -y)
-            heading:SetWidth(width)
-            heading:SetText(line.text)
-            heading:Show()
-            y = y + (heading:GetStringHeight() or 0)
-        else
-            bullets = bullets + 1
-            local bullet = NoteBullet(bullets)
-            bullet.dot:ClearAllPoints()
-            bullet.dot:SetPoint("TOPLEFT", area, "TOPLEFT", 0, -y)
-            bullet.text:ClearAllPoints()
-            bullet.text:SetPoint("TOPLEFT", area, "TOPLEFT", START.bulletIndent, -y)
-            bullet.text:SetWidth(width - START.bulletIndent)
-            bullet.text:SetText(line.text)
-            bullet.dot:Show()
-            bullet.text:Show()
-            y = y + (bullet.text:GetStringHeight() or 0)
-        end
-    end
-    for i = headings + 1, #startPage.noteHeadings do startPage.noteHeadings[i]:Hide() end
-    for i = bullets + 1, #startPage.noteBullets do
-        startPage.noteBullets[i].dot:Hide()
-        startPage.noteBullets[i].text:Hide()
-    end
-end
-
--- Shows hidden page n behind the seal: the credits (1), or a page of a
--- version's notes under its heading, the paging control counting these.
-local function ShowHiddenPage(n)
-    local pages = startPage.hiddenPages or { { kind = "credits" } }
-    n = math.max(1, math.min(n, #pages))
-    startPage.hidden, startPage.hiddenPage = true, n
+-- Shows the hidden page behind the seal, the credits. The paging control
+-- stays, at 1 of 1, for its back arrow, which leads to the letter.
+local function ShowCredits()
+    startPage.hidden = true
     startPage.first:Hide()
     startPage.second:Hide()
-    startPage.third:Show()
-    local entry = pages[n]
-    local credits = entry.kind == "credits"
-    startPage.creditsFrame:SetShown(credits)
-    startPage.notesFrame:SetShown(not credits)
-    local used = 0
-    if not credits then
-        startPage.notesTitle:SetText(L["Release Notes Version"]:format(entry.version))
-        ShowNotes(entry.lines)
-        used = 1
-        window.PlaceJournalDivider(used, startPage.notesTitle, startPage.contentW or 0)
-    end
-    window.HideJournalDividers(used + 1)
+    startPage.credits:Show()
+    window.HideJournalDividers(1)
     local pager = startPage.pager
     if pager then
-        pager:SetMaxPages(#pages)
-        pager.currentPage = n
+        pager:SetMaxPages(1)
+        pager.currentPage = 1
         pager:UpdateControls()
     end
 end
@@ -705,10 +621,10 @@ local startHost = {}
 function startHost:OnPageChanged()
     local pager = startPage.pager
     if not pager then return end
-    if startPage.hidden then ShowHiddenPage(pager:GetCurrentPage()) else ShowStartPageNumber(pager:GetCurrentPage()) end
+    if startPage.hidden then ShowCredits() else ShowStartPageNumber(pager:GetCurrentPage()) end
 end
 
--- Back from the first hidden page is the letter: the paging control's back
+-- Back from the credits is the letter: the paging control's back
 -- arrow stays on there, and leads out.
 local function BackToLetter()
     if SOUNDKIT then PlaySound(SOUNDKIT.IG_ABILITY_PAGE_TURN) end
@@ -725,7 +641,8 @@ local function CreateStartPager(parent)
     pager:SetPoint("BOTTOMRIGHT", journal.page, "BOTTOMRIGHT", -JOURNAL.pager.right, JOURNAL.pager.bottom)
     pager:SetFrameLevel(parent:GetFrameLevel() + 20)
     pager.spacing = 8
-    pager.hideWhenSinglePage = true
+    -- Shown on the credits too, a single page, for the back arrow.
+    pager.hideWhenSinglePage = false
     if SOUNDKIT then
         pager.prevPageSound = SOUNDKIT.IG_ABILITY_PAGE_TURN
         pager.nextPageSound = SOUNDKIT.IG_ABILITY_PAGE_TURN
@@ -740,7 +657,7 @@ local function CreateStartPager(parent)
         hooksecurefunc(pager, "UpdateControls", function(self)
             if startPage.hidden then self.PrevPageButton:SetEnabled(true) end
         end)
-        prev:HookScript("PreClick", function() startPage.leaving = startPage.hidden and startPage.hiddenPage == 1 end)
+        prev:HookScript("PreClick", function() startPage.leaving = startPage.hidden end)
         prev:HookScript("OnClick", function()
             if startPage.leaving then
                 startPage.leaving = false
@@ -778,7 +695,7 @@ local function BuildStartPage(parent)
     -- takes its height from the page and its place across from the letter.
     startPage.sealSpot = CreateFrame("Frame", nil, first)
     -- Under the mouse the wax catches a warm light: the seal again, added on
-    -- top. A click turns to the hidden page.
+    -- top. A click turns to the credits.
     local glow = first:CreateTexture(nil, "ARTWORK", nil, 1)
     glow:SetTexture(START.seal.file)
     glow:SetSize(START.seal.size, START.seal.size)
@@ -804,7 +721,7 @@ local function BuildStartPage(parent)
     sealButton:SetScript("OnClick", function()
         if not startPage.pager then return end
         if SOUNDKIT then PlaySound(SOUNDKIT.IG_ABILITY_PAGE_TURN) end
-        ShowHiddenPage(1)
+        ShowCredits()
     end)
     startPage.sealButton = sealButton
 
@@ -833,12 +750,10 @@ local function BuildStartPage(parent)
         startPage.rows[#startPage.rows + 1] = CreateRow(startPage.list, def)
     end
 
-    -- The hidden pages, behind the seal: the credits, and a page for notes.
-    local third = CreateFrame("Frame", nil, page)
-    third:SetAllPoints(page)
-    third:Hide()
-    local credits = CreateFrame("Frame", nil, third)
-    credits:SetAllPoints(third)
+    -- The hidden page, behind the seal: the credits.
+    local credits = CreateFrame("Frame", nil, page)
+    credits:SetAllPoints(page)
+    credits:Hide()
     startPage.creditsTitle = InkedText(credits, "QuestFont_Huge")
     startPage.creditsTitle:SetJustifyH("CENTER")
     startPage.creditsTitle:SetText(L["Addon Name"])
@@ -867,30 +782,7 @@ local function BuildStartPage(parent)
             startPage.creditLines[#startPage.creditLines + 1] = { kind = "contact", text = ContactBox(credits, credit.contact) }
         end
     end
-    local notes = CreateFrame("Frame", nil, third)
-    notes:SetAllPoints(third)
-    startPage.notesTitle = InkedText(notes, "QuestFont_Large")
-    startPage.notesTitle:SetJustifyH("LEFT")
-    startPage.notesArea = CreateFrame("Frame", nil, notes)
-    startPage.noteHeadings, startPage.noteBullets = {}, {}
-    -- Measures notes for the pages, unseen.
-    startPage.notesMeasure = InkedText(notes, "QuestFont")
-    startPage.notesMeasure:SetJustifyH("LEFT")
-    startPage.notesMeasure:SetSpacing(START.notesSpacing)
-    startPage.notesMeasure:SetAlpha(0)
-    -- Every version's notes, newest first: each L["Release Notes x.y.z"].
-    local versions = {}
-    for key in pairs(L) do
-        if type(key) == "string" then
-            local a, b, c = key:match("^Release Notes (%d+)%.(%d+)%.(%d+)$")
-            if a then
-                versions[#versions + 1] = { key = key, version = a .. "." .. b .. "." .. c, order = tonumber(a) * 1e6 + tonumber(b) * 1e3 + tonumber(c) }
-            end
-        end
-    end
-    table.sort(versions, function(x, y) return x.order > y.order end)
-    startPage.versions = versions
-    startPage.third, startPage.creditsFrame, startPage.notesFrame = third, credits, notes
+    startPage.credits = credits
 
     startPage.frame, startPage.first, startPage.second = page, first, second
     startPage.pager = CreateStartPager(page)
@@ -899,71 +791,14 @@ local function BuildStartPage(parent)
     if scroll and startPage.pager then
         scroll:HookScript("OnMouseWheel", function(_, delta)
             if not (startPage.shown and page:IsVisible()) then return end
-            if startPage.hidden and delta > 0 and startPage.hiddenPage == 1 then
-                BackToLetter()
+            if startPage.hidden then
+                if delta > 0 then BackToLetter() end
                 return
             end
             if delta > 0 then startPage.pager:PreviousPage() else startPage.pager:NextPage() end
         end)
     end
     page:SetShown(startPage.shown)
-end
-
--- Cuts release notes into pages no taller than room at width, measured with
--- measure. The notes are sections (split at blank lines) of a heading and
--- bullets ("• "), a bullet's text in a column bulletIndent in. A section goes
--- whole onto a page if it fits there, else onto the next; one taller than a
--- page flows on a line at a time, never leaving a heading without its first
--- bullet. Returns the pages, each a list of { kind, text, gap } lines, gap
--- the space above the line.
-function window.SplitToPages(text, measure, width, room)
-    local sections, current = {}, nil
-    for line in (text .. "\n"):gmatch("(.-)\n") do
-        if line == "" then
-            current = nil
-        else
-            if not current then
-                current = {}
-                sections[#sections + 1] = current
-            end
-            local bullet = line:match("^• (.*)$")
-            current[#current + 1] = bullet and { kind = "bullet", text = bullet } or { kind = "heading", text = line }
-        end
-    end
-    local function Height(line)
-        measure:SetWidth(line.kind == "bullet" and width - START.bulletIndent or width)
-        measure:SetText(line.text)
-        return measure:GetStringHeight() or 0
-    end
-    local pages, page, used = {}, nil, 0
-    local function NewPage()
-        page, used = {}, 0
-        pages[#pages + 1] = page
-    end
-    NewPage()
-    for _, section in ipairs(sections) do
-        local heights, total = {}, 0
-        for i, line in ipairs(section) do
-            heights[i] = Height(line)
-            total = total + heights[i] + ((i > 1 and line.kind == "bullet") and START.bulletGap or 0)
-        end
-        if #page > 0 and used + START.sectionGap + total > room and total <= room then NewPage() end
-        for i, line in ipairs(section) do
-            local function Gap()
-                if #page == 0 then return 0 end
-                if i == 1 then return START.sectionGap end
-                return line.kind == "bullet" and START.bulletGap or 0
-            end
-            local need = Gap() + heights[i]
-            if line.kind == "heading" and section[i + 1] then need = need + START.bulletGap + heights[i + 1] end
-            if #page > 0 and used + need > room then NewPage() end
-            local gap = Gap()
-            page[#page + 1] = { kind = line.kind, text = line.text, gap = gap }
-            used = used + gap + heights[i]
-        end
-    end
-    if #page == 0 then pages[#pages] = nil end
-    return pages
 end
 
 -- Whether the start page can be a journal page (the spellbook art loaded).
@@ -1078,7 +913,7 @@ function window.LayoutStartPage(parent, padding)
 
     LayoutRows()
 
-    -- The hidden pages. The credits: the title and subline as page 1's
+    -- The credits, behind the seal: the title and subline as page 1's
     -- header, then each role and its names, centred down the page.
     startPage.creditsTitle:ClearAllPoints()
     startPage.creditsTitle:SetPoint("TOP", parent, "TOP", 0, -START.titleTop)
@@ -1090,27 +925,8 @@ function window.LayoutStartPage(parent, padding)
         Span(line.text, above, gap)
         above, last = line.text, line.kind
     end
-    -- The notes: the version under its divider, then its text, cut into
-    -- pages that fit above the paging control.
-    startPage.notesTitle:ClearAllPoints()
-    startPage.notesTitle:SetPoint("TOPLEFT", parent, "TOPLEFT", padding, -START.headingTop)
-    startPage.notesTitle:SetWidth(width)
-    startPage.notesTitle:SetText(L["Release Notes Version"]:format("0.0.0"))
-    local area = startPage.notesArea
-    area:ClearAllPoints()
-    area:SetPoint("TOPLEFT", startPage.notesTitle, "BOTTOMLEFT", 0, -START.textGap)
-    area:SetSize(math.max(1, width), 1)
-    local pageH = journal.page and journal.page:GetHeight() or 0
-    if pageH < 200 then pageH = START.pageFallback end
-    local room = pageH - START.headingTop - (startPage.notesTitle:GetStringHeight() or 16) - START.textGap - START.notesBottom
-    startPage.hiddenPages = { { kind = "credits" } }
-    for _, entry in ipairs(startPage.versions) do
-        for _, part in ipairs(window.SplitToPages(L[entry.key], startPage.notesMeasure, width, room)) do
-            startPage.hiddenPages[#startPage.hiddenPages + 1] = { kind = "notes", version = entry.version, lines = part }
-        end
-    end
 
-    if startPage.hidden then ShowHiddenPage(startPage.hiddenPage) else ShowStartPageNumber(startPage.page) end
+    if startPage.hidden then ShowCredits() else ShowStartPageNumber(startPage.page) end
     startPage.frame:SetShown(startPage.shown)
     return startPage.pager and startPage.text or list
 end
@@ -1125,6 +941,6 @@ function window.ShowStartPage(shown)
     journal.start = shown
     UpdateJournalPage()
     if shown and startPage.frame then
-        if startPage.hidden then ShowHiddenPage(startPage.hiddenPage) else ShowStartPageNumber(startPage.page) end
+        if startPage.hidden then ShowCredits() else ShowStartPageNumber(startPage.page) end
     end
 end
