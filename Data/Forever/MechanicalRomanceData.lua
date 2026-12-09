@@ -29,7 +29,7 @@ SM.ForeverMechanicalRomanceData = {
     description = "On Land's End Beach, at the southern tip of Tanaris, a strange mech lies half-buried in the sand. Nobody in Gadgetzan built it. A label on its side says it belongs to D.E.L.T.A., the Deepsea Exploration and Liquefaction Technologies Alliance, whoever they are.\n\nOut past the breakers stands a lighthouse, and somewhere beyond it, an oil rig. Someone out there is working on something big, and could use an earnest intern.",
     zone = "Tanaris / Winterspring / Burning Steppes",
     expansion = "Classic",
-    recommendedLevel = { min = 55, max = 62 },
+    recommendedLevel = { min = 55, max = 60 },
     requiredLevel = 55,
     gameVersions = { forever = true },
     achievements = {},

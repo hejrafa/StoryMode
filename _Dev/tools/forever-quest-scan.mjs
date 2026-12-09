@@ -929,6 +929,7 @@ async function writeStoryLevels() {
       ranges.set(unescapeLuaString(match[1]), [Number(match[2]), Number(match[3])]);
     }
   }
+  const MAX_PLAYER_LEVEL = 60;
   const stories = await loadForeverStories([]);
   const missing = only ? new Set(only) : null;
   for (const story of stories) {
@@ -943,7 +944,8 @@ async function writeStoryLevels() {
       // the rogue's dead drop asks for level 1, but C's letter comes at 20.
       const pickup = levels.minLevel > 0 ? levels.minLevel : levels.level;
       low = Math.min(low, Math.max(pickup, quest.chapterRequiredLevel || 0));
-      high = Math.max(high, levels.level);
+      // Elite quests can sit above the level cap (Rift Away is 62); no player can.
+      high = Math.max(high, Math.min(levels.level, MAX_PLAYER_LEVEL));
     }
     if (high === 0) ranges.delete(story.title);
     else ranges.set(story.title, [low, high]);
