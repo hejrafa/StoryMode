@@ -16,8 +16,8 @@ local SOLID = SM.SOLID_TEXTURE
 local SMTooltip  -- SM.Tooltip, read when the track is made
 
 -- Node ring colors, for ProgressTab.lua's track builder and for
--- LayoutSelectedChapter, which restores each node's color when the
--- selection moves.
+-- UpdateTrackNodes, which restores each node's color when the selection
+-- moves.
 local RING_GREEN_R, RING_GREEN_G, RING_GREEN_B = 0.35, 0.78, 0.28
 local RING_GOLD_R,  RING_GOLD_G,  RING_GOLD_B  = 1.0,  0.82, 0.35
 
@@ -406,15 +406,14 @@ function SM.CreateAchievementRow(parent)
     return row
 end
 
--- ── Render quest cards for selected chapter ─────────────────────────
-LayoutSelectedChapter = function()
-    local data = SM.GetCurrentStoryData()
-    if not data then return end
-    local chapters = SM.GetAllChapters(data)
-    local ch = chapters[dSelectedChapter]
-    if not ch then return end
+-- ── The selected chapter ────────────────────────────────────────────
+-- LayoutSelectedChapter (at the end) lays out the selected chapter a step at
+-- a time: the track's arrows and nodes, the chapter's title, summary and
+-- note, its Mark as Viewed button and achievement, its quest cards and Legacy
+-- challenge cards, and last the page's height.
 
-    -- Update nav arrow enabled state
+-- The arrows either side of the track, lit where there's a chapter to step to.
+local function UpdateTrackArrows()
     local canGoLeft = dSelectedChapter > 1
     local canGoRight = dSelectedChapter < dTrackChapterCount
     dTrackLeftBtn:SetEnabled(canGoLeft)
@@ -423,24 +422,29 @@ LayoutSelectedChapter = function()
     dTrackRightBtn:SetEnabled(canGoRight)
     dTrackRightTex:SetVertexColor(canGoRight and 0.85 or 0.3, canGoRight and 0.75 or 0.25, canGoRight and 0.55 or 0.2)
     dTrackRightTex:SetAlpha(canGoRight and 1.0 or 0.3)
+end
 
-    -- Update track selection visuals: selected node gets gold ring + glow.
-    -- Deselected nodes get their completion-state ring color restored.
-    -- Retail gated nodes (with prerequisites) use squareBorder instead of ring.
-    local function SetNodeBorder(node, r, g, b, a)
-        if SM.IsMainlineClient() then
-            node.ring:SetVertexColor(r, g, b)
-        else
-            node.ring:SetVertexColor(1, 1, 1)
-        end
-        local ringAlpha = (SM.IsMainlineClient()) and a or 1.0
-        node.ring:SetAlpha(ringAlpha)
-        node.borderR, node.borderG, node.borderB, node.borderA = r, g, b, ringAlpha
-        if node.isGated then
-            node.squareBorder:SetVertexColor(r, g, b)
-            node.squareBorder:SetAlpha(a)
-        end
+-- A node's ring in a colour (Classic's ring art keeps its own) and, for a
+-- retail chapter with prerequisites, its square border instead.
+local function SetNodeBorder(node, r, g, b, a)
+    if SM.IsMainlineClient() then
+        node.ring:SetVertexColor(r, g, b)
+    else
+        node.ring:SetVertexColor(1, 1, 1)
     end
+    local ringAlpha = (SM.IsMainlineClient()) and a or 1.0
+    node.ring:SetAlpha(ringAlpha)
+    node.borderR, node.borderG, node.borderB, node.borderA = r, g, b, ringAlpha
+    if node.isGated then
+        node.squareBorder:SetVertexColor(r, g, b)
+        node.squareBorder:SetAlpha(a)
+    end
+end
+
+-- The nodes: the selected one gets the gold ring, its glow and the arrow
+-- down to the chapter; the others get back the ring of how far along they
+-- are. WoW Forever's Legacy nodes style themselves.
+local function UpdateTrackNodes(data, chapters)
     for i, node in ipairs(dTrackNodes) do
         if not node:IsShown() then break end
         local thCh = chapters[i]
@@ -466,7 +470,6 @@ LayoutSelectedChapter = function()
         else
             node.activeGlow:Hide()
             node.downArrow:Hide()
-            -- Restore completion-state border color so it doesn't stay gold.
             if thCh then
                 if thCh.loreOnly then
                     if isComp then
@@ -493,14 +496,35 @@ LayoutSelectedChapter = function()
                 thCh ~= nil and select(3, SM.FindNextQuest(data)) == thCh)
         end
     end
+end
 
-    -- Chapter title + summary
+-- The note over a chapter's quests: the level it needs, or (except on WoW
+-- Forever, which keeps only that) its own note, or the quest it waits for.
+-- nil for none.
+local function ChapterNote(ch)
+    local level = ch.requiredLevel
+    if level and (UnitLevel("player") or 0) < level then
+        return string.format(L["Lock Required Level Format"], level)
+    end
+    if SM.ForeverWindow then return nil end
+    if ch.note then return ch.note end
+    local req = ch.prerequisites and SM.GetFirstUnmetChapterPrerequisite(ch)
+    if not req then return nil end
+    local reqQuest = "|cffffd200" .. (req.name or string.format(L["Quest ID Format"], tostring(req.id))) .. "|r"
+    if req.npc then
+        return string.format(L["Lock Speak Pick Up Quest Format"], "|cffffd200" .. req.npc .. "|r", reqQuest)
+    end
+    return string.format(L["Lock Complete Quest Format"], reqQuest)
+end
+
+-- The chapter's title (WoW Forever names it on its node only), its summary
+-- and its note. Forever keeps the summary of a chapter the player hasn't
+-- reached yet to itself, so it doesn't give the story away.
+local function ShowChapterHeader(data, ch)
     dChapterTitle:SetText(ch.chapter)
     dChapterTitle:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-    dChapterTitle:SetShown(not SM.ForeverWindow)  -- Forever names it on its node only
+    dChapterTitle:SetShown(not SM.ForeverWindow)
 
-    -- Forever keeps the summary of a chapter the player hasn't reached yet
-    -- to itself, so it doesn't give the story away.
     local summary = SM.GetChapterText(ch, "summary")
     if summary and not (SM.ForeverWindow and not SM.IsChapterReached(data, ch)) then
         dChapterSummary:SetText(summary)
@@ -509,121 +533,196 @@ LayoutSelectedChapter = function()
         dChapterSummary:Hide()
     end
 
-    local chapterRequiredLevel = ch.requiredLevel
-    local playerLevel = UnitLevel("player") or 0
-    if chapterRequiredLevel and playerLevel < chapterRequiredLevel then
-        dChapterNote:SetText(string.format(L["Lock Required Level Format"], chapterRequiredLevel))
+    local note = ChapterNote(ch)
+    if note then
+        dChapterNote:SetText(note)
         dChapterNote:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
         dChapterNote:Show()
-    elseif SM.ForeverWindow then
-        -- The Forever window keeps only the level lock above the quests.
-        dChapterNote:Hide()
-    elseif ch.note then
-        dChapterNote:SetText(ch.note)
-        dChapterNote:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-        dChapterNote:Show()
-    elseif ch.prerequisites then
-        local req = SM.GetFirstUnmetChapterPrerequisite(ch)
-        if req then
-            local reqQuest = "|cffffd200" .. (req.name or string.format(L["Quest ID Format"], tostring(req.id))) .. "|r"
-            if req.npc then
-                dChapterNote:SetText(string.format(L["Lock Speak Pick Up Quest Format"], "|cffffd200" .. req.npc .. "|r", reqQuest))
-            else
-                dChapterNote:SetText(string.format(L["Lock Complete Quest Format"], reqQuest))
-            end
-            dChapterNote:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-            dChapterNote:Show()
-        else
-            dChapterNote:Hide()
-        end
     else
         dChapterNote:Hide()
     end
-
     if SM.ForeverWindow then
         -- The level lock sits under the summary, or right under the track
         -- when the summary is hidden (the hidden title marks the track's foot).
+        local above = dChapterSummary:IsShown() and dChapterSummary or dChapterTitle
         dChapterNote:ClearAllPoints()
-        dChapterNote:SetPoint("TOPLEFT", dChapterSummary:IsShown() and dChapterSummary or dChapterTitle, "BOTTOMLEFT", 0, -8)
-        dChapterNote:SetPoint("TOPRIGHT", dChapterSummary:IsShown() and dChapterSummary or dChapterTitle, "BOTTOMRIGHT", 0, -8)
+        dChapterNote:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -8)
+        dChapterNote:SetPoint("TOPRIGHT", above, "BOTTOMRIGHT", 0, -8)
     end
+end
 
-    local cdNote, ctNote = SM.GetChapterProgress(ch)
-    local chIsComplete = cdNote == ctNote and ctNote > 0
+-- The lowest of the note, summary and title shown, which what follows hangs from.
+local function HeaderBottom()
+    return dChapterNote:IsShown() and dChapterNote
+        or dChapterSummary:IsShown() and dChapterSummary
+        or dChapterTitle
+end
 
-    -- Mark as Viewed / Mark as Played button
-    if ch.loreOnly or ch.replayable then
-        local btnAnchor = dChapterNote:IsShown() and dChapterNote
-                       or dChapterSummary:IsShown() and dChapterSummary
-                       or dChapterTitle
-        dMarkViewedBtn:ClearAllPoints()
-        dMarkViewedBtn:SetPoint("TOP", btnAnchor, "BOTTOM", 0, -14)
-        if chIsComplete then
-            dMarkViewedBtn:SetText(ch.loreOnly and L["Button Watched"] or L["Button Played"])
-            dMarkViewedBtn:SetScript("OnClick", nil)
-            dMarkViewedBtn:Disable()
-            dMarkViewedBtn:SetAlpha(0.5)
-        elseif ch.loreOnly then
-            dMarkViewedBtn:SetText(L["Button Mark Viewed"])
-            dMarkViewedBtn:SetScript("OnClick", function()
-                SM.SetLoreChapterViewed(data.title, ch.chapter)
-                LayoutSelectedChapter()
-            end)
-            dMarkViewedBtn:Enable()
-            dMarkViewedBtn:SetAlpha(1.0)
-        else
-            dMarkViewedBtn:SetText(L["Button Mark Played"])
-            dMarkViewedBtn:SetScript("OnClick", function()
-                SM.SetChapterPlayed(data.title, ch.chapter)
-                LayoutSelectedChapter()
-            end)
-            dMarkViewedBtn:Enable()
-            dMarkViewedBtn:SetAlpha(1.0)
-        end
-        dMarkViewedBtn:Show()
-    else
+-- Mark as Viewed for a lore chapter and Mark as Played for a replayable one,
+-- under the header; Watched or Played, and disabled, once it's done.
+local function ShowMarkViewedButton(data, ch)
+    if not (ch.loreOnly or ch.replayable) then
         dMarkViewedBtn:Hide()
+        return
     end
-
-    -- Achievement reward line — only shown for chapters that also have quest cards.
-    -- Quest-less chapters (achievementID, no quests) use the full card below instead.
-    -- Replayable chapters suppress this row; the button is the sole interaction.
-    local achID = ch.achievementID
-    if achID and #ch.quests > 0 and not ch.replayable then
-        local _, achName, _, achDone, _,_,_,_, _, achIcon = GetAchievementInfo(achID)
-        if achName then
-            dChapterAchievement.achID = achID
-            dChapterAchievement.achieved = achDone
-            if achIcon then
-                dChapterAchievement.icon:SetTexture(achIcon)
-                dChapterAchievement.icon:Show()
-            else
-                dChapterAchievement.icon:Hide()
-            end
-            dChapterAchievement.label:SetText(achName)
-            if achDone then
-                dChapterAchievement.label:SetTextColor(0.45, 0.90, 0.35)
-            else
-                dChapterAchievement.label:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-            end
-            local achHeaderAnchor = dChapterNote:IsShown() and dChapterNote
-                                 or dChapterSummary:IsShown() and dChapterSummary
-                                 or dChapterTitle
-            dChapterAchievement:ClearAllPoints()
-            dChapterAchievement:SetPoint("TOPLEFT", achHeaderAnchor, "BOTTOMLEFT", 0, -8)
-            dChapterAchievement:SetPoint("TOPRIGHT", detailChild, "RIGHT", -CP, 0)
-            dChapterAchievement:Show()
-        else
-            dChapterAchievement:Hide()
-        end
+    local done, total = SM.GetChapterProgress(ch)
+    dMarkViewedBtn:ClearAllPoints()
+    dMarkViewedBtn:SetPoint("TOP", HeaderBottom(), "BOTTOM", 0, -14)
+    if done == total and total > 0 then
+        dMarkViewedBtn:SetText(ch.loreOnly and L["Button Watched"] or L["Button Played"])
+        dMarkViewedBtn:SetScript("OnClick", nil)
+        dMarkViewedBtn:Disable()
+        dMarkViewedBtn:SetAlpha(0.5)
+    elseif ch.loreOnly then
+        dMarkViewedBtn:SetText(L["Button Mark Viewed"])
+        dMarkViewedBtn:SetScript("OnClick", function()
+            SM.SetLoreChapterViewed(data.title, ch.chapter)
+            LayoutSelectedChapter()
+        end)
+        dMarkViewedBtn:Enable()
+        dMarkViewedBtn:SetAlpha(1.0)
     else
-        dChapterAchievement:Hide()
+        dMarkViewedBtn:SetText(L["Button Mark Played"])
+        dMarkViewedBtn:SetScript("OnClick", function()
+            SM.SetChapterPlayed(data.title, ch.chapter)
+            LayoutSelectedChapter()
+        end)
+        dMarkViewedBtn:Enable()
+        dMarkViewedBtn:SetAlpha(1.0)
     end
+    dMarkViewedBtn:Show()
+end
 
-    -- Quest cards — skipped for replayable chapters (button is the sole interaction point)
+-- The achievement a chapter with quests earns, as a line over its cards (not
+-- for a replayable chapter, whose button is all there is). A chapter without
+-- quests shows it as a full card instead (ShowAchievementCard).
+local function ShowAchievementRow(ch)
+    local achID = ch.achievementID
+    if not (achID and #ch.quests > 0 and not ch.replayable) then
+        dChapterAchievement:Hide()
+        return
+    end
+    local _, achName, _, achDone, _,_,_,_, _, achIcon = GetAchievementInfo(achID)
+    if not achName then
+        dChapterAchievement:Hide()
+        return
+    end
+    dChapterAchievement.achID = achID
+    dChapterAchievement.achieved = achDone
+    if achIcon then
+        dChapterAchievement.icon:SetTexture(achIcon)
+        dChapterAchievement.icon:Show()
+    else
+        dChapterAchievement.icon:Hide()
+    end
+    dChapterAchievement.label:SetText(achName)
+    if achDone then
+        dChapterAchievement.label:SetTextColor(0.45, 0.90, 0.35)
+    else
+        dChapterAchievement.label:SetTextColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
+    end
+    dChapterAchievement:ClearAllPoints()
+    dChapterAchievement:SetPoint("TOPLEFT", HeaderBottom(), "BOTTOMLEFT", 0, -8)
+    dChapterAchievement:SetPoint("TOPRIGHT", detailChild, "RIGHT", -CP, 0)
+    dChapterAchievement:Show()
+end
+
+-- The Classic and retail card's look: a check when done, a gold arrow for the
+-- quest in the log or the one to do next, faint for a side quest, and a little
+-- dimmed for the rest.
+local function StyleQuestCard(card, done, current, optional)
+    card.icon:SetSize(14, 14)
+    card.icon:SetDesaturation(0)
+    if done then
+        if not SM.SafeSetAtlas(card.icon, "common-icon-checkmark", false) then
+            SM.SafeSetTexture(card.icon, "Interface\\Buttons\\UI-CheckBox-Check")
+        end
+        card.icon:SetVertexColor(0.45, 0.90, 0.35)
+        card.icon:Show()
+        card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.8)
+        card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.6)
+        card:SetAlpha(1.0)
+    elseif current then
+        SM.SetStoryArrowTexture(card.icon, "right", "money")
+        card.icon:SetVertexColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
+        card.icon:Show()
+        card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
+        card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.7)
+        card:SetAlpha(1.0)
+    elseif optional then
+        card.icon:Hide()
+        card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.4)
+        card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.3)
+        card:SetAlpha(0.55)
+    else
+        card.icon:Hide()
+        card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.6)
+        card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.4)
+        card:SetAlpha(0.8)
+    end
+end
+
+-- Fills a quest card with quest q (the i-th of chapter ch) and shows it: its
+-- names, what its tooltip says, and its state: done, in the log, passed (a
+-- later quest is done), the quest the story sends the player to next, a side
+-- quest, locked (with what it waits for) or later.
+local function FillQuestCard(card, data, ch, i, q, nextQuestID)
+    local qOptional = q.optional == true
+    local qInLog = SM.IsQuestEntryInLog(q)
+    local qDoneDisplay = (not qInLog) and SM.IsQuestEntryComplete(q)
+    local qPassed = (not qInLog) and SM.IsQuestEffectivelyComplete(i, ch.quests)
+    local qIsNextRecommended = false
+    if nextQuestID then
+        for _, questID in ipairs(SM.GetQuestIDs(q)) do
+            if questID == nextQuestID then
+                qIsNextRecommended = true
+                break
+            end
+        end
+    end
+    -- Optional quests aren't locked, except one that needs a particular quest first.
+    local lockReason = (not qDoneDisplay and not qInLog and not qPassed and (not qOptional or q.afterQuest))
+        and SM.GetQuestLockReason(data, ch, i) or nil
+
+    card.title:SetText(q.displayName or q.name)
+    card.npcLabel:SetText(q.npc or "")
+    card.questID = q.id
+    card.questEntry = q
+    card.questCompleteForClick = qDoneDisplay
+    card.storyData = data
+    card.tooltipTitle = q.name
+    card.tooltipNPC = q.npc
+    if qDoneDisplay then
+        card.tooltipStatus = "|cff59c746" .. L["Quest Status Completed"] .. "|r"
+    elseif qInLog then
+        card.tooltipStatus = "|cffffd223" .. L["Quest Status In Progress"] .. "|r"
+    elseif qOptional then
+        card.tooltipStatus = "|cff808080" .. L["Quest Status Optional"] .. "|r"
+    elseif lockReason then
+        card.tooltipStatus = "|cff808080" .. L["Quest Status Not Available"] .. "|r"
+    else
+        card.tooltipStatus = nil
+    end
+    card.tooltipRequirement = lockReason
+
+    if card.SetLegacyState then
+        -- WoW Forever's Legacy cards draw their state themselves.
+        card:SetLegacyState((qDoneDisplay and "done") or (qInLog and "active")
+            or (qPassed and "passed")
+            or (qIsNextRecommended and "next") or (qOptional and "optional")
+            or (lockReason and "locked") or "later", data, ch, q)
+    else
+        StyleQuestCard(card, qDoneDisplay, qInLog or qIsNextRecommended, qOptional)
+    end
+    card:Show()
+end
+
+-- The chapter's quest cards, made as they're needed. A replayable chapter
+-- shows none (its button is all there is), and no chapter shows a quest that
+-- isn't for this character.
+local function ShowQuestCards(data, ch)
     local nextQuest = SM.FindNextQuest(data)
     local nextQuestID = nextQuest and nextQuest.id
-
     for i, q in ipairs(ch.quests) do
         if not dQuestCards[i] then
             dQuestCards[i] = SM.CreateQuestCard(detailChild)
@@ -632,142 +731,68 @@ LayoutSelectedChapter = function()
         if ch.replayable or not SM.IsQuestForPlayer(q) or SM.ShouldHideQuest(q) then
             card:Hide()
         else
-            local qOptional = q.optional == true
-            local qInLog = SM.IsQuestEntryInLog(q)
-            local qDoneDisplay = (not qInLog) and SM.IsQuestEntryComplete(q)
-            local qPassed = (not qInLog) and SM.IsQuestEffectivelyComplete(i, ch.quests)
-            local qIsNextRecommended = false
-            if nextQuestID then
-                for _, questID in ipairs(SM.GetQuestIDs(q)) do
-                    if questID == nextQuestID then
-                        qIsNextRecommended = true
-                        break
-                    end
-                end
-            end
-            -- Optional quests aren't locked, except one that needs a particular quest first.
-            local lockReason = (not qDoneDisplay and not qInLog and not qPassed and (not qOptional or q.afterQuest))
-                and SM.GetQuestLockReason(data, ch, i) or nil
-
-            card.title:SetText(q.displayName or q.name)
-            card.npcLabel:SetText(q.npc or "")
-            card.questID = q.id
-            card.questEntry = q
-            card.questCompleteForClick = qDoneDisplay
-            card.storyData = data
-            card.tooltipTitle = q.name
-            card.tooltipNPC = q.npc
-            if qDoneDisplay then
-                card.tooltipStatus = "|cff59c746" .. L["Quest Status Completed"] .. "|r"
-            elseif qInLog then
-                card.tooltipStatus = "|cffffd223" .. L["Quest Status In Progress"] .. "|r"
-            elseif qOptional then
-                card.tooltipStatus = "|cff808080" .. L["Quest Status Optional"] .. "|r"
-            elseif lockReason then
-                card.tooltipStatus = "|cff808080" .. L["Quest Status Not Available"] .. "|r"
-            else
-                card.tooltipStatus = nil
-            end
-            card.tooltipRequirement = lockReason
-
-            if card.SetLegacyState then
-                -- WoW Forever's Legacy cards draw their state themselves.
-                card:SetLegacyState((qDoneDisplay and "done") or (qInLog and "active")
-                    or (qPassed and "passed")
-                    or (qIsNextRecommended and "next") or (qOptional and "optional")
-                    or (lockReason and "locked") or "later", data, ch, q)
-                card:Show()
-            else
-            card.icon:SetSize(14, 14)
-            card.icon:SetDesaturation(0)
-            if qDoneDisplay then
-                if not SM.SafeSetAtlas(card.icon, "common-icon-checkmark", false) then
-                    SM.SafeSetTexture(card.icon, "Interface\\Buttons\\UI-CheckBox-Check")
-                end
-                card.icon:SetVertexColor(0.45, 0.90, 0.35)
-                card.icon:Show()
-                card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.8)
-                card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.6)
-                card:SetAlpha(1.0)
-            elseif qInLog or qIsNextRecommended then
-                SM.SetStoryArrowTexture(card.icon, "right", "money")
-                card.icon:SetVertexColor(C_GOLD[1], C_GOLD[2], C_GOLD[3])
-                card.icon:Show()
-                card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3])
-                card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.7)
-                card:SetAlpha(1.0)
-            elseif qOptional then
-                card.icon:Hide()
-                card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.4)
-                card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.3)
-                card:SetAlpha(0.55)
-            else
-                card.icon:Hide()
-                card.title:SetTextColor(C_BODY[1], C_BODY[2], C_BODY[3], 0.6)
-                card.npcLabel:SetTextColor(C_BODY[1] * 0.8, C_BODY[2] * 0.8, C_BODY[3] * 0.8, 0.4)
-                card:SetAlpha(0.8)
-            end
-            card:Show()
-            end
+            FillQuestCard(card, data, ch, i, q, nextQuestID)
         end
     end
     for i = #ch.quests + 1, #dQuestCards do dQuestCards[i]:Hide() end
+end
 
-    -- For chapters with no quests, show a full achievement card instead.
-    local CARD_W = SM.ForeverWindow and SM.LegacyQuestCardWidth or 280
-    local cardGap = SM.ForeverWindow and SM.LegacyQuestCardGap or QCARD_GAP
-    if #ch.quests == 0 and ch.achievementID then
-        local _, achName, _, achDone, _,_,_,_,_, achIcon = GetAchievementInfo(ch.achievementID)
-        if achName then
-            dChapterAchievementCard.achievementID = ch.achievementID
-            dChapterAchievementCard.icon:SetTexture(achIcon)
-            dChapterAchievementCard.icon:SetDesaturated(not achDone)
-            dChapterAchievementCard.title:SetText(achName)
-            dChapterAchievementCard.title:SetTextColor(
-                achDone and C_BODY[1] or C_DIM[1],
-                achDone and C_BODY[2] or C_DIM[2],
-                achDone and C_BODY[3] or C_DIM[3])
-            local anchor = dChapterNote:IsShown() and dChapterNote
-                        or dChapterSummary:IsShown() and dChapterSummary
-                        or dChapterTitle
-            dChapterAchievementCard:ClearAllPoints()
-            dChapterAchievementCard:SetWidth(CARD_W)
-            dChapterAchievementCard:SetPoint("TOP",  anchor,      "BOTTOM", 0,         -20)
-            dChapterAchievementCard:SetPoint("LEFT", detailChild, "CENTER", -CARD_W/2,   0)
-            dChapterAchievementCard:Show()
-        else
-            dChapterAchievementCard:Hide()
-        end
-    else
+-- A chapter with no quests but an achievement shows it as a full card,
+-- cardW wide and centred under the header.
+local function ShowAchievementCard(ch, cardW)
+    if not (#ch.quests == 0 and ch.achievementID) then
         dChapterAchievementCard:Hide()
+        return
     end
+    local _, achName, _, achDone, _,_,_,_,_, achIcon = GetAchievementInfo(ch.achievementID)
+    if not achName then
+        dChapterAchievementCard:Hide()
+        return
+    end
+    dChapterAchievementCard.achievementID = ch.achievementID
+    dChapterAchievementCard.icon:SetTexture(achIcon)
+    dChapterAchievementCard.icon:SetDesaturated(not achDone)
+    dChapterAchievementCard.title:SetText(achName)
+    dChapterAchievementCard.title:SetTextColor(
+        achDone and C_BODY[1] or C_DIM[1],
+        achDone and C_BODY[2] or C_DIM[2],
+        achDone and C_BODY[3] or C_DIM[3])
+    dChapterAchievementCard:ClearAllPoints()
+    dChapterAchievementCard:SetWidth(cardW)
+    dChapterAchievementCard:SetPoint("TOP",  HeaderBottom(), "BOTTOM", 0,         -20)
+    dChapterAchievementCard:SetPoint("LEFT", detailChild,    "CENTER", -cardW/2,   0)
+    dChapterAchievementCard:Show()
+end
 
-    -- Position visible quest cards below the header area
+-- Stacks the quest cards shown under the header and the achievement line,
+-- cardW wide, cardGap apart and centred. Returns the last, or nil for none.
+local function PlaceQuestCards(ch, cardW, cardGap)
     local prevCard = nil
     for i = 1, #ch.quests do
         local card = dQuestCards[i]
         if card and card:IsShown() then
             card:ClearAllPoints()
-            card:SetWidth(CARD_W)
+            card:SetWidth(cardW)
             if not prevCard then
-                local anchor = dChapterAchievement:IsShown() and dChapterAchievement
-                            or dChapterNote:IsShown() and dChapterNote
-                            or dChapterSummary:IsShown() and dChapterSummary
-                            or dChapterTitle
+                local anchor = dChapterAchievement:IsShown() and dChapterAchievement or HeaderBottom()
                 card:SetPoint("TOP", anchor, "BOTTOM", 0, -20)
             else
                 card:SetPoint("TOP", prevCard, "BOTTOM", 0, -cardGap)
             end
             -- Center horizontally: anchor LEFT relative to detailChild center
-            card:SetPoint("LEFT", detailChild, "CENTER", -CARD_W / 2, 0)
+            card:SetPoint("LEFT", detailChild, "CENTER", -cardW / 2, 0)
             prevCard = card
         end
     end
+    return prevCard
+end
 
-    -- WoW Forever: a chapter tied to Legacy challenges shows each challenge's
-    -- own card after its quests: legacyChallenge for one (a chain's end), or
-    -- legacyChallenges for several (a profession's skill milestones). A
-    -- challenge is its IDs, as Forever can list one under two.
+-- WoW Forever: a chapter tied to Legacy challenges shows each challenge's
+-- own card after its quests (under above, the last quest card, or the
+-- header): legacyChallenge for one (a chain's end), or legacyChallenges for
+-- several (a profession's skill milestones). A challenge is its IDs, as
+-- Forever can list one under two. Returns the last card shown, or above.
+local function ShowLegacyChallengeCards(ch, cardW, cardGap, above)
     local challenges = ch.legacyChallenges or (ch.legacyChallenge and { ch.legacyChallenge }) or {}
     local shownChallenges = 0
     for _, ids in ipairs(SM.ForeverWindow and challenges or {}) do
@@ -781,30 +806,31 @@ LayoutSelectedChapter = function()
             end
             card:SetLegacyChallenge(legacyID)
             card:ClearAllPoints()
-            card:SetWidth(CARD_W)
-            if prevCard then
-                card:SetPoint("TOP", prevCard, "BOTTOM", 0, -cardGap)
+            card:SetWidth(cardW)
+            if above then
+                card:SetPoint("TOP", above, "BOTTOM", 0, -cardGap)
             else
-                local anchor = dChapterNote:IsShown() and dChapterNote
-                            or dChapterSummary:IsShown() and dChapterSummary
-                            or dChapterTitle
-                card:SetPoint("TOP", anchor, "BOTTOM", 0, -20)
+                card:SetPoint("TOP", HeaderBottom(), "BOTTOM", 0, -20)
             end
-            card:SetPoint("LEFT", detailChild, "CENTER", -CARD_W / 2, 0)
+            card:SetPoint("LEFT", detailChild, "CENTER", -cardW / 2, 0)
             card:Show()
-            prevCard = card
+            above = card
         end
     end
     for i = shownChallenges + 1, #dLegacyChallengeCards do dLegacyChallengeCards[i]:Hide() end
+    return above
+end
 
-    -- Update scroll height.
-    -- For achievement-card-only chapters (no quest cards), the card sits below a
-    -- word-wrapped FontString whose height may not be resolved on the zero-delay tick.
-    -- A second pass at 0.1 s gives fonts time to finish layout so GetBottom() is accurate
-    -- and the card lands within the scroll child's interactive region.
-    -- NOTE: no SetHeight pre-sizing here — quest cards anchor their LEFT edge to
-    -- detailChild CENTER, so changing detailChild's height shifts their Y position.
-    local scrollAnchor = prevCard
+-- Fits the page's height to the last card (or the achievement card, or the
+-- button) once the frames have settled.
+-- For achievement-card-only chapters (no quest cards), the card sits below a
+-- word-wrapped FontString whose height may not be resolved on the zero-delay tick.
+-- A second pass at 0.1 s gives fonts time to finish layout so GetBottom() is accurate
+-- and the card lands within the scroll child's interactive region.
+-- NOTE: no SetHeight pre-sizing here — quest cards anchor their LEFT edge to
+-- detailChild CENTER, so changing detailChild's height shifts their Y position.
+local function FitScrollHeight(lastCard)
+    local scrollAnchor = lastCard
                       or (dChapterAchievementCard:IsShown() and dChapterAchievementCard)
                       or (dMarkViewedBtn:IsShown() and dMarkViewedBtn)
 
@@ -820,13 +846,35 @@ LayoutSelectedChapter = function()
     C_Timer.After(0, UpdateScrollHeight)
 
     -- Second pass only needed for achievement-card-only chapters.
-    if not prevCard and dChapterAchievementCard:IsShown() then
+    if not lastCard and dChapterAchievementCard:IsShown() then
         C_Timer.After(0.1, function()
             if dChapterAchievementCard:IsShown() then
                 UpdateScrollHeight()
             end
         end)
     end
+end
+
+LayoutSelectedChapter = function()
+    local data = SM.GetCurrentStoryData()
+    if not data then return end
+    local chapters = SM.GetAllChapters(data)
+    local ch = chapters[dSelectedChapter]
+    if not ch then return end
+
+    UpdateTrackArrows()
+    UpdateTrackNodes(data, chapters)
+    ShowChapterHeader(data, ch)
+    ShowMarkViewedButton(data, ch)
+    ShowAchievementRow(ch)
+    ShowQuestCards(data, ch)
+    -- On WoW Forever the cards are Legacy's size.
+    local cardW = SM.ForeverWindow and SM.LegacyQuestCardWidth or 280
+    local cardGap = SM.ForeverWindow and SM.LegacyQuestCardGap or QCARD_GAP
+    ShowAchievementCard(ch, cardW)
+    local lastCard = PlaceQuestCards(ch, cardW, cardGap)
+    lastCard = ShowLegacyChallengeCards(ch, cardW, cardGap, lastCard)
+    FitScrollHeight(lastCard)
 end
 SM.LayoutSelectedChapter = LayoutSelectedChapter
 
