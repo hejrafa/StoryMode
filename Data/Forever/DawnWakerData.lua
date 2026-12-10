@@ -33,15 +33,17 @@ local addonName, SM = ...
 -- character has held its item, and stays done after the item is used up.
 -- Item IDs are Wowhead Forever's.
 --
--- The chain has no known end yet. The last chapter stops at the Scrawled
--- Note; when the community finds what comes after, it goes here. As of the
--- walkthrough of 2026-11-30, players are trying the hilt at Altairus,
--- with nothing confirmed, so it isn't a step yet.
+-- The end turned up on 2026-12-09: Eluvi'tor itself (284042). Its step
+-- follows a Wowhead comment on the walkthrough (2026-12-10), as the guide
+-- hadn't caught up yet, and the game's data for Wield Eluvi'tor (1314917):
+-- it takes the Ancient Hilt and the Cleansed Water Globe, and its Binding
+-- channels are one for Eluvi'ana and one for "an ancient and powerful
+-- blade", Quel'Serrar.
 
 SM.ForeverDawnWakerData = {
     id = "dawn-waker",
     title = "The Dawn Waker",
-    description = "An old ring from Zephras Isle, dented, with Kaldorei writing worn into the band. A hilt in the ruins of Ban'aethal that only shows itself by torchlight. Ealaane Nimbuswalker knows something about the blade that once fit it.\n\nThis is a secret, and its end hasn't been found yet. The trail crosses Kalimdor as far as anyone has followed it, and some of it takes a group.",
+    description = "An old ring from Zephras Isle, dented, with Kaldorei writing worn into the band. A hilt in the ruins of Ban'aethal that only shows itself by torchlight. Ealaane Nimbuswalker knows something about the blade that once fit it.\n\nThis is a secret. The trail crosses Kalimdor and ends back on Zephras Isle, and parts of it take a group.",
     zone = "Zephras Isle / Darkshore / Ashenvale / Shen'dralas / Feralas / Azshara / Winterspring / Mount Hyjal",
     expansion = "Classic",
     recommendedLevel = { min = 15, max = 60 },
@@ -58,6 +60,7 @@ SM.ForeverDawnWakerData = {
         282431,  -- Tears of Anguish
         282699,  -- Cleansed Water Globe
         283387,  -- Scrawled Note
+        284042,  -- Eluvi'tor
     },
     achievements = {},
     color = { 0.96, 0.80, 0.47 },
@@ -79,6 +82,7 @@ SM.ForeverDawnWakerData = {
         ["Je'neu Sancrea"] = { mapID = 1440, x = 0.1160, y = 0.3420, location = "Zoram'gar Outpost, Ashenvale" },
         ["Highborne Spirit"] = { mapID = 1440, x = 0.1568, y = 0.1933, location = "Zoram Strand, Ashenvale" },
         ["Mordent Evenshade"] = { mapID = 2652, x = 0.3505, y = 0.4649, location = "the ruins outside the temple, Shen'dralas" },
+        ["Altairus"] = { mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle" },
     },
 
     npcDisplayIDs = {
@@ -93,6 +97,7 @@ SM.ForeverDawnWakerData = {
         ["Lorekeeper Lydros"] = 14407,
         ["Night Watch Guard"] = 2381,
         ["Prince Tortheldrin"] = 11256,
+        ["Altairus"] = 137041,
     },
 
     chapters = {
@@ -162,8 +167,8 @@ SM.ForeverDawnWakerData = {
         },
         {
             chapter = "The Two Blades",
-            summary = "Mordent has heard the clean globe out, and sends you to the last prince of Eldre'Thalas in Dire Maul. Prince Tortheldrin remembers two blades. This is as far as anyone has followed the Dawn Waker so far.",
-            recap = "Mordent sent me to Dire Maul, to Prince Tortheldrin, who spoke of two blades, Eluvi'ana and Eluvi'tor, and of knowledge kept for those honored in his court. I had one of the blades on my belt already.\n\nLorekeeper Lydros made me an Arcanum of Binding out of a libram, a black diamond, two brilliant shards and an arcane crystal, and I bound the old hilt with it. When I went back, the prince gave me a scrawled note. It's a short riddle. Day has to wake where night dances, and something has to be cast in flames born of air.\n\nThat's where the trail stops for now, for me and for everyone else hunting it. I keep the hilt and the Night Dancer together, in case the answer turns up.",
+            summary = "Mordent has heard the clean globe out, and sends you to the last prince of Eldre'Thalas in Dire Maul. Prince Tortheldrin remembers two blades.",
+            recap = "Mordent sent me to Dire Maul, to Prince Tortheldrin, who spoke of two blades, Eluvi'ana and Eluvi'tor, and of knowledge kept for those honored in his court. I had one of the blades on my belt already.\n\nLorekeeper Lydros made me an Arcanum of Binding out of a libram, a black diamond, two brilliant shards and an arcane crystal, and I bound the old hilt with it. When I went back, the prince gave me a scrawled note. It's a short riddle. Day has to wake where night dances, and something has to be cast in flames born of air.\n\nI read it more times than I'd like to admit. Day waking where night dances could only mean the two blades. Flames born of air took me longer, until I remembered what sleeps in the ruins of Ban'aethal.",
             quests = {
                 { id = 98685, name = "Libram of Binding", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Finish Elven Legends first. It takes you into the library in Dire Maul, and the Crescent Key from Pusillin in the east wing opens the north wing's door, the quickest way there. Then bring Lorekeeper Lydros a Pristine Black Diamond, two Large Brilliant Shards, an Arcane Crystal and a Libram of Binding.", gameVersions = { forever = true },
                     -- Lydros offers it only after Elven Legends, each faction's
@@ -173,7 +178,17 @@ SM.ForeverDawnWakerData = {
                         { id = 7481, name = "Elven Legends", npc = "Sage Korolusk", faction = "Horde", mapID = 69, x = 0.7440, y = 0.4400, location = "Camp Mojache, Feralas" },
                     },
                 },
-                { item = 283387, name = "Scrawled Note", npc = "Prince Tortheldrin", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Use the Arcanum of Binding on the Ancient Hilt, then speak with Prince Tortheldrin again. Speak with him wearing the Royal Seal of Eldre'Thalas and he hints at the way, though you don't need the hint. The note's riddle is still unsolved.", gameVersions = { forever = true } },
+                { item = 283387, name = "Scrawled Note", npc = "Prince Tortheldrin", instance = "dungeon", location = "Dire Maul, Feralas", objective = "Use the Arcanum of Binding on the Ancient Hilt, then speak with Prince Tortheldrin again. Speak with him wearing the Royal Seal of Eldre'Thalas and he hints at the way, though you don't need the hint.", gameVersions = { forever = true } },
+            },
+        },
+        {
+            chapter = "Flames Born of Air",
+            summary = "The note's riddle leads back to Zephras Isle, to Altairus, the dragon asleep in the ruins of Ban'aethal. Bring the bound hilt, Eluvi'ana and the Cleansed Water Globe, and a friend who carries Quel'Serrar. Eluvi'ana can't finish the binding alone.",
+            recap = "Altairus is a creature of the wind, and its breath was the flame the riddle meant, cold as it was. I set the bound hilt down in front of the dragon. It breathed on the hilt, gave me a nod I hadn't expected, and flew off.\n\nEluvi'ana couldn't finish the binding by itself. A friend came along with Quel'Serrar, and we each raised a blade over the hilt. When it was done, the hilt and the clean water from the globe had become one blade again: Eluvi'tor, the Dawn Waker. When I took it up, an old Shen'dorei spirit answered.\n\nAfter all that, the Night Dancer has its pair back.",
+            quests = {
+                -- Two Binding channels at the hilt: one with Eluvi'ana, one with
+                -- Quel'Serrar. Wield Eluvi'tor then uses up the hilt and the globe.
+                { item = 284042, name = "Eluvi'tor", npc = "Altairus", mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle", objective = "Bring the bound Ancient Hilt, Eluvi'ana and the Cleansed Water Globe to Altairus in the ruins of Ban'aethal, and place the hilt in front of the dragon. Once it has breathed on the hilt and flown off, channel at the hilt with Eluvi'ana while a friend channels with Quel'Serrar, the sword warriors and paladins forge in Onyxia's Lair. Then everyone in the group who has come this far can claim Eluvi'tor at the hilt, which uses up their Ancient Hilt and Cleansed Water Globe.", gameVersions = { forever = true } },
             },
         },
     },
