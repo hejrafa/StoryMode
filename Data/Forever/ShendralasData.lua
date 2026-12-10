@@ -14,7 +14,7 @@ local addonName, SM = ...
 SM.ForeverShendralasData = {
     id = "shen-dralas",  -- from its earlier title, "Shen'dralas": saved progress and share links use it
     title = "The Valley of Bones",
-    description = "The old feud between the Magram and the Gelkis has spilled into Shen'dralas, where elven ruins hide a valley of bones and a dark magic that answers to whoever reaches for it. Whichever clan you call friend, the dead there will not stay quiet.\n\nBeyond the centaur battle lines, cracked pylons hum in the forest, a reclusive order of elves still keeps its temple, and a gardener wonders what became of the treants she left to guard her flowers.",
+    description = "The old feud between the Magram and the Gelkis has spilled into Shen'dralas, where elven ruins hide a valley of bones and a dark magic that answers to whoever reaches for it. Whichever clan you call friend, the dead there will not stay quiet.\n\nBeyond the centaur battle lines, cracked pylons hum in the forest, a reclusive order of elves still keeps its temple, a gardener wonders what became of the treants she left to guard her flowers, and a blacksmith, dead for thousands of years, still can't finish one sword.",
     zone = "Desolace / Shen'dralas",
     expansion = "Classic",
     recommendedLevel = { min = 33, max = 49 },
@@ -36,6 +36,8 @@ SM.ForeverShendralasData = {
         ["Uthek the Wise"] = { mapID = 1443, x = 0.3620, y = 0.7920, location = "Gelkis Village, Desolace" },
         ["Captain Pentigast"] = { mapID = 1443, x = 0.6640, y = 0.1080, location = "Nijel's Point, Desolace" },
         ["Gurda Wildmane"] = { mapID = 1443, x = 0.5620, y = 0.5940, location = "Ghost Walker Post, Desolace" },
+        -- Wowhead's WoW Forever NPC page (254717).
+        ["Vindael"] = { mapID = 2652, x = 0.4200, y = 0.7880, location = "the temple, Shen'dralas" },
     },
 
     npcDisplayIDs = {
@@ -52,6 +54,7 @@ SM.ForeverShendralasData = {
         ["Mithera"] = 138264,
         ["Woodwyrd"] = 138335,
         ["Kog'thug the Brave"] = 143817,
+        ["Vindael"] = 138358,
         ["Captain Pentigast"] = 4693,
         ["Gurda Wildmane"] = 4695,
     },
@@ -148,6 +151,22 @@ SM.ForeverShendralasData = {
                 -- Wowhead and it doesn't move the story, so it's optional, and
                 -- last, so the chain's quests done don't mark it passed.
                 { id = 93362, name = "What They've Done to My Peonies", npc = "Mithera", location = "the temple, Shen'dralas", optional = true, gameVersions = { forever = true }, afterQuest = 93341 },
+            },
+        },
+        {
+            chapter = "The Unfinished Sword",
+            requiredLevel = 35,
+            summary = "Vindael, a blacksmith at the temple in Shen'dralas, died thousands of years ago with his finest sword still on the anvil. As a ghost he can't lift it, finish it or even move it out of the way, so he wants it carried over to the spirit realm. There's only one way in, and Hardcore characters should leave this one be.",
+            recap = "Vindael died before he could finish his best sword, and thousands of years later it was still on his anvil, taunting him. Ghosts can't pick up swords, it turns out, or move them, or work on them. He wanted it carried over to the spirit realm. There's only one way there, so I took the sword off the anvil and died. When I got back up, I was holding a Phantasmal Blade.\n\nWith his anvil free again, Vindael wanted to get back to work right away, and for that he needed iron he could actually touch. He handed me a ghostly pickaxe before I could say no, and I dug spectral ore out of the hillsides around the temple until he had enough.\n\nThen he wanted the blade tested. He admitted a ghost's sword wouldn't be much use to him unless he was fighting other ghosts, so I tried it out on the local wildlife instead. It worked. He let me pick something from his forge for my trouble.",
+            -- Vindael only talks to you once the pylons are fixed. The first
+            -- step completes when the character dies with the sword in their
+            -- bags, so a Hardcore character can't finish it. 93451 is the same
+            -- step, told as if an earlier adventurer had carried the sword over
+            -- and couldn't bring it back; Wowhead (2026-12-10) names no giver.
+            quests = {
+                { id = 93450, altIds = { 93451 }, name = "Phantasmal Problems", npc = "Vindael", location = "the temple, Shen'dralas", gameVersions = { forever = true }, afterQuest = 93394 },
+                { id = 93546, name = "Spectral Iron Ore", npc = "Vindael", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
+                { id = 96060, name = "Tempered Expectations", npc = "Vindael", location = "the temple, Shen'dralas", gameVersions = { forever = true } },
             },
         },
     },
