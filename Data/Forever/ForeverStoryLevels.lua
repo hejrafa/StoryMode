@@ -49,6 +49,7 @@ SM.ForeverStoryLevels = {
     ["The Drakefire Amulet"] = { 52, 60 },
     ["The Drowned City"] = { 33, 46 },
     ["The Dying God"] = { 54, 60 },
+    ["The Fallen Skyborne"] = { 57, 57 },
     ["The Fate of Zephras"] = { 1, 13 },
     ["The Green Hills"] = { 30, 43 },
     ["The Hakkari Trail"] = { 43, 58 },
