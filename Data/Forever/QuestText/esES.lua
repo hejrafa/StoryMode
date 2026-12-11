@@ -1877,6 +1877,7 @@ SM.ForeverQuestTextLocalized = {
     [98240] = "Entrega la caja carmesí a Howin Plumamable cerca del camino que hay al este del Puerto de Menethil.",
     [98245] = "Consigue 10 incisivos de tajobuche para Howin Plumamable.",
     [98246] = "Consigue 12 huevos de tajobuche perfectos para Howin Plumamable.",
+    [98283] = "Lleva la cabeza de Carnicería a Rethiel el Guardaverde en la Franja Verde.",
     [98291] = "Mata a 8 reivindicadores Faucedraco, 5 vinculadores de almas Faucedraco y 3 infiltrados Faucedraco en Retiro Faucedraco para Howin Plumamable.",
     [98293] = "Consigue 30 piezas de armamento de Faucedraco en Retiro Faucedraco y llévaselas al capitán Puñorrecio en el Castillo de Menethil.",
     [98297] = "Mata al dragauro subyugado en las Puertas Faucedraco para Howin Plumamable.",

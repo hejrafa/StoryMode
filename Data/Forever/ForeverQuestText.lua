@@ -1876,6 +1876,7 @@ SM.ForeverQuestText = {
     [98240] = "Bring the Crimson Crate to Howin Kindfeather off the road to the east of Menethil Harbor.",
     [98245] = "Collect 10 Razormaw Incisors for Howin Kindfeather.",
     [98246] = "Gather 12 Perfect Razormaw Eggs for Howin Kindfeather.",
+    [98283] = "Bring Carnage's Head to Rethiel the Greenwarden in The Green Belt.",
     [98291] = "Kill 8 Dragonmaw Reclaimers, 5 Dragonmaw Soulbinders, and 3 Dragonmaw Infiltrators in Dragonmaw Retreat for Howin Kindfeather.",
     [98293] = "Collect 30 Dragonmaw Armaments in Dragonmaw Retreat, then bring them to Captain Stoutfist in Menethil Keep.",
     [98297] = "Kill the Subdued Dragonspawn at the Dragonmaw Gates for Howin Kindfeather.",

@@ -1876,6 +1876,7 @@ SM.ForeverQuestTextLocalized = {
     [98240] = "Porta la Cassa Cremisi a Howin Kindfeather, a lato della strada a est di Porto di Menethil.",
     [98245] = "Raccogli 10 Incisivi di Fauciaffilate per Howin Kindfeather.",
     [98246] = "Raccogli 12 Uova di Fauciaffilate Perfette per Howin Kindfeather.",
+    [98283] = "Porta la testa di Carneficina a Rethiel il Guardiaverde nella Cintura Rigogliosa.",
     [98291] = "Uccidi 8 Recuperatori delle Fauci di Drago, 5 Vincolanime delle Fauci di Drago e 3 Infiltrati delle Fauci di Drago al Ritiro delle Fauci di Drago per Howin Kindfeather.",
     [98293] = "Raccogli 30 Armamenti delle Fauci di Drago al Ritiro delle Fauci di Drago, poi portali al Capitano Stoutfist al Forte di Menethil.",
     [98297] = "Uccidi il Draconide Soggiogato al Portale delle Fauci di Drago per Howin Kindfeather.",

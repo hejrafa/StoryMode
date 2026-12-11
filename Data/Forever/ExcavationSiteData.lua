@@ -11,6 +11,7 @@ local addonName, SM = ...
 --   Alliance: Horrors in the Highland (95646) needs Rethiel's Classic chain
 --   (The Greenwarden 463 > Tramping Paws 276 > Fire Taboo 277 > Blisters on the
 --   Land 275), and Highland Hides (98815) needs Young Crocolisk Skins (484).
+--   Forever adds Carnage (98283) to the end of Rethiel's chain.
 --   Seeking Caitlin (95737), from Llana in Astranaar, leads to Lost in the
 --   Thicket Things (95647). Inside, Ardin Grassman gives Heartwoven (95809) and
 --   Daewyn Songblade's body gives Fallen in the Fen (95795).
@@ -99,6 +100,10 @@ SM.ForeverExcavationSiteData = {
                 { id = 276, name = "Tramping Paws", npc = "Rethiel the Greenwarden", faction = "Alliance", gameVersions = { forever = true } },
                 { id = 277, name = "Fire Taboo", npc = "Rethiel the Greenwarden", faction = "Alliance", gameVersions = { forever = true } },
                 { id = 275, name = "Blisters on the Land", npc = "Rethiel the Greenwarden", faction = "Alliance", gameVersions = { forever = true } },
+                -- Forever's follow-up to Rethiel's chain (Wowhead's series has it after
+                -- Blisters on the Land), at level 30: optional, so it doesn't keep the
+                -- chapter open until then.
+                { id = 98283, name = "Carnage", npc = "Rethiel the Greenwarden", faction = "Alliance", optional = true, afterQuest = 275, gameVersions = { forever = true }, recap = "Later, Rethiel had one more wound for me, and this one had a name: Carnage. I brought back its head, along with a lump of malignant rotclaw flesh, and the Green Belt was quieter for it." },
                 { id = 484, name = "Young Crocolisk Skins", npc = "James Halloran", faction = "Alliance", optional = true, parallel = true, gameVersions = { forever = true }, recap = "James Halloran, the tanner in Menethil Harbor, ships cured crocolisk skins to ports all over the world and was running short of the soft ones that come off young crocolisks. I went out into the marsh and came back with a stack. Halloran called them superb and wanted to start curing them at once, but had more work for me first." },
             },
         },

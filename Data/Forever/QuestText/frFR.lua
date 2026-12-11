@@ -1875,6 +1875,7 @@ SM.ForeverQuestTextLocalized = {
     [98240] = "Apportez la caisse cramoisie à Howin Genteplume, près de la route à l’est du port de Menethil.",
     [98245] = "Obtenez 10 incisives de tranchegueule pour Howin Genteplume.",
     [98246] = "Obtenez 12 œufs de tranchegueule en parfait état pour Howin Genteplume.",
+    [98283] = "Apportez la tête de Carnage à Rethiel le Gardien vert, dans la Ceinture verte.",
     [98291] = "Tuez 8 récupérateurs gueules-de-dragon, 5 lieurs d’âme gueules-de-dragon et 3 infitrateurs gueules-de-dragon dans la retraite des Gueules-de-dragon afin d’aider Howin Genteplume.",
     [98293] = "Récupérez 30 armes gueules-de-dragon dans la retraite des Gueules-de-dragon, puis apportez-les au capitaine Rudepoing, au donjon de Menethil.",
     [98297] = "Tuez le draconide maîtrisé aux portes des Gueules-de-dragon, comme vous l’a demandé Howin Genteplume.",

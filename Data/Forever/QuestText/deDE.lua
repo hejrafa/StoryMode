@@ -1877,6 +1877,7 @@ SM.ForeverQuestTextLocalized = {
     [98240] = "Bringt die purpurrote Kiste zu Howin Kindfeather an der Straße östlich vom Hafen von Menethil.",
     [98245] = "Sammelt 10 Scharfzahnschneidezähne für Howin Kindfeather.",
     [98246] = "Sammelt 12 perfekte Scharfzahneier für Howin Kindfeather.",
+    [98283] = "Bringt Metzels Kopf zu Rethiel dem Sumpfhüter im Grünen Gürtel.",
     [98291] = "Tötet für Howin Kindfeather 8 Pioniere der Dragonmaw, 5 Seelenbinder der Dragonmaw und 3 Infiltratoren der Dragonmaw in der Zuflucht der Dragonmaw.",
     [98293] = "Sammelt 30 Waffen der Dragonmaw in der Zuflucht der Dragonmaw und bringt sie zu Hauptmann Stoutfist in der Burg Menethil.",
     [98297] = "Tötet für Howin Kindfeather die unterjochte Drachenbrut an den Toren der Dragonmaw.",

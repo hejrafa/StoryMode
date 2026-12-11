@@ -1877,6 +1877,7 @@ SM.ForeverQuestTextLocalized = {
     [98240] = "Leve o Caixote Carmesim a Alvinho Penagentil, perto da estrada a leste do Porto de Menethil.",
     [98245] = "Colete 10 Incisivos de Rasgaqueixo para Alvinho Penagentil.",
     [98246] = "Colete 12 Ovos de Rasgaqueixo Perfeitos para Alvinho Penagentil.",
+    [98283] = "Leve a Cabeça de Chacina para Rethiel, o Verdião, na Zona Verde.",
     [98291] = "Mate 8 Recuperadores Presa do Dragão, 5 Atalmas Presa do Dragão e 3 Infiltradores Presa do Dragão no Retiro Presa do Dragão para Alvinho Penagentil.",
     [98293] = "Colete 30 Armamentos Presa do Dragão no Retiro Presa do Dragão e leve-os ao Capitão Punhoforte na Bastilha Menethil.",
     [98297] = "Mate o Dragomorfo Subjugado nos Portões Presa do Dragão para Alvinho Penagentil.",
