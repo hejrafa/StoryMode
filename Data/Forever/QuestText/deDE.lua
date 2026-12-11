@@ -1539,6 +1539,7 @@ SM.ForeverQuestTextLocalized = {
     [93161] = "Findet jemanden, der sich für den uralten Griff interessieren könnte, den Ihr in den Ruinen von Ban'aethal gefunden habt.",
     [93188] = "Haltet Euren Ruf bei den Magram aufrecht und meldet Euch wieder bei Orgrul beim nördlichen Eingang zum Tal der Knochen.",
     [93196] = "Haltet Euren Ruf bei den Magram aufrecht und führt ein Nekromantieritual durch, um Khan Jehn wiederzuerwecken. Der Ritualplatz befindet sich in einem Zelt am See in der Mitte von Magram.",
+    [93314] = "Erkundet das Grünende Labyrinth, den Unterhain und die Südlichen Gipfel im Hyjalgipfel vollständig.",
     [93320] = "Meldet Euch bei Yorana Windyreed im östlichen Wachturm im Böenbeerentiefland.",
     [93341] = "Untersucht die Verlorenen Gärten in der Nähe von Shen'dralas und kehrt anschließend zurück zu Mithera im nahegelegenen Tempel.",
     [93362] = "Merzt Pflanzen im Verlorenen Garten aus und kehrt anschließend zurück zu Mithera in Shen'dralas.",
@@ -1889,5 +1890,7 @@ SM.ForeverQuestTextLocalized = {
     [99257] = "Erschlagt einen altersschwachen Pylonbeschützer, nehmt ihm sein erschöpftes Kristallherz ab und bringt es zu Historiker Biraxas im Tempel von Shen'dralas.",
     [99258] = "Werft das erschöpfte Kristallherz in einen instabilen Manariss. Kehrt mit einem Beweis für Erfolg oder Misserfolg zu Historiker Biraxas im Tempel von Shen'dralas zurück.",
     [99260] = "Sprecht mit Elaadrin Evengale in Valanaar.",
+    [99600] = "Steigt in die Tiefen unter dem Hyjal hinab und setzt Eure Suche nach dem Wildniskönig fort.",
+    [99602] = "Tötet den Wildniskönig.",
     [99670] = "Kehrt zu Jereman an der Wiege der Ruhe zurück.",
 }

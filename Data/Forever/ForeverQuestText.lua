@@ -1538,6 +1538,7 @@ SM.ForeverQuestText = {
     [93161] = "Find someone who would be interested in the Ancient Hilt you found in the ruins of Ban'aethal.",
     [93188] = "Maintain your reputation with the Magram, and report back to Orgrul near the northern entrance to Valley of Bones.",
     [93196] = "Maintain your reputation with the Magram and perform a necromancy ritual to resurrect Khan Jehn. The ritual site can be found in a tent at the central lake of Magram Village.",
+    [93314] = "Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit.",
     [93320] = "Report to Yorana Windyreed at the eastern watchtower in the Gustberry Lowlands.",
     [93341] = "Investigate the Forlorn Gardens near Shen'dralas and then return to Mithera at the nearby temple.",
     [93362] = "Cull plants in the Forlorn Garden and then return to Mithera at Shen'dralas.",
@@ -1888,5 +1889,7 @@ SM.ForeverQuestText = {
     [99257] = "Slay a Decrepit Pylon Protector for their Depleted Crystal Heart and bring it to Historian Biraxas within the temple of Shen'dralas.",
     [99258] = "Throw the Depleted Crystal Heart into an Unstable Mana Rift. Return to Historian Biraxas within the temple of Shen'dralas with proof of success or failure.",
     [99260] = "Speak with Elaadrin Evengale in Valanaar.",
+    [99600] = "Descend into the depths below Hyjal and continue your search for the Wild King.",
+    [99602] = "Kill the Wild King.",
     [99670] = "Return to Jereman at the Cradle of Tranquility.",
 }

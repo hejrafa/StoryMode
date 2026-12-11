@@ -1537,6 +1537,7 @@ SM.ForeverQuestTextLocalized = {
     [93161] = "Trouvez quelqu’un qui serait intéressé par la garde antique que vous avez trouvée dans les ruines de Ban’aethal.",
     [93188] = "Maintenez votre réputation auprès des Magram et retournez voir Orgrul près de l’entrée nord de la Vallée des Ossements.",
     [93196] = "Maintenez votre réputation auprès des Magram et exécutez un rituel de nécromancie pour ressusciter le khan Jehn. Vous trouverez le site rituel dans une tente du lac situé au centre du village Magram.",
+    [93314] = "Explorez entièrement le Labyrinthe verdoyant, le Sous-bois et les Pics du Sud du Sommet d’Hyjal.",
     [93320] = "Allez voir Yorana Roseauvent à la tour de guet orientale dans les plaines Aérelles.",
     [93341] = "Explorez les Jardins de la mélancolie près de Shen’dralas, puis retournez voir Mithera au temple voisin.",
     [93362] = "Abattez des plantes dans les jardins Lugubres, puis retournez voir Mithéra, à Shen’dralas.",
@@ -1887,5 +1888,7 @@ SM.ForeverQuestTextLocalized = {
     [99257] = "Tuez un protecteur de pylône décrépit pour obtenir son cœur de cristal épuisé et apportez-le à l’Historien Biraxas dans le temple de Shen’dralas.",
     [99258] = "Jetez le cœur de cristal épuisé dans une faille de mana instable. Retournez voir l’Historien Biraxas dans le temple de Shen’dralas avec la preuve de votre réussite ou de votre échec.",
     [99260] = "Parlez à Elaadrin Trombecalme, à Valanaar.",
+    [99600] = "Descendez dans les profondeurs sous Hyjal et poursuivez votre recherche du roi sauvage.",
+    [99602] = "Tuez le roi sauvage.",
     [99670] = "Retournez voir Jereman au Berceau de la tranquillité.",
 }

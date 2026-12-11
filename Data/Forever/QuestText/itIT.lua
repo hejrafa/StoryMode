@@ -1538,6 +1538,7 @@ SM.ForeverQuestTextLocalized = {
     [93161] = "Trova qualcuno che possa essere interessato all'Elsa Antica rinvenuta tra le rovine di Ban'aethal.",
     [93188] = "Mantieni la tua reputazione con i Magram e torna da Orgrul vicino all'entrata settentrionale della Valle delle Ossa.",
     [93196] = "Mantieni la tua reputazione con i Magram ed esegui un rituale negromantico per resuscitare Khan Jehn. Il sito rituale si trova in una tenda presso il lago centrale del Villaggio dei Magram.",
+    [93314] = "Esplora completamente le zone del Labirinto Verdeggiante, del Sottobosco e delle Cime Meridionali della Sommità di Hyjal.",
     [93320] = "Fai rapporto a Yorana Windyreed alla torre di guardia orientale nei Bassopiani di Gustberry.",
     [93341] = "Indaga nei Giardini Desolati vicino a Shen'dralas, poi torna da Mithera al tempio vicino.",
     [93362] = "Sfoltisci le piante nei Giardini Desolati, poi torna da Mithera a Shen'dralas.",
@@ -1888,5 +1889,7 @@ SM.ForeverQuestTextLocalized = {
     [99257] = "Uccidi un Protettore Decrepito del Pilone per ottenerne il Cuore di Cristallo Esaurito e portalo allo Storico Biraxas nel tempio di Shen'dralas.",
     [99258] = "Getta il Cuore di Cristallo Esaurito in una Fenditura di Mana Instabile. Torna dallo Storico Biraxas nel tempio di Shen'dralas con la prova del successo o del fallimento.",
     [99260] = "Parla con Elaadrin Evengale a Valanaar.",
+    [99600] = "Scendi nelle profondità sotto Hyjal e continua la ricerca del Re Selvaggio.",
+    [99602] = "Uccidi il Re Selvaggio.",
     [99670] = "Torna da Jereman alla Culla della Tranquillità.",
 }

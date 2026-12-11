@@ -3,6 +3,7 @@ local addonName, SM = ...
 -- =============================================================================
 -- WoW Forever: The Dying God
 -- A dying Wild God, a corrupted branch of Nordrassil and the druid who stole a god's power.
+-- It ends in the Hyjal Summit raid, with the Wild King.
 -- =============================================================================
 
 SM.ForeverMountHyjalData = {
@@ -138,6 +139,23 @@ SM.ForeverMountHyjalData = {
                 { id = 93521, name = "Challenger of the Gods", location = "Nordrassil Lodge, Mount Hyjal", mapID = 2482, x = 0.7690, y = 0.3540, gameVersions = { forever = true } },
                 { id = 99670, name = "Return to Jereman", npc = "Tiala Whitemane", gameVersions = { forever = true } },
                 { id = 93848, name = "Work Well Done", npc = "Tiala Whitemane", gameVersions = { forever = true } },
+            },
+        },
+        -- The Gods of the Summit series, inside the Hyjal Summit raid (20
+        -- players, open since December 9, 2026; the entrance is at the top of
+        -- the mountain near Nordrassil, 89.0 32.0). Jereman (a second NPC, with
+        -- the same model) gives each step inside the raid. Wowhead lists no
+        -- quest before The Gods of the Summit, so the chapter waits for nothing
+        -- but level 60.
+        {
+            chapter = "The Wild King",
+            requiredLevel = 60,
+            summary = "Freed from Ve'han's trap, Jereman is worried about the other Wild Gods at Hyjal's summit, who have gone silent. Ve'han's notes named his master, the Wild King, who struck a deal with the warlocks of the Ashen Reign to trap the Wild Gods and drain their power. Gather a raid and meet Jereman inside Hyjal Summit, near Nordrassil at the top of the mountain.",
+            recap = "Once Jereman had her breath back, she thanked me properly, which for a Wild God takes a while. Then she got to the point. Ve'han had only ever been a disciple. His notes named his master, the Wild King, who'd struck a bargain with the Ashen Reign's warlocks: their soul-prisons and his druid magic, to trap the Wild Gods and drain them dry. The gods up at the summit had gone quiet, and Jereman meant to find out why.\n\nSo up we went, a whole raid of us, into Hyjal Summit. Jereman had felt the Wild King's magic first-talon, as she put it, and she was in no mood to be gentle. We searched the Verdant Labyrinth, the Undergrove and the Southern Peaks for her fellow gods, and found the Blackthorne Pact's druids everywhere we looked.\n\nThen she led us down into the Rootspire, below the mountain, where something very old was in pain. It made her feathers crawl. I don't have any feathers, and my skin crawled anyway.\n\nAt the end of it all waited Valdrus Blackthorne, the Wild King himself, a druid who had turned his back on his oath. Jereman stayed behind with Nythus, to see that nothing of Blackthorne's came back for him, and sent us on. Only blood could repay what he'd done, she said.\n\nWe saw to it. The Wild King is dead, and the gods of the summit are free of him. Somewhere down the mountain a hermit is probably pretending not to be pleased.",
+            quests = {
+                { id = 93314, name = "The Gods of the Summit", npc = "Jereman", location = "inside Hyjal Summit, Mount Hyjal", mapID = 2482, x = 0.8900, y = 0.3200, instance = "raid", gameVersions = { forever = true } },
+                { id = 99600, name = "The Darkness Below", npc = "Jereman", location = "inside Hyjal Summit, Mount Hyjal", mapID = 2482, x = 0.8900, y = 0.3200, instance = "raid", gameVersions = { forever = true } },
+                { id = 99602, name = "The Wild King Must Die", npc = "Jereman", location = "inside Hyjal Summit, Mount Hyjal", mapID = 2482, x = 0.8900, y = 0.3200, instance = "raid", gameVersions = { forever = true } },
             },
         },
     },

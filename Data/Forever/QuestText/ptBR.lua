@@ -1539,6 +1539,7 @@ SM.ForeverQuestTextLocalized = {
     [93161] = "Encontre alguém interessado no Punho Antigo que você achou nas ruínas de Ban'aethal.",
     [93188] = "Mantenha sua reputação com os Magram e fale novamente com Orgrul perto da entrada norte do Vale dos Ossos.",
     [93196] = "Mantenha sua reputação com os Magram e realize um ritual de necromancia para ressuscitar Khan Jehn. O local do ritual fica em uma tenda junto ao lago central da Aldeia Magram.",
+    [93314] = "Explore completamente as áreas do Labirinto Verdejante, do Bosque Inferior e dos Picos do Sul no Pico Hyjal.",
     [93320] = "Apresente-se a Yorana Canavento na torre de guarda oriental nos Baixios dos Lufopomos.",
     [93341] = "Investigue os Jardins Desolados perto de Shen'dralas e então fale novamente com Mithera no templo próximo.",
     [93362] = "Mate as plantas nos Jardins Desolados e depois fale novamente com Mithera em Shen'dralas.",
@@ -1889,5 +1890,7 @@ SM.ForeverQuestTextLocalized = {
     [99257] = "Mate um Protetor de Pilar Decrépito para obter o Coração de Cristal Esgotado dele e leve-o para o Historiador Biraxas no templo de Shen'dralas.",
     [99258] = "Arremesse o Coração de Cristal Esgotado em uma Fenda de Mana Instável. Retorne ao Historiador Biraxas no templo de Shen'dralas com uma prova do seu sucesso ou fracasso.",
     [99260] = "Fale com Elaadrin Plenovento em Valanaar.",
+    [99600] = "Desça às profundezas sob Hyjal e continue sua busca pelo Rei Selvagem.",
+    [99602] = "Mate o Rei Selvagem.",
     [99670] = "Fale novamente com Jereman no Berço da Tranquilidade.",
 }

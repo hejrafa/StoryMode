@@ -1539,6 +1539,7 @@ SM.ForeverQuestTextLocalized = {
     [93161] = "Encuentra a alguien que pueda estar interesado en la empuñadura antigua que encontraste en las ruinas de Ban'aethal.",
     [93188] = "Mantén tu reputación con los Magram e informa a Orgrul cerca de la entrada norte del Valle de los Huesos.",
     [93196] = "Mantén tu reputación con los Magram y realiza un ritual de nigromancia para resucitar al Khan Jehn. El sitio de ritual se encuentra en una tienda junto al lago central del Poblado Magram.",
+    [93314] = "Explora por completo las zonas del Laberinto Frondoso, el Sotobosque y las Cumbres del Sur en La Cima Hyjal.",
     [93320] = "Preséntate ante Yorana Junco Alabeado en la torre de vigilancia oriental, en los Bajíos Ventobaya.",
     [93341] = "Investiga los Jardines Desolados cerca de Shen'dralas y regresa con Mithera en el templo cercano.",
     [93362] = "Elimina plantas en los Jardines Desolados y luego regresa con Mithera en Shen'dralas.",
@@ -1889,5 +1890,7 @@ SM.ForeverQuestTextLocalized = {
     [99257] = "Mata a un protector de pilón decrépito para obtener su corazón de cristal agotado y llévaselo al Historiador Biraxas en el templo de Shen'dralas.",
     [99258] = "Arroja el corazón de cristal agotado a una grieta de maná inestable. Regresa junto al Historiador Biraxas en el templo de Shen'dralas con una prueba de tu éxito o fracaso.",
     [99260] = "Habla con Elaadrin Ventopar en Valanaar.",
+    [99600] = "Desciende a las profundidades debajo de Hyjal y continúa la búsqueda del Rey Salvaje.",
+    [99602] = "Mata al Rey Salvaje.",
     [99670] = "Regresa junto a Jereman en la Cuna de Tranquilidad.",
 }
