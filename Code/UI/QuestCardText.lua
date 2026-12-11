@@ -54,18 +54,24 @@ local DATA_INSTANCE_TAGS = {
     dungeon = { label = "LFG_TYPE_DUNGEON", fallback = "Dungeon", icon = DUNGEON_ICON },
     raid = { label = "LFG_TYPE_RAID", fallback = "Raid", icon = RAID_ICON },
 }
--- Where the quest's dungeon or raid is known (Data/Forever/
--- ForeverQuestInstances.lua: quest ID -> its area), the card names it
--- ("Uldaman") in the client's language instead of saying "Dungeon", and
--- the story list's search finds the quest by it.
-local function GetInstanceName(quest)
+-- The dungeon or raid a quest is done in, as its area ID, where Data/Forever/
+-- ForeverQuestInstances.lua knows it (quest ID -> its area).
+local function GetInstanceArea(quest)
     local areas = SM.ForeverQuestInstances
-    if not (areas and C_Map and C_Map.GetAreaInfo) then return nil end
-    local area
+    if not (areas and quest) then return nil end
     for _, questID in ipairs(SM.GetQuestIDs(quest)) do
-        area = area or areas[questID]
+        if areas[questID] then return areas[questID] end
     end
-    area = area or (quest.classicId and areas[quest.classicId])
+    return quest.classicId and areas[quest.classicId] or nil
+end
+SM.GetQuestInstanceArea = GetInstanceArea
+
+-- Where the quest's dungeon or raid is known, the card names it ("Uldaman")
+-- in the client's language instead of saying "Dungeon", and the story list's
+-- search finds the quest by it.
+local function GetInstanceName(quest)
+    if not (C_Map and C_Map.GetAreaInfo) then return nil end
+    local area = GetInstanceArea(quest)
     local name = area and C_Map.GetAreaInfo(area)
     return name ~= "" and name or nil
 end

@@ -5,8 +5,9 @@ local L = SM.L
 -- The Forever window's search box (StoryList.lua) finds a story by its title,
 -- zone and chapters, and by the quests the player can see (all of them in
 -- Guided mode, the revealed ones in Explorer mode): their title, giver, or
--- the dungeon or raid they're done in (Attunement for Onyxia's attunement, as
--- their cards say). A story found by a quest opens on that quest's card.
+-- the dungeon or raid they're done in, by name or shorthand ("ubrs"; but
+-- Attunement for Onyxia's attunement, as their cards say). A story found by a
+-- quest opens on that quest's card.
 local Search = {}
 SM.StorySearch = Search
 
@@ -71,10 +72,26 @@ local function QuestTextOf(q)
     return text
 end
 
--- A quest's words with the dungeon or raid it's done in, as its card names it.
--- An attunement quest (Onyxia's) says Attunement, as its card does, and leaves
--- its raid out: it isn't done there, and the search should find the quest
--- that is.
+-- The shorthand players type for the dungeon or raid a quest is done in
+-- ("brd"), and for the part of it, in one whose parts are run on their own
+-- ("brs ubrs"): Data/Forever/ForeverInstanceShorthands.lua.
+local function InstanceShorthandOf(q)
+    local area = SM.GetQuestInstanceArea and SM.GetQuestInstanceArea(q)
+    local shorthand = area and SM.InstanceShorthands and SM.InstanceShorthands[area]
+    if not shorthand then return nil end
+    local wings = SM.InstanceWingShorthands
+    if wings then
+        for _, questID in ipairs(SM.GetQuestIDs(q)) do
+            if wings[questID] then return shorthand .. " " .. wings[questID] end
+        end
+    end
+    return shorthand
+end
+
+-- A quest's words with the dungeon or raid it's done in, as its card names it,
+-- and its shorthand. An attunement quest (Onyxia's) says Attunement, as its
+-- card does, and leaves its raid out: it isn't done there, and the search
+-- should find the quest that is.
 local placeTextCache = setmetatable({}, { __mode = "k" })
 local function QuestPlaceTextOf(q)
     local text = placeTextCache[q]
@@ -84,6 +101,8 @@ local function QuestPlaceTextOf(q)
         instance = L["Quest Status Attunement"]
     else
         instance = SM.GetQuestInstanceName and SM.GetQuestInstanceName(q)
+        local shorthand = InstanceShorthandOf(q)
+        if shorthand then instance = (instance and instance .. "\n" or "") .. shorthand end
     end
     text = instance and (QuestTextOf(q) .. "\n" .. FoldCase(instance)) or QuestTextOf(q)
     placeTextCache[q] = text
@@ -111,8 +130,8 @@ end
 
 -- How well a quest answers the search: 1, its title or giver holds every
 -- word; 2, they do with the dungeon or raid it's done in ("deadmines" finds
--- Destruction in Deadmines before Red Silk Bandanas, a quest in there too)
--- or Attunement; 3 and 4, the same for the words the story's name, zone and
+-- Destruction in Deadmines before Red Silk Bandanas, a quest in there too),
+-- its shorthand ("ubrs") or Attunement; 3 and 4, the same for the words the story's name, zone and
 -- chapters lack (missing); 5 and 6, its objective holds them ("pyron" finds
 -- Disharmony of Flame), unless hideObjective (Explorer mode's next quest,
 -- whose card doesn't show it). nil when it doesn't answer it.

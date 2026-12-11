@@ -88,6 +88,7 @@ Data\Forever\QuestText\zhCN.lua
 Data\Forever\QuestText\zhTW.lua
 Data\Forever\ForeverStoryLevels.lua
 Data\Forever\ForeverQuestInstances.lua
+Data\Forever\ForeverInstanceShorthands.lua
 Data\Forever\ForeverNPCDisplayIDs.lua
 Data\Forever\AlcazPrisonData.lua
 Data\Forever\DrownedCityData.lua
