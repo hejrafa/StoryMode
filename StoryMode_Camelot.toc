@@ -94,6 +94,7 @@ Data\Forever\AlcazPrisonData.lua
 Data\Forever\DrownedCityData.lua
 Data\Forever\ZephrasIsleData.lua
 Data\Forever\MountHyjalData.lua
+Data\Forever\TaldramirData.lua
 Data\Forever\RivergladesData.lua
 Data\Forever\ShendralasData.lua
 Data\Forever\AzsharaData.lua

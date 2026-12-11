@@ -83,6 +83,7 @@ local contentRegistry = {
     { key = "ForeverShendralasData", category = "Epic Stories" },
     { key = "ForeverAzsharaData", category = "Epic Stories" },
     { key = "ForeverMountHyjalData", category = "Epic Stories" },
+    { key = "ForeverTaldramirData", category = "Epic Stories" },
     { key = "ForeverRivergladesData", category = "Epic Stories" },
 
     { key = "VeritistraszData", category = "Short Stories" },
@@ -267,7 +268,7 @@ local function HasContentForPlayer(data)
             if SM.IsContentAvailableForClient(ch) and (not ch.faction or ch.faction == playerFaction) then
                 if ch.loreOnly or ch.replayable or not ch.quests then return true end
                 for _, q in ipairs(ch.quests) do
-                    if SM.IsQuestForPlayer(q) then return true end
+                    if SM.IsQuestForPlayer(q) and not SM.LacksQuestProfession(q) then return true end
                 end
             end
         end

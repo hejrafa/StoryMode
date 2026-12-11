@@ -177,6 +177,19 @@ local function KnowsBranchSpell(q)
     return false
 end
 
+-- A quest for a profession (profession: its skill line) isn't for players
+-- without it, as the game never offers it to them: The Spectral Chalice
+-- wants a miner, Lorax a blacksmith. Not once it's in the log or done,
+-- though. A chapter or story of nothing but such quests (The Whispering
+-- Wood's crafters) hides from them too.
+function SM.LacksQuestProfession(q)
+    if q.profession and not SM.PlayerHasProfession(q.profession)
+        and not SM.IsQuestEntryInLog(q) and not SM.IsQuestEntryComplete(q) then
+        return true
+    end
+    return false
+end
+
 -- A branch the player didn't take (showIf / hideIf) hides, but never a
 -- quest in the log: the player is on it, whichever branch it belongs to
 -- (Valley of Bones players can start both clans' paths). Nor does the
@@ -185,14 +198,7 @@ end
 -- exclusive choice done once the player has done one of them, which would
 -- hide the taken branch along with the rest.
 function SM.ShouldHideQuest(q)
-    -- A quest for a profession (profession: its skill line) hides from
-    -- players without it, as the game never offers it to them: The Spectral
-    -- Chalice wants a miner, Lorax a blacksmith. Not once it's in the log or
-    -- done, though.
-    if q.profession and not SM.PlayerHasProfession(q.profession)
-        and not SM.IsQuestEntryInLog(q) and not SM.IsQuestEntryComplete(q) then
-        return true
-    end
+    if SM.LacksQuestProfession(q) then return true end
     if (q.showIf or q.hideIf) and SM.IsQuestEntryInLog(q) then return false end
     if KnowsBranchSpell(q) then return false end
     if q.showIf then
@@ -387,7 +393,7 @@ function SM.GetAllChapters(data, includeSecret)
     local function HasQuestForPlayer(ch)
         if not ch.quests or #ch.quests == 0 then return true end
         for _, q in ipairs(ch.quests) do
-            if SM.IsQuestForPlayer(q) then return true end
+            if SM.IsQuestForPlayer(q) and not SM.LacksQuestProfession(q) then return true end
         end
         return false
     end
