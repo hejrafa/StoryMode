@@ -190,9 +190,6 @@ SM.HakkariTrailData = {
         },
         {
             chapter = "The Hand of Rastakhan",
-            -- Hidden on WoW Forever until Zul'Gurub opens: The Hand of
-            -- Rastakhan sends you into the raid.
-            gameVersions = { classicEra = true, tbc = true, forever = false },
             summary = "Prospector Ironboot has read all six Mosh'aru tablets and thinks it's time you and Yeh'kinya had a talk. Yeh'kinya is still at Steamwheedle Port, just down the way. The walk is the easy part.",
             recap = "The prospector reckoned I ought to go and have a word with Yeh'kinya. The prospector was right.\n\nI won't give you the whole conversation. The short of it was that Hakkar the Soulflayer was coming back into the world through Zul'Gurub, and the trolls who meant to meet him there were the Zandalar. Somebody had to carry word to their man Molthor, out on Yojamba Isle off the coast of Stranglethorn. That was me.\n\nSo a job that started with a bramble and three dead screechers ended with me on a beach full of Zandalar, with Zul'Gurub the obvious next stop.\n\nThat one's a story for another night. Buy the next round and I might tell it.",
             quests = {
