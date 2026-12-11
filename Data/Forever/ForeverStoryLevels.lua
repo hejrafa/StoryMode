@@ -46,6 +46,7 @@ SM.ForeverStoryLevels = {
     ["The Cozy Sleeping Bag"] = { 22, 32 },
     ["The Dawn Waker"] = { 15, 60 },
     ["The Defias Brotherhood"] = { 1, 31 },
+    ["The Dragonmaw War"] = { 28, 32 },
     ["The Drakefire Amulet"] = { 52, 60 },
     ["The Drowned City"] = { 33, 46 },
     ["The Dying God"] = { 54, 60 },
