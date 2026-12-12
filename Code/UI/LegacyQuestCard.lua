@@ -537,9 +537,10 @@ function SM.CreateLegacyQuestCard(parent)
         local iconPath = data and ((data.chapterIcons and chapter and data.chapterIcons[chapter.chapter]) or data.icon)
         -- An item step with no giver to picture (q.item, no npc) shows its item,
         -- and so does a quest an item starts (q.startItem: the Forlorn Necklace).
-        local shownItem = quest and (quest.item or quest.startItem)
-        local itemIcon = shownItem and not displayID and GetItemIconByID
-            and GetItemIconByID(shownItem)
+        -- A quest about an item in the player's bags can show it instead of its
+        -- giver (q.cardItem: Rexxar's Testament).
+        local shownItem = quest and (quest.cardItem or (not displayID and (quest.item or quest.startItem)))
+        local itemIcon = shownItem and GetItemIconByID and GetItemIconByID(shownItem)
         if undiscovered then
             self.portrait:SetTexCoord(0.07, 0.93, 0.07, 0.93)
             self.portrait:SetTexture(UNDISCOVERED_ICON)
