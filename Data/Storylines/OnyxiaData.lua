@@ -65,7 +65,7 @@ SM.OnyxiaData = {
     },
 
     npcDisplayIDs = {
-        ["Highlord Bolvar Fordragon"] = 24879,
+        ["Highlord Bolvar Fordragon"] = 5566,
         ["Marshal Windsor"] = 8707,
         ["Reginald Windsor"] = 9052,
         ["Lady Katrana Prestor"] = 8769,

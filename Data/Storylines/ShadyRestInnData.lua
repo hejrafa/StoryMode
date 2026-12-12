@@ -58,6 +58,8 @@ SM.ShadyRestInnData = {
         ["Grunt Logmar"] = 4547,
         ["Do'gol"] = 655,
         ["Ogron"] = 10704,
+        ["Tabetha"] = 5375,
+        ["Captain Darill"] = 21623,
     },
 
     chapters = {
