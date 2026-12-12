@@ -103,7 +103,7 @@ SM.ForeverDawnWakerData = {
     chapters = {
         {
             chapter = "The Ancient Heirloom",
-            summary = "Rorian the Dayseeker hands an old ring to every Skyborne who comes of age in Thendal Village, and another lies upstairs in a treehouse close by. Wear it, carry a Night Watchman's Torch into the ruins of Ban'aethal, and see what the light turns up. Ealaane Nimbuswalker will want to hear about it.\n\nThe torch comes from a fallen Night Watch guard in Duskwood. Only one lies out at a time, at one of eight spots around the forest, and the map pin shows just one of them, so be ready to search. Duskwood is safer from level 25.",
+            summary = "Every Skyborne in Thendal Village comes of age with the same old ring. Wear one into the ruins of Ban'aethal, by torchlight. The torch you need lies with a dead guard in Duskwood, at one of eight spots, and the map pin shows just one.",
             recap = "I came by an old ring on Zephras Isle. It's dented, and the inside of the band carries a line of Kaldorei script worn so thin I could barely read it. I put it on because it fit.\n\nThere's a dragon asleep in the ruins of Ban'aethal and a hilt there that only shows up by torchlight. I let the dragon sleep and took the hilt to Ealaane Nimbuswalker. She went quiet for a while, then asked me to find the blade that belonged with it.\n\nThe blade wasn't anywhere you'd look on purpose, and I looked in a lot of places before I found it. Ealaane gave it its name, Eluvi'ana, the Night Dancer, and handed it back to me with the hilt. She watched the hilt until I put it away.",
             quests = {
                 { item = 264908, name = "Ancient Heirloom", npc = "Rorian the Dayseeker", objective = "Get the Ancient Heirloom. Rorian the Dayseeker gives one to each Skyborne who finishes Ailee Farheart's quest Coming of Age, and anyone can take the one on the top floor of the treehouse in Thendal Village.", gameVersions = { forever = true } },
@@ -141,7 +141,7 @@ SM.ForeverDawnWakerData = {
         },
         {
             chapter = "Synthesis",
-            summary = "Mordent Evenshade, outside the temple in Shen'dralas, knows what Narassin's Tome is for. Bring him the tome with the ring, the hilt, the Night Dancer and the globe, and he'll tell you what it takes to make the water clean again. Some of it takes a group of four.",
+            summary = "Mordent Evenshade, outside the temple in Shen'dralas, knows what Narassin's Tome is for. Bring it along with the ring, the hilt, the Night Dancer and the globe, and he'll say what could clean the water again. Some of it takes a group of four.",
             recap = "Mordent Evenshade read Narassin's tome and told me the globe needed a Star of Elune, an Abyssal Mote and the Tears of Anguish, none of them anywhere near Shen'dralas.\n\nThe star sat in a vault in the Ruins of Isildien in southern Feralas, a vault you only see with the ring on. Opening it took four of us, each wearing the same old ring, pulling four switches around the ruins at once. The mote was in a chest at the bottom of the sea off Azshara, and Lord Arkkoroc only told me where at the end of a long road that began with a fallen hero at the edge of the Blasted Lands. The tears came off the Highborne ghosts at Lake Kel'theril, and only some of them had any to give.",
             quests = {
                 -- A hidden quest, flagged once Mordent takes the tome.

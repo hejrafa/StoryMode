@@ -171,7 +171,7 @@ SM.ForeverShendralasData = {
         {
             chapter = "The Unfinished Sword",
             requiredLevel = 35,
-            summary = "Vindael, a blacksmith at the temple in Shen'dralas, died thousands of years ago with his finest sword still on the anvil. As a ghost he can't lift it, finish it or even move it out of the way, so he wants it carried over to the spirit realm. There's only one way in.",
+            summary = "Vindael, a blacksmith at the temple in Shen'dralas, died thousands of years ago with his finest sword still on the anvil. A ghost can't lift a sword, let alone finish one, so he wants it carried to the spirit realm. There's only one way in.",
             recap = "Vindael died before he could finish his best sword, and thousands of years later it was still on his anvil, taunting him. Ghosts can't pick up swords, it turns out, or move them, or work on them. He wanted it carried over to the spirit realm. There's only one way there, so I took the sword off the anvil and died. When I got back up, I was holding a Phantasmal Blade.\n\nWith his anvil free again, Vindael wanted to get back to work right away, and for that he needed iron he could actually touch. He handed me a ghostly pickaxe before I could say no, and I dug spectral ore out of the hillsides around the temple until he had enough.\n\nThen he wanted the blade tested. He admitted a ghost's sword wouldn't be much use to him unless he was fighting other ghosts, so I tried it out on the local wildlife instead. It worked. He let me pick something from his forge for my trouble.",
             -- Vindael only talks to you once the pylons are fixed. The first
             -- step completes when the character dies with the sword in their

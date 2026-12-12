@@ -68,7 +68,7 @@ SM.ForeverHighwayRobberyData = {
         },
         {
             chapter = "On the Lam",
-            summary = "Bibbly F'utzbuckle at Kormek's Hut has seen camps like this before. Caravan gossip blames a band of marauders who fled Desolace with an Alliance marshal on their trail. If one of them is trying to get a boat out, Booty Bay is the place to look.",
+            summary = "Bibbly F'utzbuckle at Kormek's Hut has seen camps like this before. Caravan gossip blames a band of marauders who fled Desolace with an Alliance marshal on their trail. If one of them wants a boat out, Booty Bay is the place to look.",
             recap = "According to Bibbly, the caravans blamed a band of marauders who ran once a marshal got on their trail. People on the run end up in ports, so I went to Booty Bay and found one of them, Tokal, drinking at the inn. Tokal asked if I was with the marshal, looked me over and decided I wasn't. I'm still working out how to take that.\n\nThe rest of the story cost me a cherry grog. Tokal's crew had robbed those camps, yes, but for pay, not for the Horde. Their boss was a night elf named Illari Duskfeather. She told them which camps to hit and let them keep most of the loot. The rarer finds she kept for herself, and when the marshal closed in, she left them for dead.\n\nTokal isn't out for revenge, but won't stand in the way of anyone who is. Illari had once mentioned a hideout on the Arathi coast.",
             quests = {
                 { id = 79235, name = "On the Lam", npc = "Bibbly F'utzbuckle", gameVersions = { forever = true }, afterQuest = 79229 },

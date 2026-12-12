@@ -65,7 +65,7 @@ SM.ForeverTaldramirData = {
     chapters = {
         {
             chapter = "The Whispering Bough",
-            summary = "Deep in Hyjal Summit, Nythus the Dreambound carries a twisted bough of the World Tree, and the bough whispers. It wants you in Moonglade, with Elaren Stargrove of the Cenarion Circle, near the Stormrage Barrow Dens. A seed of the World Tree waits at the bottom of the well beneath Nordrassil, too.",
+            summary = "Deep in Hyjal Summit, Nythus the Dreambound carries a twisted bough of the World Tree, and the bough whispers. It wants you in Moonglade, with Elaren Stargrove of the Cenarion Circle. There's a seed, too, at the bottom of the well beneath Nordrassil.",
             recap = "When the fight with Nythus the Dreambound was over, he was still breathing and I was holding a bough of the World Tree, twisted and dark. It whispered. Not in words, exactly, but it knew where it wanted to go: Moonglade, to Elaren Stargrove of the Cenarion Circle, who keeps watch near the Stormrage Barrow Dens.\n\nThe bough wasn't the only piece. A seed of the World Tree lay at the bottom of the well beneath Nordrassil, soaking in its waters for longer than anyone could say, so I went down after it. It's a long way to the bottom of that well.\n\nNobody has told me yet what comes next. The bough might have. It's still whispering.",
             quests = {
                 { id = 94862, name = "Whispers of Power", startItem = 266151, location = "inside Hyjal Summit, Mount Hyjal", mapID = 2482, x = 0.8900, y = 0.3200, class = HEALERS, gameVersions = { forever = true } },

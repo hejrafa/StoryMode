@@ -66,7 +66,7 @@ SM.ForeverMechanicalRomanceData = {
     chapters = {
         {
             chapter = "Property of D.E.L.T.A.",
-            summary = "On Land's End Beach, at the southern tip of Tanaris, a strange mech lies half-buried in the sand, with a small compartment you might be able to knock open. What's inside is meant for the sea. Drink it and swim for the lighthouse, then keep going, past where the deep water starts to wear you down, toward the island on the horizon.",
+            summary = "A strange mech lies half-buried on Land's End Beach, at the southern tip of Tanaris. Knock its small compartment open, drink what's inside, and swim for the lighthouse. Then keep going, past where the deep water wears you down, toward the island on the horizon.",
             recap = "Down on Land's End Beach, at the very bottom of Tanaris, a mech was lying in the surf like a beached whale with rivets. A plate on its side read \"Property of D.E.L.T.A.: Deepsea Exploration and Liquefaction Technologies Alliance,\" which explained nothing. I knocked a few parts loose with a rock until a small compartment gave up a vial.\n\nThe vial smelled like fruit punch with ambitions. I drank it anyway and swam for the lighthouse, then past it, out to where the sea starts pulling the strength out of your arms, until an island and an oil rig came up out of the haze.\n\nSomeone on the rig was waving at me and shouting that I'd made it. That was Sebastian Jurgens, the chief engineer, founder and lead researcher of D.E.L.T.A. He told me not to mind the spilled oil. It was perfectly harmless, he said, and the fish love it.",
             quests = {
                 { id = 84135, name = "Beach Bot", npc = "Half-Buried Mech", gameVersions = { forever = true } },
