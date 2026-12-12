@@ -147,6 +147,22 @@ SM.ForeverRivergladesData = {
             },
         },
         {
+            -- Before Krol'dok: the overlord's head goes to Stormwind straight after
+            -- the Twilight's Shroud (94894 needs only 94891), and the stronghold
+            -- ends the story.
+            chapter = "Word to Stormwind",
+            faction = "Alliance",
+            summary = "Farholde Keep has been writing to Stormwind for years and hearing nothing back. Time for a different sort of letter: Overlord Kilgar's head, for Bolvar Fordragon in Stormwind Keep. A letter is easy to ignore. A head, less so.",
+            recap = "Farholde had been writing to Stormwind for years, and Stormwind had been not writing back. So the knight commander tried a different sort of letter, and I carried the overlord's head to Bolvar Fordragon in Stormwind Keep. Hard to ignore a head.\n\nThen a field marshal's log came my way, and the man who wrote it was still out in the Twilight's Shroud. I found Marshal Ryan dying. He gave me his crest, a warning he never got to finish, and a name. Abigail.\n\nThe knight commander asked me to carry the crest to her in Cathedral Square, and not to expect company. Some faces aren't welcome at some doors, apparently.\n\nI didn't ask why. Some errands you just do.",
+            quests = {
+                { id = 94894, name = "The Twilight Threat", faction = "Alliance", location = "Farholde Keep, Riverglades", gameVersions = { forever = true }, afterQuest = 94891 },
+                { id = 94885, name = "Field Marshal's Log", startItem = 266427, faction = "Alliance", location = "Riverglades", gameVersions = { forever = true } },
+                { id = 94887, name = "Saving Marshal Ryan", npc = "Demar Brant", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 94892, name = "Dying Wish", npc = "Marshal Ryan", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 94893, name = "Delivering Closure", npc = "Demar Brant", faction = "Alliance", gameVersions = { forever = true } },
+            },
+        },
+        {
             chapter = "Krol'dok Stronghold",
             summaryAlliance = "Overlord Kilgar is dead, and the Twilight's Hammer keeps coming anyway. Ashe Amberhall at Farholde Keep wants to know where from, and has a soulstone and an idea. All it needs is a small favor from you.",
             summaryHorde = "Overlord Kilgar is dead, and the Twilight's Hammer keeps coming anyway, out of Krol'dok, a stronghold hidden in the mountains. Da'grosh is waiting outside it with a job for whoever goes in.",
@@ -172,19 +188,6 @@ SM.ForeverRivergladesData = {
                 { id = 94998, name = "Curios of Curiosity", npc = "Ashe Amberhall", faction = "Alliance", optional = true, gameVersions = { forever = true }, recap = "Ashe Amberhall had one more use for the satchel of cult trinkets from Krol'dok: send it across the keep to Melanie Sable, the enchanter. Curios, Ashe called them. I'd have called them evidence. I suppose to an enchanter it's all just material.", afterQuest = 94997 },
                 { id = 96771, name = "Vengeance of the Highborne", npc = "Ranath Nightstride", faction = "Alliance", optional = true, gameVersions = { forever = true }, recap = "Before I went into Krol'dok, Ranath Nightstride in Dalaran gave me a name to look for: Zalfan Moonshadow. Ranath is Highborne, and undead, and called it vengeance. I didn't ask for the history. With the Highborne there's always history, and it's always long. Zalfan didn't come out of Krol'dok." },
                 { id = 94969, name = "Krol'dok No More!", npc = "Marcus Tilwell", faction = "Alliance", optional = true, gameVersions = { forever = true }, recap = "Somewhere in Krol'dok I found Marcus Tilwell, who wouldn't explain how any of it had happened and only wanted out. So we left together, me in front. Apparently I wouldn't believe the story anyway. Having seen the place, I'd believe almost anything." },
-            },
-        },
-        {
-            chapter = "Word to Stormwind",
-            faction = "Alliance",
-            summary = "Farholde Keep has been writing to Stormwind for years and hearing nothing back. Time for a different sort of letter: Overlord Kilgar's head, for Bolvar Fordragon in Stormwind Keep. A letter is easy to ignore. A head, less so.",
-            recap = "Farholde had been writing to Stormwind for years, and Stormwind had been not writing back. So the knight commander tried a different sort of letter, and I carried the overlord's head to Bolvar Fordragon in Stormwind Keep. Hard to ignore a head.\n\nThen a field marshal's log came my way, and the man who wrote it was still out in the Twilight's Shroud. I found Marshal Ryan dying. He gave me his crest, a warning he never got to finish, and a name. Abigail.\n\nThe knight commander asked me to carry the crest to her in Cathedral Square, and not to expect company. Some faces aren't welcome at some doors, apparently.\n\nI didn't ask why. Some errands you just do.",
-            quests = {
-                { id = 94894, name = "The Twilight Threat", faction = "Alliance", location = "Farholde Keep, Riverglades", gameVersions = { forever = true }, afterQuest = 94891 },
-                { id = 94885, name = "Field Marshal's Log", startItem = 266427, faction = "Alliance", location = "Riverglades", gameVersions = { forever = true } },
-                { id = 94887, name = "Saving Marshal Ryan", npc = "Demar Brant", faction = "Alliance", gameVersions = { forever = true } },
-                { id = 94892, name = "Dying Wish", npc = "Marshal Ryan", faction = "Alliance", gameVersions = { forever = true } },
-                { id = 94893, name = "Delivering Closure", npc = "Demar Brant", faction = "Alliance", gameVersions = { forever = true } },
             },
         },
     },

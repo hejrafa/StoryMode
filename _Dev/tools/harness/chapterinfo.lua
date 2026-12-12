@@ -14,6 +14,16 @@ if os.getenv("ALL") then
         out(("  %s [%s] lv%s: %d quests for player"):format(c.chapter, tostring(c.faction or "both"), tostring(c.requiredLevel), n))
     end
 end
+-- The chapters this character is shown, with each quest's lock: professions
+-- count here, unlike in the list above.
+for _, c in ipairs(SM.GetAllChapters(data)) do
+    out("  shown: " .. c.chapter)
+    for i, q in ipairs(c.quests) do
+        if SM.IsQuestForPlayer(q) and not SM.LacksQuestProfession(q) then
+            out(("    %s %s%s"):format(tostring(q.id), q.name, cardLock(data, c, i) and " (locked)" or ""))
+        end
+    end
+end
 local ch = data.chapters[#data.chapters]
 out(("last chapter: %s (level %s), icon %s"):format(ch.chapter, tostring(ch.requiredLevel), tostring(data.chapterIcons and data.chapterIcons[ch.chapter])))
 for _, q in ipairs(ch.quests) do

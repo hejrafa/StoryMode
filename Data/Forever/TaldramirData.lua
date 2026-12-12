@@ -24,7 +24,7 @@ local addonName, SM = ...
 --   Tailoring (95361, from item 268610, Tailoring 300): the tailor's. The
 --   other four letters' quests aren't known yet.
 -- The healers' steps are for the three classes that can use the staff; the
--- crafters' steps (their own chapter) are for anyone with the profession,
+-- crafters' steps (a chapter for each craft) are for anyone with the profession,
 -- whatever their class: the letters' quests want Alchemy or Tailoring 300,
 -- so crafters make the vessels for a healer. A character who is neither a
 -- healer nor such a crafter gets no story.
@@ -66,21 +66,29 @@ SM.ForeverTaldramirData = {
         {
             chapter = "The Whispering Bough",
             summary = "Deep in Hyjal Summit, Nythus the Dreambound carries a twisted bough of the World Tree, and the bough whispers. It wants you in Moonglade, with Elaren Stargrove of the Cenarion Circle, near the Stormrage Barrow Dens. A seed of the World Tree waits at the bottom of the well beneath Nordrassil, too.",
-            recap = "Nythus the Dreambound went down hard, and among what he left behind was a bough of the World Tree, twisted and dark. I picked it up, and it whispered. Not in words, exactly, but it knew where it wanted to go: Moonglade, to Elaren Stargrove of the Cenarion Circle, who keeps watch near the Stormrage Barrow Dens.\n\nThe bough wasn't the only piece. A seed of the World Tree lay at the bottom of the well beneath Nordrassil, soaking in its waters for longer than anyone could say, so I went down after it. It's a long way to the bottom of that well.\n\nThat's as far as the road is mapped. The bough is still whispering.",
+            recap = "When the fight with Nythus the Dreambound was over, he was still breathing and I was holding a bough of the World Tree, twisted and dark. It whispered. Not in words, exactly, but it knew where it wanted to go: Moonglade, to Elaren Stargrove of the Cenarion Circle, who keeps watch near the Stormrage Barrow Dens.\n\nThe bough wasn't the only piece. A seed of the World Tree lay at the bottom of the well beneath Nordrassil, soaking in its waters for longer than anyone could say, so I went down after it. It's a long way to the bottom of that well.\n\nNobody has told me yet what comes next. The bough might have. It's still whispering.",
             quests = {
                 { id = 94862, name = "Whispers of Power", startItem = 266151, location = "inside Hyjal Summit, Mount Hyjal", mapID = 2482, x = 0.8900, y = 0.3200, class = HEALERS, gameVersions = { forever = true } },
                 { id = 94859, name = "Saturated Power", location = "the well beneath Nordrassil, Mount Hyjal", class = HEALERS, parallel = true, gameVersions = { forever = true } },
             },
         },
         {
-            -- For crafters of any class: each letter starts its profession's
-            -- vessel, and the chapter hides from characters with neither.
-            chapter = "Letters of Recommendation",
-            summary = "The ritual that wakes the staff needs six vessels, each from a different craft, and the Cenarion Circle has written letters of recommendation to find masters willing to teach them. If you're an alchemist or a tailor, a letter for your craft starts your part.",
-            recap = "The ritual needs six vessels, each the work of a different craft, and the Cenarion Circle sent letters of recommendation ahead of me to find masters willing to teach them. The alchemists' letter led to Master Mycologist Shurome at the Emerald Sanctuary, who wouldn't discuss anything until someone brought a flask of the green sludge from Jaedenar's corrupted moonwell. The tailors' letter asks for a Vessel of Veiling, whatever that turns out to be.\n\nThe other crafts are still looking for their masters.",
+            -- One chapter per craft, for crafters of any class: each letter
+            -- starts its profession's vessel, and the chapter hides from
+            -- characters without the profession.
+            chapter = "The Alchemist's Vessel",
+            summary = "The ritual that wakes the staff needs six vessels, each from a different craft, and the alchemist's is yours to make. The Cenarion Circle has written you a letter of recommendation. Take it to Master Mycologist Shurome at the Emerald Sanctuary in Felwood.",
+            recap = "The ritual needs six vessels, each the work of a different craft, and the alchemist's is a Vessel of Transmutation. The Cenarion Circle's own alchemist had no time to teach me how to make one, so I got a letter of recommendation instead. It opens with \"To Whom it May Concern,\" which tells you how sure they were that anyone would take me.\n\nIt turned out to concern Master Mycologist Shurome, at the Emerald Sanctuary in Felwood, who wouldn't discuss a thing until I'd filled a flask at Jaedenar's corrupted moonwell. What I brought back was green, and it was not water.\n\nSome masters ask for references. Shurome asked for sludge.",
             quests = {
                 { id = 95356, name = "Letter of Recommendation: Alchemy", startItem = 268605, profession = 171, gameVersions = { forever = true } },
                 { id = 95035, name = "Where the Water Runs Green", npc = "Master Mycologist Shurome", profession = 171, afterQuest = 95356, gameVersions = { forever = true } },
+            },
+        },
+        {
+            chapter = "The Tailor's Vessel",
+            summary = "The ritual that wakes the staff needs six vessels, each from a different craft, and the tailor's is yours to make. The Cenarion Circle has written you a letter of recommendation. What it doesn't say is which master tailor to show it to.",
+            recap = "The ritual needs six vessels, each the work of a different craft, and the tailor's is a Vessel of Veiling. I've sewn robes, bags and one hat I don't discuss. Nobody had ever asked me for a vessel.\n\nThe Cenarion Circle wrote me a letter of recommendation, and I went looking for a master tailor willing to read it. Masters of any craft are busy people, and most of them start saying so before you've sat down.\n\nThe letter did its work in the end. I still couldn't tell you what a Vessel of Veiling is for. But somebody has agreed to show me how it's made.",
+            quests = {
                 { id = 95361, name = "Letter of Recommendation: Tailoring", startItem = 268610, profession = 197, parallel = true, gameVersions = { forever = true } },
             },
         },
