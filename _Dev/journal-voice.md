@@ -32,7 +32,8 @@ apothecary in Brill..." It is not a list of what the quests asked for.
   the game says.
 - Use modern words that break the setting (okay, Tuesday, dude, guys).
 - Speak for a choice the player made. Where the story branches, keep it
-  open ("I'll let you guess").
+  open ("I'll let you guess"), unless the branches are paths the addon can
+  tell apart (see Paths).
 
 ## Factions
 
@@ -40,6 +41,16 @@ When the Alliance and the Horde live a chapter differently, the chapter
 gets `recapAlliance` and `recapHorde` instead of `recap`, and each tells
 only its own side. A chapter both sides share keeps `recap`. Forever's
 version of a chapter goes in `foreverText` the same way.
+
+## Paths
+
+Where a story splits into paths the player picks between (the Magram or the
+Gelkis in The Valley of Bones), each of their quests carries the path's name
+(`path = "Magram"`), and the addon shows the path the player has done more
+for. The chapter gets `recapByPath = { Magram = "...", Gelkis = "..." }`
+instead of `recap`, each telling only its own side. Intros go in
+`summaryByPath` the same way, beside a shared `summary` for players who
+haven't picked yet.
 
 ## Class stories
 

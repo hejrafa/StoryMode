@@ -80,6 +80,7 @@ local progressCache = {
     chapterProgress = NewWeakKeyCache(),
     campaignProgress = NewWeakKeyCache(),
     nextQuest = NewWeakKeyCache(),
+    takenPath = NewWeakKeyCache(),
 }
 
 function SM.InvalidateProgressCache()
@@ -87,6 +88,7 @@ function SM.InvalidateProgressCache()
     progressCache.chapterProgress = NewWeakKeyCache()
     progressCache.campaignProgress = NewWeakKeyCache()
     progressCache.nextQuest = NewWeakKeyCache()
+    progressCache.takenPath = NewWeakKeyCache()
     if SM.InvalidateStoryStateCache then SM.InvalidateStoryStateCache() end
 end
 
@@ -190,7 +192,37 @@ function SM.LacksQuestProfession(q)
     return false
 end
 
--- A branch the player didn't take (showIf / hideIf) hides, but never a
+-- A story can split into paths the player picks between (path on each of
+-- their quests): in The Valley of Bones, riding with the Magram or with the
+-- Gelkis. The one taken is the one with the most quests done, so a player who
+-- changes sides is followed there. Nil while none is ahead: the player hasn't
+-- chosen yet, or has done as much for each.
+function SM.GetTakenPath(data)
+    if not data then return nil end
+    local cached = progressCache.takenPath[data]
+    if cached ~= nil then return cached or nil end
+
+    local done = {}
+    for _, ch in ipairs(data.chapters or {}) do
+        for _, q in ipairs(ch.quests or {}) do
+            if q.path and SM.IsQuestForPlayer(q) and SM.IsQuestEntryComplete(q) then
+                done[q.path] = (done[q.path] or 0) + 1
+            end
+        end
+    end
+    local taken, most = false, 0
+    for path, count in pairs(done) do
+        if count > most then
+            taken, most = path, count
+        elseif count == most then
+            taken = false
+        end
+    end
+    progressCache.takenPath[data] = taken
+    return taken or nil
+end
+
+-- A branch the player didn't take (showIf / hideIf / path) hides, but never a
 -- quest in the log: the player is on it, whichever branch it belongs to
 -- (Valley of Bones players can start both clans' paths). Nor does the
 -- branch whose spell the player knows: that is the one they took, whatever
@@ -199,8 +231,12 @@ end
 -- hide the taken branch along with the rest.
 function SM.ShouldHideQuest(q)
     if SM.LacksQuestProfession(q) then return true end
-    if (q.showIf or q.hideIf) and SM.IsQuestEntryInLog(q) then return false end
+    if (q.showIf or q.hideIf or q.path) and SM.IsQuestEntryInLog(q) then return false end
     if KnowsBranchSpell(q) then return false end
+    if q.path then
+        local taken = SM.GetTakenPath(q._story)
+        if taken and taken ~= q.path then return true end
+    end
     if q.showIf then
         if not SM.IsQuestComplete(q.showIf) then return true end
     elseif q.hideIf then
@@ -229,6 +265,12 @@ local function ComesAfter(laterQuest, q, chapterQuests, depth)
     return false
 end
 
+-- Two quests on different paths (path, above) say nothing about each other:
+-- neither comes before or after the other.
+local function OnAnotherPath(q, other)
+    return q ~= nil and other ~= nil and q.path ~= nil and other.path ~= nil and q.path ~= other.path
+end
+
 function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
     local q = chapterQuests[questIndex]
     -- Quests for the opposing faction, or hidden by a choice the player made
@@ -239,7 +281,8 @@ function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
     if SM.IsQuestEntryComplete(q) then return true end
 
     for i = 1, questIndex - 1 do
-        if SM.IsQuestForPlayer(chapterQuests[i]) and SM.IsQuestEntryInLog(chapterQuests[i]) then
+        if SM.IsQuestForPlayer(chapterQuests[i]) and not OnAnotherPath(q, chapterQuests[i])
+            and SM.IsQuestEntryInLog(chapterQuests[i]) then
             return false
         end
     end
@@ -252,7 +295,7 @@ function SM.IsQuestEffectivelyComplete(questIndex, chapterQuests)
     -- Dark Iron Legacy before the first was done.
     for i = questIndex + 1, #chapterQuests do
         local laterQuest = chapterQuests[i]
-        if laterQuest and not laterQuest.parallel
+        if laterQuest and not laterQuest.parallel and not OnAnotherPath(q, laterQuest)
             and not (laterQuest.optional and not (q.optional and ComesAfter(laterQuest, q, chapterQuests, 1)))
             and SM.IsQuestForPlayer(laterQuest) and not SM.ShouldHideQuest(laterQuest)
             and SM.IsQuestEntryComplete(laterQuest) then
@@ -660,7 +703,8 @@ function SM.GetQuestLockReason(data, ch, questIndex)
     if questIndex and questIndex > 1 and not (currentQuest and (currentQuest.parallel or currentQuest.optional)) then
         local prevIndex = questIndex - 1
         local prevQuest = ch.quests and ch.quests[prevIndex]
-        while prevQuest and (prevQuest.optional or not SM.IsQuestForPlayer(prevQuest) or SM.ShouldHideQuest(prevQuest)) do
+        while prevQuest and (prevQuest.optional or OnAnotherPath(currentQuest, prevQuest)
+            or not SM.IsQuestForPlayer(prevQuest) or SM.ShouldHideQuest(prevQuest)) do
             prevIndex = prevIndex - 1
             prevQuest = ch.quests and ch.quests[prevIndex]
         end

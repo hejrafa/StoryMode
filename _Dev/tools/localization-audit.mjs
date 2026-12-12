@@ -13,8 +13,9 @@ function extractDataStrings(text) {
   while ((match = re.exec(text))) {
     strings.add(unescapeLuaString(match[1]));
   }
-  // A story's zone line for one faction or race: zoneByFaction = { Horde = "..." }.
-  for (const block of text.matchAll(/\bzoneBy(?:Faction|Race)\s*=\s*\{([^}]*)\}/g)) {
+  // A story's zone line for one faction or race (zoneByFaction = { Horde = "..." })
+  // and a chapter's text for one path (recapByPath = { Magram = "..." }).
+  for (const block of text.matchAll(/\b(?:zoneBy(?:Faction|Race)|(?:summary|recap)ByPath)\s*=\s*\{([^}]*)\}/g)) {
     for (const line of block[1].matchAll(/\b\w+\s*=\s*"((?:[^"\\]|\\.)*)"/g)) {
       strings.add(unescapeLuaString(line[1]));
     }

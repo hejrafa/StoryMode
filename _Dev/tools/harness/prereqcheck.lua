@@ -130,9 +130,14 @@ local function checkStory(data)
     -- quest the cards offer and the game allows, mustn't see its card
     -- open. One playthrough serves every quest with the same need, and
     -- keeps off the branch that would hide the quest or what it needs
-    -- (hideIf): Valley of Bones is one clan's path or the other's.
+    -- (hideIf, path): Valley of Bones is one clan's path or the other's.
     local function addHiders(hiders, q)
         for _, id in ipairs(type(q.hideIf) == "table" and q.hideIf or { q.hideIf }) do hiders[#hiders + 1] = id end
+        for _, e in ipairs(q.path and entries or {}) do
+            if e.q.path and e.q.path ~= q.path then
+                for _, id in ipairs(e.ids) do hiders[#hiders + 1] = id end
+            end
+        end
     end
     local playthroughs, order = {}, {}
     for _, e in ipairs(entries) do

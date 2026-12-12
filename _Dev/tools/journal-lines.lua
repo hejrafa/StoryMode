@@ -3,7 +3,8 @@
 -- time, with the lines of its optional quests where the journal puts them
 -- (Code/UI/JournalTab.lua). Every chapter and quest for the faction is in,
 -- whichever client it belongs to, and a chapter's WoW Forever entry
--- (foreverText) follows its usual one when it reads differently.
+-- (foreverText) follows its usual one when it reads differently. So do the
+-- entries for each path a story splits into (recapByPath).
 --
 --   lua _Dev/tools/journal-lines.lua <story data file> <Alliance|Horde> <male|female>
 local file, faction, sex = ...
@@ -88,6 +89,13 @@ for _, ch in ipairs(story.chapters) do
         if forever and forever ~= recap then
             if not recap then Emit(ch.chapter, "title", ch.chapter) end
             EmitEntry(ch, forever)
+        end
+        local paths = {}
+        for path in pairs(ch.recapByPath or {}) do paths[#paths + 1] = path end
+        table.sort(paths)
+        for _, path in ipairs(paths) do
+            if not recap then Emit(ch.chapter, "title", ch.chapter) end
+            EmitEntry(ch, ch.recapByPath[path])
         end
     end
 end

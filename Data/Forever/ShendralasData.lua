@@ -7,9 +7,9 @@ local addonName, SM = ...
 -- =============================================================================
 --
 -- The Magram and Gelkis lines are a reputation choice, not a faction split:
--- each player follows one clan. Magram lines hide once Ongeku (1373, the Gelkis
--- entry) is done; Gelkis lines hide once Broken Tears (1369, the Magram entry)
--- is done. Before the choice both entry quests show.
+-- each player follows one clan. Their quests are marked path = "Magram" or
+-- "Gelkis". Once the player has done more for one clan than for the other, only
+-- that clan's quests, intros and journal entries show (SM.GetTakenPath).
 
 SM.ForeverShendralasData = {
     id = "shen-dralas",  -- from its earlier title, "Shen'dralas": saved progress and share links use it
@@ -64,54 +64,69 @@ SM.ForeverShendralasData = {
             chapter = "The Valley of Bones",
             summaryAlliance = "Two centaur clans, the Magram and the Gelkis, have feuded for generations. Captain Pentigast at Nijel's Point wants the Alliance to have a friend in one of them. Which one is up to you. Either way, the road leads to the Valley of Bones.",
             summaryHorde = "Two centaur clans, the Magram and the Gelkis, have feuded for generations. Gurda Wildmane at Ghost Walker Post wants the Horde to have a friend in one of them. Which one is up to you. Either way, the road leads to the Valley of Bones.",
-            recap = "The Magram and the Gelkis have been feuding longer than anyone can remember, and each wanted me on their side. I'm not saying which one got me. Either way I ended up in the Valley of Bones, where skeletons were clawing up out of the ground. Not centaur skeletons, either.\n\nThe Magram looked at that and saw an army. Orgrul wanted bones to build it with, gently cursed, and wanted exactly four hundred and twenty-six of them. Somebody there can count. The Gelkis looked at the necromancers' robes, saw their own exiles, and wanted the curse broken.\n\nEither way, I ended up holding somebody else's staff and pointing it at the dead. What it did depended on who'd made it.",
+            summaryByPath = {
+                Magram = "You've thrown in with the Magram. Warug, at Magram Village in southeastern Desolace, has no patience for the Gelkis, their sacred mother or anyone who needs protecting. Make yourself useful, and the clan may show you what it found in the Valley of Bones.",
+                Gelkis = "You've thrown in with the Gelkis. Uthek the Wise, the shaman at Gelkis Village in southwestern Desolace, listens to the earth and fears the Magram are up to something. Win her trust, and the road leads to the Valley of Bones.",
+            },
+            recapByPath = {
+                Magram = "I threw in with the Magram, who'll tell you they're the strongest clan in Desolace before you've said hello. Warug wanted a crown to go with that, so I brought one back from a crypt in the Badlands. That earned me a look at the clan's great discovery, courtesy of a big, stinky centaur named Orgrul. Those are Warug's words. I'd have said big.\n\nThe discovery was the Valley of Bones, where skeletons claw their way up out of the ground. Not centaur skeletons, either. The Magram saw an army. Orgrul wanted bones to build it with, gently cursed, and exactly four hundred and twenty-six of them. Somebody there can count.\n\nThen Orgrul made me a staff and sent me back in to help the dead up. Most came along nicely. The rest I put down again. The Magram were keeping Gelkis prisoners in there, too. They aren't anymore.",
+                Gelkis = "I threw in with the Gelkis. Their shaman, Uthek the Wise, listens to what the earth whispers, and it whispered that I should walk to the Swamp of Sorrows and take a red crystal from somebody who wasn't done with it. The earth doesn't have to do the walking.\n\nThen word came from the Valley of Bones, where skeletons were clawing up out of the ground. Not centaur skeletons, either. A scout named Nerlokh had been watching the necromancers, had recognized something, and couldn't bear to say it aloud. So I brought back some of their robes. They were Gelkis robes.\n\nUthek didn't waste time being shocked. Out of the red crystal and the tears her clan holds sacred, she made a staff that could break a curse, and I tried it on a skull, by a pond near the village. It worked. That left the rest of the valley.",
+            },
             quests = {
-                -- Magram. Each clan's path hides once the player does a quest only the
-                -- other clan gives.
-                { id = 1385, name = "Brutal Politics", npc = "Captain Pentigast", faction = "Alliance", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 1386, name = "Assault on the Kolkar", npc = "Warug", faction = "Alliance", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 1367, name = "Magram Alliance", npc = "Gurda Wildmane", faction = "Horde", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 1369, name = "Broken Tears", npc = "Warug", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92743, name = "A Conqueror's Crown", npc = "Warug", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92841, name = "Valley of Bones", npc = "Warug", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92844, name = "Mountain of Bones", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92846, name = "Outcast Necromancers", location = "the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92841 },
-                { id = 92847, name = "Corrupting Tears", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92844 },
-                { id = 92873, name = "Proof of Concept", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92893, name = "No Mercy for the Weak", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true } },
-                { id = 92894, name = "Bone Raising", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1382, 1384, 1368, 1370, 1373 }, gameVersions = { forever = true }, afterQuest = 92873 },
+                -- Each clan is a path of its own (SM.GetTakenPath): the one the
+                -- player has gone further with shows, and the other hides.
+                -- Magram
+                { id = 1385, name = "Brutal Politics", npc = "Captain Pentigast", faction = "Alliance", path = "Magram", gameVersions = { forever = true } },
+                { id = 1386, name = "Assault on the Kolkar", npc = "Warug", faction = "Alliance", path = "Magram", gameVersions = { forever = true } },
+                { id = 1367, name = "Magram Alliance", npc = "Gurda Wildmane", faction = "Horde", path = "Magram", gameVersions = { forever = true } },
+                { id = 1369, name = "Broken Tears", npc = "Warug", path = "Magram", gameVersions = { forever = true } },
+                { id = 92743, name = "A Conqueror's Crown", npc = "Warug", path = "Magram", gameVersions = { forever = true } },
+                { id = 92841, name = "Valley of Bones", npc = "Warug", path = "Magram", gameVersions = { forever = true } },
+                { id = 92844, name = "Mountain of Bones", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true } },
+                { id = 92846, name = "Outcast Necromancers", location = "the Valley of Bones, Shen'dralas", parallel = true, path = "Magram", gameVersions = { forever = true }, afterQuest = 92841 },
+                { id = 92847, name = "Corrupting Tears", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true }, afterQuest = 92844 },
+                { id = 92873, name = "Proof of Concept", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true } },
+                { id = 92893, name = "No Mercy for the Weak", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true } },
+                { id = 92894, name = "Bone Raising", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", parallel = true, path = "Magram", gameVersions = { forever = true }, afterQuest = 92873 },
                 -- Gelkis
-                { id = 1382, name = "Strange Alliance", npc = "Captain Pentigast", faction = "Alliance", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1384, name = "Raid on the Kolkar", npc = "Uthek the Wise", faction = "Alliance", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1368, name = "Gelkis Alliance", npc = "Gurda Wildmane", faction = "Horde", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1370, name = "Stealing Supplies", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 1373, name = "Ongeku", npc = "Uthek the Wise", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 1370 },
-                { id = 93034, name = "Valley of Bones", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 93035, name = "Ravaging Ravagers", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 93037, name = "Outing Outcasts", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 93034 },
-                { id = 93041, name = "Facing the Truth", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true }, afterQuest = 93035 },
-                { id = 93044, name = "A Cleansing Cry", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
-                { id = 93045, name = "Test Your Theory", npc = "Uthek the Wise", hideIf = { 1385, 1386, 1367, 1369 }, gameVersions = { forever = true } },
+                { id = 1382, name = "Strange Alliance", npc = "Captain Pentigast", faction = "Alliance", parallel = true, path = "Gelkis", gameVersions = { forever = true } },
+                { id = 1384, name = "Raid on the Kolkar", npc = "Uthek the Wise", faction = "Alliance", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 1368, name = "Gelkis Alliance", npc = "Gurda Wildmane", faction = "Horde", parallel = true, path = "Gelkis", gameVersions = { forever = true } },
+                { id = 1370, name = "Stealing Supplies", npc = "Uthek the Wise", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 1373, name = "Ongeku", npc = "Uthek the Wise", parallel = true, path = "Gelkis", gameVersions = { forever = true }, afterQuest = 1370 },
+                { id = 93034, name = "Valley of Bones", npc = "Uthek the Wise", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 93035, name = "Ravaging Ravagers", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 93037, name = "Outing Outcasts", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, path = "Gelkis", gameVersions = { forever = true }, afterQuest = 93034 },
+                { id = 93041, name = "Facing the Truth", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", path = "Gelkis", gameVersions = { forever = true }, afterQuest = 93035 },
+                { id = 93044, name = "A Cleansing Cry", npc = "Uthek the Wise", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 93045, name = "Test Your Theory", npc = "Uthek the Wise", path = "Gelkis", gameVersions = { forever = true } },
             },
         },
         {
             chapter = "Khan Jehn",
             requiredLevel = 35,
             summary = "Neither clan is finished with the Valley of Bones. Ride with the Magram, and Orgrul has work for you at the valley's northern entrance. Ride with the Gelkis, and Nerlokh waits at the southern one. The feud is far from settled.",
-            recap = "Ride with the Gelkis, and the khan of the Magram is the problem. With so many Magram tied up in the valley their village was nearly empty, and Khan Jehn died in his own home at the hands of outsiders working for the Gelkis.\n\nRide with the Magram, and the khan's death is the news waiting for you when you come back from the front. Orgrul didn't rage about it. Orgrul just handed the necromancy staff back to the Magram, and in a tent by the village lake, Khan Jehn got up again.\n\nWhich ride was mine, I'm keeping to myself. Either way, the khan had a worse week than I did.",
+            summaryByPath = {
+                Magram = "The Magram hold a camp on the far side of the Valley of Bones, and they mean to march on the forest from there. Orgrul, at the valley's northern entrance, wants you in that camp, and wants the quilboar along the way dealt with first.",
+                Gelkis = "Not every Gelkis who went missing in the Valley of Bones left by choice. Nerlokh, the scout at the southern entrance, has spotted captives deeper in, and wants you to go back and bring them out.",
+            },
+            recapByPath = {
+                Magram = "The Magram had a camp on the far side of the valley, and there were quilboar in the way. Orgrul told me to look for the thorns and the pigs, and kill a bunch. I've had worse directions.\n\nAt the front, a centaur named Hagiak pointed me at the Gelkis exiles' hideaway and would have doubted my loyalty if I'd asked why. I went, and I carried their supplies back with me, since the Magram saw no reason not to make a profit.\n\nThen I got the news. With everybody off at the front, outsiders working for the Gelkis had walked into Magram Village and killed Khan Jehn. Orgrul wasn't angry. He just handed me back the staff, with rather more in it than last time.\n\nThere's a tent by the village lake. I went in with the staff, and the khan got up. He's had a worse week than I have.",
+                Gelkis = "Some of the Gelkis missing in the valley had never gone over to the necromancers. They were prisoners. I got them out, and on the way I used Uthek's staff on the skeletons that were stuck halfway up out of the dirt. I'd want somebody to do it for me.\n\nNerlokh had me look around deeper in, to see how many Magram were out there. A lot of them were. Nerlokh thought about that, and about who it left at home with their khan.\n\nThere wasn't time to ask Uthek, I was told. So I went to Magram Village, where Khan Jehn was nearly alone. A khan who's nearly alone is still a khan. I'd been warned about that, and the warning was fair.\n\nI brought the news to Uthek myself. It seemed only polite, since nobody had asked her first.",
+            },
             quests = {
                 -- Gelkis
-                { id = 93058, name = "Saving Our Own", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93045 },
-                { id = 93062, name = "Bone Burying", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93045 },
-                { id = 93122, name = "Checking Things Out", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true }, afterQuest = 93058 },
-                { id = 93128, name = "Khan Jehn", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", hideIf = 1369, gameVersions = { forever = true } },
-                { id = 93125, name = "Going Home", npc = "Rokren", location = "the Outcast Hideaway, Shen'dralas", optional = true, hideIf = 1369, gameVersions = { forever = true }, afterQuest = { 93058, 93062 } },
+                { id = 93058, name = "Saving Our Own", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", path = "Gelkis", gameVersions = { forever = true }, afterQuest = 93045 },
+                { id = 93062, name = "Bone Burying", location = "the southern entrance to the Valley of Bones, Shen'dralas", parallel = true, path = "Gelkis", gameVersions = { forever = true }, afterQuest = 93045 },
+                { id = 93122, name = "Checking Things Out", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", path = "Gelkis", gameVersions = { forever = true }, afterQuest = 93058 },
+                { id = 93128, name = "Khan Jehn", npc = "Nerlokh", location = "the southern entrance to the Valley of Bones, Shen'dralas", path = "Gelkis", gameVersions = { forever = true } },
+                { id = 93125, name = "Going Home", npc = "Rokren", location = "the Outcast Hideaway, Shen'dralas", optional = true, path = "Gelkis", gameVersions = { forever = true }, afterQuest = { 93058, 93062 } },
                 -- Magram
-                { id = 93066, name = "Bristleback Retreat", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = 1373, gameVersions = { forever = true }, afterQuest = { 92893, 92894 } },
-                { id = 93072, name = "Long-Term Solutions", npc = "Hagiak", location = "the Magram Front, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
-                { id = 93129, name = "Threat of Starvation", npc = "Hagiak", location = "the Magram Front, Shen'dralas", parallel = true, hideIf = 1373, gameVersions = { forever = true }, afterQuest = 93066 },
-                { id = 93188, name = "Return to Orgrul", npc = "Hagiak", location = "the Magram Front, Shen'dralas", hideIf = 1373, gameVersions = { forever = true }, afterQuest = 93072 },
-                { id = 93196, name = "Khan Jehn", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", hideIf = 1373, gameVersions = { forever = true } },
+                { id = 93066, name = "Bristleback Retreat", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true }, afterQuest = { 92893, 92894 } },
+                { id = 93072, name = "Long-Term Solutions", npc = "Hagiak", location = "the Magram Front, Shen'dralas", path = "Magram", gameVersions = { forever = true } },
+                { id = 93129, name = "Threat of Starvation", npc = "Hagiak", location = "the Magram Front, Shen'dralas", parallel = true, path = "Magram", gameVersions = { forever = true }, afterQuest = 93066 },
+                { id = 93188, name = "Return to Orgrul", npc = "Hagiak", location = "the Magram Front, Shen'dralas", path = "Magram", gameVersions = { forever = true }, afterQuest = 93072 },
+                { id = 93196, name = "Khan Jehn", npc = "Orgrul", location = "the northern entrance to the Valley of Bones, Shen'dralas", path = "Magram", gameVersions = { forever = true } },
             },
         },
         {

@@ -17,6 +17,11 @@ io.stdout:write("next: " .. tostring(nextQuest and nextQuest.name) .. "\n")
 for _, ch in ipairs(SM.GetAllChapters(data)) do
     if not only or only:find(ch.chapter, 1, true) then
         io.stdout:write("  " .. ch.chapter .. "\n")
+        if os.getenv("TEXTS") then
+            for _, field in ipairs({ "summary", "recap" }) do
+                io.stdout:write(("    %s: %s\n"):format(field, tostring(SM.GetChapterText(ch, field)):sub(1, 90)))
+            end
+        end
         for i, q in ipairs(ch.quests or {}) do
             if SM.IsQuestForPlayer(q) and not SM.ShouldHideQuest(q) then
                 local state = SM.IsQuestEntryInLog(q) and "IN LOG" or SM.IsQuestEntryComplete(q) and "DONE"

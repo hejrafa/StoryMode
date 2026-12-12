@@ -30,6 +30,12 @@ function recaps(file) {
   for (const match of text.matchAll(re)) {
     out.push(match[1]);
   }
+  // One journal entry for each path a story splits into.
+  for (const block of text.matchAll(/recapByPath = \{([^}]*)\}/g)) {
+    for (const match of block[1].matchAll(/\w+ = "((?:\\.|[^"\\])*)"/g)) {
+      out.push(match[1]);
+    }
+  }
   return out;
 }
 

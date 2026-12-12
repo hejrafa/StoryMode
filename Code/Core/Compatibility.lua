@@ -104,9 +104,14 @@ end
 
 -- A chapter's intro (summary) or journal entry (recap) for the player. Where
 -- the Alliance and the Horde live a chapter differently, it keeps one for
--- each (summaryAlliance, recapHorde...) beside the shared one.
+-- each (summaryAlliance, recapHorde...) beside the shared one. Where the story
+-- splits into paths (SM.GetTakenPath), it keeps one for each of those too
+-- (summaryByPath, recapByPath), which comes first once the player has taken one.
 function SM.GetChapterText(chapter, field)
     if type(chapter) ~= "table" then return nil end
+    local byPath = chapter[field .. "ByPath"]
+    local path = byPath and SM.GetTakenPath(chapter._story)
+    if path and byPath[path] then return SM.ApplyGenderTokens(byPath[path]) end
     local faction = UnitFactionGroup and UnitFactionGroup("player")
     local text = (faction == "Alliance" or faction == "Horde") and chapter[field .. faction] or nil
     return SM.ApplyGenderTokens(text or chapter[field])

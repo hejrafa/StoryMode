@@ -19,7 +19,8 @@
 --   locks           a story's cards as a character with these quests done and
 --                   in the log sees them, with the story's next quest: STORY,
 --                   DONE, INLOG, CHAPTERS (their names), TRACK=a quest ID for
---                   what Track Quest says
+--                   what Track Quest says, TEXTS=1 for each chapter's intro and
+--                   journal entry
 --   finishcheck     replays a turn-in: STORY, DONE, INLOG, TURNIN, LAG=1
 --   chapterinfo     a story's chapters for the character: STORY, ALL=1
 --   leveltext       the class stories' level ranges as the cards show them

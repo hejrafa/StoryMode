@@ -70,6 +70,11 @@ local function LocalizeChapter(chapter)
     LocalizeField(chapter, "recap")
     LocalizeField(chapter, "recapAlliance")
     LocalizeField(chapter, "recapHorde")
+    for _, texts in ipairs({ chapter.summaryByPath or false, chapter.recapByPath or false }) do
+        if texts then
+            for path in pairs(texts) do LocalizeField(texts, path) end
+        end
+    end
     LocalizeField(chapter, "note")
     LocalizeField(chapter, "achievementName")
 
