@@ -42,6 +42,7 @@ SM.ForeverStoryLevels = {
     ["The Binding"] = { 3, 60 },
     ["The Brazier of Invocation"] = { 57, 60 },
     ["The Cenarion Path"] = { 10, 52 },
+    ["The Champion of the Banshee Queen"] = { 56, 60 },
     ["The City of Dalaran"] = { 33, 35 },
     ["The Cozy Sleeping Bag"] = { 22, 32 },
     ["The Dawn Waker"] = { 15, 60 },

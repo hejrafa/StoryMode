@@ -261,20 +261,30 @@ SM.ScarletCrusadeData = {
             faction = "Horde",
             summary = "Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands and doesn't do small talk. He has errands for you first, all of them out in the wastes. Do them well and he'll have orders for you too.",
             recap = "Nathanos Blightcaller doesn't do small talk. I'd taken the Grand Crusader's orders off a dead Scarlet courier, and Nathanos had a better idea than reading them.\n\nHe handed me a rotten apple. One bite and I looked every inch a Scarlet Crusader, and off I went to Tyr's Hand to deliver those orders to the Crusader Lord in person. A whole town of zealots, and me strolling through it with the taste of bad fruit in my mouth. Nobody looked twice. The Crusader Lord took the orders and gave me plenty to carry back.\n\nWhat I brought Nathanos put the Scarlet Oracle, Demetria, on the road to Stratholme with an escort. She never got there.",
+            -- On WoW Forever his errands have a story of their own, The Champion of
+            -- the Banshee Queen, so this chapter starts with the order that comes
+            -- after them.
+            foreverText = {
+                summary = "You've run Nathanos Blightcaller's errands at Marris Stead, so now you're trusted, more or less. Varimathras in the Undercity wants his most capable agents for something delicate. Nathanos says those are all dead, so it'll have to be you.",
+            },
+            foreverPrerequisites = {
+                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller" },
+                { id = 6136, name = "The Corpulent One", npc = "Nathanos Blightcaller" },
+            },
             quests = {
                 -- Nathanos's errands: the first three open Duskwing and The Corpulent
                 -- One, and those two open The Call to Command and Ramstein.
-                { id = 6022, name = "To Kill With Purpose", npc = "Nathanos Blightcaller" },
-                { id = 6042, name = "Un-Life's Little Annoyances", npc = "Nathanos Blightcaller", parallel = true },
-                { id = 6133, name = "The Ranger Lord's Behest", npc = "Nathanos Blightcaller", parallel = true },
-                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller", afterQuest = { 6022, 6042, 6133 }, recapAfter = 0, recap = "Nathanos Blightcaller doesn't hand out favors. First I had to go to the Quel'Lithien lodge in the north of the Eastern Plaguelands for the Quel'Thalas Registry, and thin out the rangers, pathstriders and woodsmen camped there. Then Nathanos wanted Duskwing, a bat that hunts north of Marris Stead, or at least a patch of its fur. After that, apparently, we could talk." },
-                { id = 6136, name = "The Corpulent One", npc = "Nathanos Blightcaller", parallel = true, afterQuest = { 6022, 6042, 6133 } },
+                { id = 6022, name = "To Kill With Purpose", npc = "Nathanos Blightcaller", gameVersions = { classicEra = true, tbc = true, forever = false } },
+                { id = 6042, name = "Un-Life's Little Annoyances", npc = "Nathanos Blightcaller", parallel = true, gameVersions = { classicEra = true, tbc = true, forever = false } },
+                { id = 6133, name = "The Ranger Lord's Behest", npc = "Nathanos Blightcaller", parallel = true, gameVersions = { classicEra = true, tbc = true, forever = false } },
+                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller", afterQuest = { 6022, 6042, 6133 }, recapAfter = 0, recap = "Nathanos Blightcaller doesn't hand out favors. First I had to go to the Quel'Lithien lodge in the north of the Eastern Plaguelands for the Quel'Thalas Registry, and thin out the rangers, pathstriders and woodsmen camped there. Then Nathanos wanted Duskwing, a bat that hunts north of Marris Stead, or at least a patch of its fur. After that, apparently, we could talk.", gameVersions = { classicEra = true, tbc = true, forever = false } },
+                { id = 6136, name = "The Corpulent One", npc = "Nathanos Blightcaller", parallel = true, afterQuest = { 6022, 6042, 6133 }, gameVersions = { classicEra = true, tbc = true, forever = false } },
                 { id = 6144, name = "The Call to Command", npc = "Nathanos Blightcaller", afterQuest = { 6135, 6136 } },
                 { id = 6145, name = "The Crimson Courier", npc = "Varimathras" },
                 { id = 6146, name = "Nathanos' Ruse", npc = "Nathanos Blightcaller" },
                 { id = 6147, name = "Return to Nathanos", npc = "Crusader Lord Valdelmar" },
                 { id = 6148, name = "The Scarlet Oracle, Demetria", npc = "Nathanos Blightcaller" },
-                { id = 6163, name = "Ramstein", npc = "Nathanos Blightcaller", optional = true, afterQuest = { 6135, 6136 }, recap = "Nathanos Blightcaller has a grudge with a face on it: Ramstein the Gorger stood over him when he died defending his own farm, and he hunted it across the wastes until it hid in Stratholme. I brought him the head. He spat and said it was going on his wall." },
+                { id = 6163, name = "Ramstein", npc = "Nathanos Blightcaller", optional = true, afterQuest = { 6135, 6136 }, recap = "Nathanos Blightcaller has a grudge with a face on it: Ramstein the Gorger stood over him when he died defending his own farm, and he hunted it across the wastes until it hid in Stratholme. I brought him the head. He spat and said it was going on his wall.", gameVersions = { classicEra = true, tbc = true, forever = false } },
             },
         },
         {

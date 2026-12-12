@@ -103,6 +103,7 @@ Data\Forever\HighwayRobberyData.lua
 Data\Forever\DalaranData.lua
 Data\Forever\ExcavationSiteData.lua
 Data\Forever\DragonmawWarData.lua
+Data\Forever\BansheeChampionData.lua
 Data\Forever\HallOfThanesData.lua
 Data\Forever\DawnWakerData.lua
 Data\Forever\StrahnbradData.lua

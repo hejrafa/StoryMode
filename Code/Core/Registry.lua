@@ -66,6 +66,7 @@ local contentRegistry = {
     { key = "ForeverDrownedCityData", category = "Stories" },
     { key = "ForeverExcavationSiteData", category = "Stories" },
     { key = "ForeverDragonmawWarData", category = "Stories" },
+    { key = "ForeverBansheeChampionData", category = "Stories" },
     { key = "ForeverDawnWakerData", category = "Stories" },  -- a secret: hidden until the player finds a way in
 
     { key = "DefiasBrotherhoodData", category = "Epic Stories" },

@@ -623,8 +623,11 @@ end
 -- replace the usual ones before the story is translated. Either one there
 -- replaces all of the chapter's, faction versions included, so the usual
 -- Alliance or Horde text can't outrank it.
+-- A chapter whose opening quests belong to another story there names the
+-- quests that open it in foreverPrerequisites.
 local FOREVER_TEXT_FIELDS = { "summary", "recap" }
 local function ApplyForeverChapterText(chapter)
+    chapter.prerequisites = chapter.foreverPrerequisites or chapter.prerequisites
     local text = chapter.foreverText
     if type(text) ~= "table" then return end
     for _, field in ipairs(FOREVER_TEXT_FIELDS) do
