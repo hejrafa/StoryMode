@@ -154,6 +154,10 @@ SM.ForeverMountHyjalData = {
         -- but level 60.
         {
             chapter = "The Wild King",
+            -- WoW Forever's Legacy challenge for the raid, Conqueror of the Wilds
+            -- ("Defeat the following encounters in Hyjal Summit."). Forever has it
+            -- under two IDs; the one it lists is shown.
+            legacyChallenge = { 62034, 64019 },
             requiredLevel = 60,
             summary = "Jereman is free, and worried. The other Wild Gods at Hyjal's summit have gone silent, and Ve'han's notes name the master he served: the Wild King. Gather a raid and meet her inside Hyjal Summit, near Nordrassil at the top of the mountain.",
             recap = "Ve'han had only ever been a disciple. His notes named his master, the Wild King, who'd struck a bargain with the Ashen Reign's warlocks to trap the Wild Gods and drain them dry. The gods up at the summit had gone quiet, and Jereman meant to find out why.\n\nSo up we went, a whole raid of us with a Wild God for a guide, through a great many of the Blackthorne Pact and then down again, into the Rootspire below the mountain, where something very old was in pain. It made her feathers crawl. I don't have any feathers, and my skin crawled anyway.\n\nAt the end of it waited Valdrus Blackthorne, the Wild King himself. Jereman stayed behind to guard Nythus the Dreambound, and sent us on. Only blood could repay what Blackthorne had done, she said.\n\nWe saw to it. The gods of the summit are free of him, and somewhere down the mountain a hermit is probably pretending not to be pleased.",
@@ -175,6 +179,10 @@ SM.ForeverMountHyjalData = {
         -- client's quest cache; the raid was days old when this was written.
         {
             chapter = "The Barrow Deeps",
+            -- WoW Forever's Legacy challenge for the raid, Conqueror of the Deeps
+            -- ("Defeat the following encounters in the Barrow Deeps."). Forever has
+            -- it under two IDs; the one it lists is shown.
+            legacyChallenge = { 62035, 64020 },
             requiredLevel = 60,
             summary = "Under Mount Hyjal lie the Barrow Deeps, the prisons of the night elves, and something down there has locked out the very jailers who guard them. Thera Duskwhisper of the Watchers keeps vigil at the Winterspring entrance. Gather a raid and go where she can't.",
             recap = "Under Mount Hyjal lies a maze of night elf prisons called the Barrow Deeps, kept by the Watchers. Lately the Watchers couldn't get in. Something had turned their own wards against them.\n\nSo we went down without them. Five of the things we fought down there carried shards of the same corrupted gem. I fitted them together and showed Thera Duskwhisper, and she recoiled as if I'd handed her something rotten. It showed how far her sisters had fallen, she said. It might also be how she rooted them out.\n\nThat meant a key, made from the gem with arcanite, an eternal essence and a filigree that Nelanna Keeneye sells only to friends of the Watchers, which took me a while to become. Thera forged it. The sealed door at the back of the Deeps is open to us now, and I'm told that counts as good news.",
