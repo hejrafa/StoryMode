@@ -54,6 +54,11 @@ SM.ForeverDalaranData = {
         ["Archmage Celindra"] = { mapID = 1416, x = 0.1420, y = 0.6000, location = "the Violet Citadel, Dalaran, Alterac Mountains" },
         ["Shylamiir"] = { mapID = 1453, x = 0.1528, y = 0.4984, location = "the Park, Stormwind City" },
         ["High Sorcerer Andromath"] = { mapID = 1453, x = 0.3764, y = 0.8150, location = "the top of the Wizard's Sanctum, Mage Quarter, Stormwind City" },
+        -- Open Doors, from Wowhead's WoW Forever NPC pages.
+        ["Arille Azuregaze"] = { mapID = 1416, x = 0.1840, y = 0.6580, location = "Dalaran, Alterac Mountains" },
+        ["Orphan Matron Aria"] = { mapID = 1416, x = 0.2140, y = 0.7260, location = "Dalaran, Alterac Mountains" },
+        ["Lieutenant Connar"] = { mapID = 1419, x = 0.6600, y = 0.1940, location = "Nethergarde Keep, Blasted Lands" },
+        ["Sergeant Danneth"] = { mapID = 1419, x = 0.6500, y = 0.1560, location = "Nethergarde Keep, Blasted Lands" },
         -- Horde
         ["Magus Wordeen Voidglare"] = { mapID = 1424, x = 0.6150, y = 0.2080, location = "Tarren Mill, Hillsbrad Foothills" },
         ["Melisara"] = { mapID = 1424, x = 0.6250, y = 0.2050, location = "Tarren Mill, Hillsbrad Foothills" },
@@ -73,6 +78,11 @@ SM.ForeverDalaranData = {
         ["Image of Archmage Modera"] = 130165,
         ["Emissary Jacques"] = 130458,
         ["Rexxie Copperclutch"] = 147507,
+        ["Archmage Celindra"] = 130163,
+        ["Arille Azuregaze"] = 25882,
+        ["Orphan Matron Aria"] = 29201,
+        ["Lieutenant Connar"] = 144847,
+        ["Sergeant Danneth"] = 144845,
     },
 
     chapters = {
@@ -116,6 +126,28 @@ SM.ForeverDalaranData = {
             quests = {
                 { id = 92459, name = "Friend of the Kirin Tor", npc = "Image of Archmage Modera", faction = "Alliance", gameVersions = { forever = true }, afterQuest = 92458 },
                 { id = 97287, name = "Shrewd Negotiations", npc = "Magus Wordeen Voidglare", faction = "Horde", gameVersions = { forever = true }, afterQuest = 96984 },
+            },
+        },
+        {
+            -- The city's own quests once its gates open to the Alliance, levels
+            -- 52 to 60, all optional. The Orphan's chain: Orphan Matron Aria >
+            -- Lieutenant Connar at Nethergarde Keep; Escaping the Shadows, from
+            -- the Danneth in the Serpent's Coil, is the first of Wowhead's
+            -- series and needs nothing; then Connar > the Danneth at Nethergarde
+            -- > Aria. Celindra's More Unstable Magic (96602) stays out: it reads
+            -- as a repeatable turn-in, and the game never flags those done.
+            chapter = "Open Doors",
+            faction = "Alliance",
+            requiredLevel = 44,
+            summary = "With the wards down, Dalaran opens its gates to the Alliance. Archmage Celindra needs strong adventurers, Arille Azuregaze misses the wine of home, and Orphan Matron Aria may have found family for one of her orphans.",
+            recap = "With the wards down, I could walk into Dalaran through the front gate like anyone else. The city turned out to be full of people who needed something done beyond its walls.",
+            quests = {
+                { id = 96603, name = "Unstable Magic", npc = "Archmage Celindra", faction = "Alliance", optional = true, parallel = true, gameVersions = { forever = true }, recap = "Archmage Rhonin was abroad, looking into a disturbance in the flow of magic across Azeroth, the same one that had brought down Dalaran's barrier. Archmage Celindra was gathering field data for him and handed me an Arcane Censer. Under its spell I could pull motes of unstable magic out of the strongest spellcasters and other powerful things I met. I brought back ten, and Celindra said there was room for more, should I find any." },
+                { id = 96609, name = "A Taste of Home", npc = "Arille Azuregaze", faction = "Alliance", optional = true, parallel = true, gameVersions = { forever = true }, recap = "Arille Azuregaze had no wish to go home to Silvermoon and watch his people ruin themselves, but he did miss Silvermoon Shimmerwine, which comes only from the vineyards of Eversong. A patron had once brought him a bottle \"liberated\" from the blood elves in northern Azshara. I went and liberated ten more, and Arille hoped I hadn't had to kill too many of his misguided kin to get them." },
+                { id = 96797, name = "The Orphan", npc = "Orphan Matron Aria", faction = "Alliance", optional = true, gameVersions = { forever = true }, recap = "Orphan Matron Aria had word that one of her charges, a boy named Randal, had family after all: an uncle, Sergeant Danneth, a soldier at Nethergarde Keep. She sent me to the Blasted Lands to convince him to come for the boy. At Nethergarde, Lieutenant Connar told me that Danneth's squad had been ambushed days ago and that nobody expected to see him again." },
+                { id = 96811, name = "Escaping the Shadows", npc = "Sergeant Danneth", location = "the Serpent's Coil, Blasted Lands", mapID = 1419, x = 0.6000, y = 0.2540, faction = "Alliance", optional = true, gameVersions = { forever = true }, recap = "I found Danneth alive in the caves of the Serpent's Coil, hurt but still on his feet. Once he was ready, I got him out and back to Nethergarde, where Connar, who had all but given him up, called him a tough one." },
+                { id = 96799, name = "A Heavy Responsibility", npc = "Lieutenant Connar", faction = "Alliance", optional = true, afterQuest = 96811, gameVersions = { forever = true }, recap = "Only then did I get to explain why I'd come. Connar didn't think Danneth was exactly the parenting type, but gave his blessing for the leave all the same. Danneth had never known that his brother Denric had a child." },
+                { id = 96812, name = "Thicker Than Water", npc = "Sergeant Danneth", faction = "Alliance", optional = true, afterQuest = 96799, gameVersions = { forever = true }, recap = "Danneth needed a moment, and then he said yes. The boy was family, and Danneth was all he had. As soon as he had recovered, he would take leave and come to Dalaran. Back at the orphanage, Aria said there was nothing quite like real family and thanked me for bringing one back together." },
             },
         },
     },
