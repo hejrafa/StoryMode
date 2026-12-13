@@ -114,6 +114,7 @@ local contentRegistry = {
     { key = "ForeverStrahnbradData", category = "Short Stories" },
     { key = "ForeverMechanicalRomanceData", category = "Short Stories" },
     { key = "ForeverFallenSkyborneData", category = "Short Stories" },
+    { key = "ForeverShapersTerraceData", category = "Short Stories" },
 
     { key = "SylvanasData", category = "Character Stories" },
     { key = "JainaData", category = "Character Stories" },

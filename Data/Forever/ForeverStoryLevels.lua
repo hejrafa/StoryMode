@@ -69,6 +69,7 @@ SM.ForeverStoryLevels = {
     ["The Scythe of Elune"] = { 30, 30 },
     ["The Secret Prison"] = { 53, 53 },
     ["The Shady Rest Inn"] = { 23, 40 },
+    ["The Shaper's Terrace"] = { 60, 60 },
     ["The Shards of Myzrael"] = { 35, 50 },
     ["The Tome of Valor"] = { 12, 60 },
     ["The Tower of Althalaxx"] = { 18, 31 },

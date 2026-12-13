@@ -110,6 +110,7 @@ Data\Forever\DawnWakerData.lua
 Data\Forever\StrahnbradData.lua
 Data\Forever\MechanicalRomanceData.lua
 Data\Forever\FallenSkyborneData.lua
+Data\Forever\ShapersTerraceData.lua
 Code\Core\Compatibility.lua
 Code\Core\VoicePacks.lua
 Code\Core\SavedVariables.lua
