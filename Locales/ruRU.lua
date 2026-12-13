@@ -43,6 +43,7 @@ L["Tooltip Story Locked"] = "История недоступна"
 
 L["Campaign Complete"] = "|A:common-icon-checkmark:0:0|a Кампания завершена"
 L["Progress Summary Format"] = "Главы: %d/%d  ·  Задания: %d/%d"
+L["Overall Progress Format"] = "Истории: %d/%d  ·  Задания: %d/%d"
 L["Journal Header"] = "Как я это помню"
 L["Journal Header Complete"] = "Как я это помню"
 L["Journal Subline"] = "В основном правда"

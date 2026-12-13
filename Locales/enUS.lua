@@ -41,6 +41,7 @@ L["Tooltip Story Locked"] = "Story is locked"
 
 L["Campaign Complete"] = "|A:common-icon-checkmark:0:0|a Campaign Complete"
 L["Progress Summary Format"] = "%d/%d chapters  \194\183  %d/%d quests"
+L["Overall Progress Format"] = "%d/%d stories  \194\183  %d/%d quests"
 L["Journal Header"] = "As I Remember It"
 L["Journal Header Complete"] = "As I Remember It"
 L["Journal Subline"] = "Mostly true"

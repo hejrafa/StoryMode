@@ -89,6 +89,7 @@ function SM.InvalidateProgressCache()
     progressCache.campaignProgress = NewWeakKeyCache()
     progressCache.nextQuest = NewWeakKeyCache()
     progressCache.takenPath = NewWeakKeyCache()
+    progressCache.overall = nil
     if SM.InvalidateStoryStateCache then SM.InvalidateStoryStateCache() end
 end
 
@@ -622,6 +623,36 @@ function SM.GetCampaignProgress(data)
 
     progressCache.campaignProgress[data] = { done = done, total = total }
     return done, total
+end
+
+-- Every story this character has, finished and in all, and their quests done
+-- and in all, for the start page's bar. A quest two stories share counts
+-- once. Stories count as the story list's Complete filter does.
+function SM.GetOverallProgress()
+    local cached = progressCache.overall
+    if cached then return cached[1], cached[2], cached[3], cached[4] end
+    local storiesDone, storiesTotal, questsDone, questsTotal = 0, 0, 0, 0
+    local seen = {}
+    for _, data in ipairs(SM.GetAllQuestlines and SM.GetAllQuestlines() or {}) do
+        storiesTotal = storiesTotal + 1
+        local state = SM.GetStoryState(data)
+        if state and state.isFinished then storiesDone = storiesDone + 1 end
+        for _, ch in ipairs(SM.GetAllChapters(data)) do
+            for _, q in ipairs(ch.quests or {}) do
+                local key = q.id or q
+                if not seen[key] and SM.IsQuestForPlayer(q) and not SM.ShouldHideQuest(q) then
+                    seen[key] = true
+                    questsTotal = questsTotal + 1
+                    if SM.IsQuestEntryComplete(q) then questsDone = questsDone + 1 end
+                end
+            end
+        end
+    end
+    -- Not before the stories are registered, or the bar would stay hidden.
+    if storiesTotal > 0 then
+        progressCache.overall = { storiesDone, storiesTotal, questsDone, questsTotal }
+    end
+    return storiesDone, storiesTotal, questsDone, questsTotal
 end
 
 function SM.GetFirstUnmetChapterPrerequisite(ch)

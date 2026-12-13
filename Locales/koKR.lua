@@ -43,6 +43,7 @@ L["Tooltip Story Locked"] = "이야기가 잠겨 있습니다"
 
 L["Campaign Complete"] = "|A:common-icon-checkmark:0:0|a 캠페인 완료"
 L["Progress Summary Format"] = "장 %d/%d  ·  퀘스트 %d/%d"
+L["Overall Progress Format"] = "이야기 %d/%d  ·  퀘스트 %d/%d"
 L["Journal Header"] = "내가 기억하는 대로"
 L["Journal Header Complete"] = "내가 기억하는 대로"
 L["Journal Subline"] = "대부분 사실"

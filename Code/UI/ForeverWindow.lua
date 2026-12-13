@@ -617,7 +617,8 @@ end
 -- ── Story progress ──────────────────────────────────────────────────────────
 -- The header shows the selected story's progress in the Legacy challenge
 -- page's bar: it fills with finished quests, and its text counts chapters
--- and quests.
+-- and quests. On the start page it shows every story's: stories finished
+-- and quests done.
 
 local progress
 
@@ -653,7 +654,14 @@ end
 local function ShowProgress(data)
     if not progress then return end
     if not data then
-        progress.frame:Hide()
+        local storiesDone, storiesTotal, questsDone, questsTotal = SM.GetOverallProgress()
+        if storiesTotal == 0 then
+            progress.frame:Hide()
+            return
+        end
+        progress.bar:SetValue(questsTotal > 0 and questsDone / questsTotal or 0)
+        progress.text:SetText(string.format(L["Overall Progress Format"], storiesDone, storiesTotal, questsDone, questsTotal))
+        progress.frame:Show()
         return
     end
     local chapters = SM.GetAllChapters(data)
@@ -668,7 +676,8 @@ local function ShowProgress(data)
     progress.frame:Show()
 end
 
--- Shows the tabs and progress for a story, or hides them on the start page.
+-- Shows the tabs and progress for a story. The start page hides the tabs
+-- and shows every story's progress.
 function window.ShowStory(data, showScarletTab)
     for key, tab in pairs(detailTabs) do
         tab:SetShown(data ~= nil and (key ~= "scarlet" or showScarletTab == true))

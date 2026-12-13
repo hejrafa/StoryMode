@@ -43,6 +43,7 @@ L["Tooltip Story Locked"] = "故事尚未解鎖"
 
 L["Campaign Complete"] = "|A:common-icon-checkmark:0:0|a 戰役完成"
 L["Progress Summary Format"] = "章節 %d/%d  ·  任務 %d/%d"
+L["Overall Progress Format"] = "故事 %d/%d  ·  任務 %d/%d"
 L["Journal Header"] = "據我回憶"
 L["Journal Header Complete"] = "據我回憶"
 L["Journal Subline"] = "大致屬實"
