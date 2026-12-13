@@ -80,6 +80,7 @@ Data\Storylines\RunasTheShamedData.lua
 Data\Storylines\VeritistraszData.lua
 Data\Storylines\MourningRiseData.lua
 Data\Storylines\LinkenData.lua
+Data\Storylines\TimbermawData.lua
 Data\Storylines\CortellosRiddleData.lua
 Data\Storylines\MissingCourierData.lua
 Data\Storylines\KingsTributeData.lua

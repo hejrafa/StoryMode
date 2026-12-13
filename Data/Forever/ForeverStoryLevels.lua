@@ -20,6 +20,7 @@ SM.ForeverStoryLevels = {
     ["Blackfathom Villainy"] = { 22, 30 },
     ["Call of the Elements"] = { 4, 60 },
     ["Cortello's Riddle"] = { 43, 51 },
+    ["Friend of the Timbermaw"] = { 48, 60 },
     ["Hidden Enemies"] = { 12, 16 },
     ["Highway Robbery"] = { 40, 40 },
     ["Honor Among Thieves"] = { 10, 52 },

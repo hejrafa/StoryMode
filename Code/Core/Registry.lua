@@ -61,6 +61,7 @@ local contentRegistry = {
     { key = "HiddenEnemiesData", category = "Stories" },
     { key = "GnomereganData", category = "Stories" },
     { key = "RazorfenData", category = "Stories" },
+    { key = "TimbermawData", category = "Stories" },
     -- WoW Forever's own questlines (Data/Forever).
     { key = "ForeverAlcazPrisonData", category = "Stories" },
     { key = "ForeverDrownedCityData", category = "Stories" },

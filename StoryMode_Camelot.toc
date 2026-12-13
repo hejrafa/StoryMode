@@ -45,6 +45,7 @@ Data\Storylines\UldamanData.lua
 Data\Storylines\ShiftingSandsData.lua
 Data\Storylines\PrincessMoiraData.lua
 Data\Storylines\LinkenData.lua
+Data\Storylines\TimbermawData.lua
 Data\Storylines\CortellosRiddleData.lua
 Data\Storylines\MissingCourierData.lua
 Data\Storylines\HoggerData.lua
