@@ -680,8 +680,10 @@ local function FillQuestCard(card, data, ch, i, q, nextQuestID)
             end
         end
     end
-    -- Optional quests aren't locked, except one that needs a particular quest first.
-    local lockReason = (not qDoneDisplay and not qInLog and not qPassed and (not qOptional or q.afterQuest))
+    -- Optional quests aren't locked, except one that needs a particular quest
+    -- or a reputation level first.
+    local lockReason = (not qDoneDisplay and not qInLog and not qPassed
+        and (not qOptional or q.afterQuest or q.requiredRep))
         and SM.GetQuestLockReason(data, ch, i) or nil
 
     card.title:SetText(q.displayName or q.name)

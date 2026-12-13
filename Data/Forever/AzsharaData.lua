@@ -134,7 +134,7 @@ SM.ForeverAzsharaData = {
             recap = "The Blackmaw are furbolgs without a home. The Legashi satyr drove them out of their den, and they've been living in makeshift camps ever since, getting sicker.\n\nTheir gatekeeper had sent scouts to spy on the satyr stronghold and hadn't heard back. I found one of them, Korsa, alone outside the walls. One scout dead, one taken, and Korsa too ashamed to go home and say so.\n\nSo we fixed it. We cut down Master Feardred, who served the satyr lord, thinned out the stronghold, and broke Graal out of a satyr cage.\n\nThe scouts walked back into Ursolan with their heads up. That was the whole point.",
             quests = {
                 { id = 86746, name = "The Legashi Threat", npc = "Ekkal", gameVersions = { forever = true } },
-                { id = 86752, name = "Report to Rageroar", npc = "Ekkal", gameVersions = { forever = true } },
+                { id = 86752, name = "Report to Rageroar", npc = "Ekkal", requiredRep = { faction = 576, standing = 4 }, gameVersions = { forever = true } },
                 { id = 86791, name = "Missing Blackmaw Scouts", npc = "Gatekeeper Rageroar", gameVersions = { forever = true } },
                 { id = 86777, name = "Master Feardred", npc = "Korsa", gameVersions = { forever = true } },
                 { id = 86792, name = "Thinning Their Forces", npc = "Korsa", gameVersions = { forever = true } },

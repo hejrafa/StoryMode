@@ -713,7 +713,23 @@ function SM.GetQuestLockReason(data, ch, questIndex)
         end
     end
 
-    return nil
+    return SM.GetUnmetReputationText(currentQuest)
+end
+
+-- A quest the game only offers at a reputation level says so in its data
+-- (requiredRep = { faction = ID, standing = 1 to 8, Hated to Exalted }), and
+-- its card says so while the player is below it, in the game's own words:
+-- "Requires Timbermaw Hold - Neutral". Ekkal won't offer Report to Rageroar
+-- before that, and nothing in the game tells the player why.
+function SM.GetUnmetReputationText(quest)
+    local req = quest and quest.requiredRep
+    if not (req and req.faction and req.standing) then return nil end
+    local info = SM.GetFactionDataByID and SM.GetFactionDataByID(req.faction)
+    local reaction = info and info.reaction
+    if not (info and info.name and reaction and reaction >= 1) or reaction >= req.standing then return nil end
+    local key = "FACTION_STANDING_LABEL" .. req.standing
+    local label = (UnitSex and UnitSex("player") == 3 and _G[key .. "_FEMALE"]) or _G[key] or tostring(req.standing)
+    return string.format(ITEM_REQ_REPUTATION or "Requires %s - %s", info.name, label)
 end
 
 function SM.GetQuestlineGateReason(data, ch)

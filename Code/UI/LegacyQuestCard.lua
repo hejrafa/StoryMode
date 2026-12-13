@@ -491,12 +491,18 @@ function SM.CreateLegacyQuestCard(parent)
         -- data writes its objective.
         local objectiveText = not (undiscovered or offerOnly) and SM.GetQuestCardObjectiveText(quest) or nil
         local giverText = undiscovered and L["Quest Undiscovered Text"] or GetQuestGiverText(data, quest)
+        -- A quest that needs a reputation the player doesn't have yet says so
+        -- under its objective, so the closed card shows it too.
+        local repText = not (done or undiscovered or state == "active" or state == "passed")
+            and SM.GetUnmetReputationText(quest) or nil
+        local cardText = objectiveText or giverText
+        if repText then cardText = cardText .. "\n|cffffd200" .. repText .. "|r" end
         -- A card opens when its closed face can't show everything: several
         -- objectives, or text cut short at the closed card's lines (measured
         -- at the open card's narrower width), which the open card shows whole.
         self.npcLabel:SetWidth(CARD.descriptionRight - CARD.descriptionXOpenable)
         self.npcLabel:SetMaxLines(CARD.collapsedLines)
-        self.npcLabel:SetText(objectiveText or giverText)
+        self.npcLabel:SetText(cardText)
         local cutShort = self.npcLabel.IsTruncated and self.npcLabel:IsTruncated() or false
         local expandable = #objectives > 1 or cutShort
         local expanded = expandable and quest ~= nil and quest == expandedQuest
@@ -560,7 +566,7 @@ function SM.CreateLegacyQuestCard(parent)
         self.npcLabel:SetPoint("TOPLEFT", self, "TOPLEFT", descriptionX, -CARD.descriptionTop)
         self.npcLabel:SetWidth(CARD.descriptionRight - descriptionX)
         self.npcLabel:SetMaxLines(expanded and 0 or CARD.collapsedLines)
-        self.npcLabel:SetText(objectiveText or giverText)
+        self.npcLabel:SetText(cardText)
 
         -- Done: the day it was turned in and a check, as Legacy dates a
         -- finished challenge (just the check if the day isn't known).
@@ -607,7 +613,9 @@ function SM.CreateLegacyQuestCard(parent)
         if objectivesHeight > 0 then y = y + CARD.objectivesGap + objectivesHeight end
 
         local requirement = self.tooltipRequirement
-        local footerText = requirement or (objectiveText and giverText ~= "" and giverText) or nil
+        -- A reputation the card already shows isn't said twice.
+        local footerText = (requirement ~= repText and requirement)
+            or (objectiveText and giverText ~= "" and giverText) or nil
         local canTrack = expanded and not done and not requirement
         self.footer:SetShown(expanded and footerText ~= nil)
         self.trackButton:SetShown(canTrack)
