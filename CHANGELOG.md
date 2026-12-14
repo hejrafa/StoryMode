@@ -1,5 +1,49 @@
 # Changelog
 
+## 2.3.0
+
+### New stories
+- **Friend of the Timbermaw**, for Felwood and Winterspring on Classic Era, Burning Crusade Classic and WoW Forever: the Timbermaw quests from Grazle, Nafien and Salfa, and Donova Snowden's firewater chain up to Words of the High Chief. An optional last chapter, The Root of All Evil and The Brokering of Peace, needs Exalted with Timbermaw Hold
+- WoW Forever: **The Shaper's Terrace**, in the titan ruins above Marshal's Refuge. Curator Thorius sends the Alliance to take back the Explorers' League's dig site, and the Horde brings back the ruins' crystals and slime. Pix Xizzix's relic hunt is optional for both
+- WoW Forever: **The Banshee's Champion**, two sides of Nathanos Blightcaller. The Horde starts with Lady Sylvanas and earns his trust, and the Alliance follows SI:7's trail to Marris Stead. His errands move here from The Scarlet Crusade, where Tyr's Hand now opens once they're done
+- WoW Forever: **Mechanical Romance**, the mech on Land's End Beach, Sebastian Jurgens' oil rig and the book he lent to Nami in Everlook, open to every class
+- WoW Forever: **The Fallen Skyborne**, a short story about two Skyborne found dead on the Thondroril River, and the cold welcome their trail gets from the High Order in Stormwind or the Windshapers in Orgrimmar
+- WoW Forever: **The Dragonmaw War** (Alliance), Captain Stoutfist's fight against the Dragonmaw in the Wetlands, from Nek'rosh to Forever's new quests at Dragonmaw Retreat and the Dragonmaw Gates
+- WoW Forever: **The Whispering Wood**, the first known steps of Taldramir, the healers' legendary: Whispers of Power for priests, shamans and druids, and letters of recommendation for alchemists and tailors of any class
+
+### Stories
+- A quest that needs a reputation level says so on its card, such as "Requires Timbermaw Hold - Neutral" for Report to Rageroar, and offers Track Quest only once you have it
+- A chapter or story made only of profession quests shows only if you have the profession, as its quests already did
+- In The Drakefire Amulet, Mistress of Deception's card shows Rexxar's Testament instead of the chapter's masked face
+
+### WoW Forever
+- **The Dying God** follows Forever's new raids: a chapter for the Barrow Deeps, from the Corrupted Gemstone to the key for the raid's sealed back, and a last chapter, The Wild King, with Jereman inside Hyjal Summit. They show Conqueror of the Deeps and Conqueror of the Wilds
+- **The Dawn Waker** has its end: a last chapter, Flames Born of Air, takes the bound hilt back to Altairus to claim Eluvi'tor
+- **The City of Dalaran** has a fourth chapter for the Alliance, Open Doors, from level 44 and all optional: Archmage Celindra's Unstable Magic, Arille Azuregaze's A Taste of Home, and Orphan Matron Aria's chain to Nethergarde Keep
+- **The Valley of Bones** adds a fifth chapter, The Unfinished Sword, for Vindael, the ghost blacksmith. Its shared chapters now tell only your clan's side, Magram or Gelkis
+- **The Hakkari Trail** shows The Hand of Rastakhan after Confront Yeh'kinya, without waiting for Zul'Gurub
+- **Lost in the Thicket** adds Carnage to the Greenwarden's chapter as an optional quest
+- The start page's bar shows your progress across every story: stories finished and quests done
+- The story search takes the shorthand players use for dungeons and raids, such as brd, zf, scholo, ubrs, dme or strat ud
+- Story cards' level ranges start at the stories' own quest levels instead of about five below, and stop at 60
+- The Dying God and The Whispering Wood show Hyjal Summit's loading screen, and the raid's quest cards say "Hyjal Summit" instead of "Raid". Linken's Adventure shows the Shaper's Terrace's loading screen, and The Tower of Althalaxx the Barrow Deeps'
+- Twilight in the Riverglades takes the overlord's head to Stormwind straight after the Twilight's Shroud, and Krol'dok ends the story
+- Thirteen chapter intros that ran long are shorter, among them The Secret Prison's and Azshara Reclaimed's
+- The wax seal on the start page opens the credits. The release notes are on CurseForge and Wago
+
+### Fixes
+- Quest givers in Benediction, The Drakefire Amulet, The Defias Brotherhood and The Shady Rest Inn show their portraits on Classic Era, Burning Crusade Classic and WoW Forever
+- The Valley of Bones no longer empties its first two chapters for players who did a quest for each clan
+
+### Localization
+- All new text is in every client language
+- Fourteen chapter titles that still showed in English are translated
+- The Dying God's recaps call Jereman "she", as the game does, in French, German, Italian, Latin American Spanish and Russian
+
+### Maintenance
+- Bumped addon metadata to `2.3.0`
+- The chapter layout, the story search and the reading's volume handling are split into smaller files
+
 ## 2.2.2
 
 ### Stories
