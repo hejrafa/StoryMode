@@ -149,6 +149,14 @@ function SM.IsQuestEntryComplete(q)
     -- A breadcrumb (breadcrumbFor = the quest it leads to) can't be taken once
     -- that quest is accepted or done, so it counts as done with it.
     if q.breadcrumbFor and (SM.IsQuestComplete(q.breadcrumbFor) or SM.IsQuestInLog(q.breadcrumbFor)) then return true end
+    -- The game never flags a quest you can repeat (repeatable) as done, so
+    -- Story Mode goes by its own record of the turn-in, or by the quest that
+    -- can't be done without it (neededFor): Donova only takes the Videre
+    -- Elixir Gregan's quest rewards. Taking it again puts it back in the log.
+    if q.repeatable and not SM.IsQuestEntryInLog(q)
+        and (SM.GetQuestTurnInDate(q) or (q.neededFor and SM.IsQuestComplete(q.neededFor))) then
+        return true
+    end
     return false
 end
 

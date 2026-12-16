@@ -94,7 +94,8 @@ end
 
 -- When this character turned in a story quest, for the date WoW Forever's
 -- Legacy cards show. The game keeps no such date, so only quests turned in
--- while Story Mode is installed have one.
+-- while Story Mode is installed have one. It also tells that a repeatable
+-- quest was done, on every client (Progress.lua IsQuestEntryComplete).
 function SM.RecordQuestTurnInDate(questID)
     local dates = questID and GetCharacterChapterFlags("questTurnInDates", true)
     if dates then dates[questID] = time() end
