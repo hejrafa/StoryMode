@@ -116,8 +116,10 @@ SM.ForeverAzsharaData = {
             requiredLevel = 44,
             summary = "Belgrom Rockmaul in Orgrimmar sent a dozen warriors to Azshara to guard Magus Rimtori, a blood elf mage who had promised him the riches of the highborne. That bargain has gone badly. Take Belgrom's sealed letter to Ag'tor Bloodfist at Valormok.",
             recap = "Belgrom Rockmaul had sent a dozen warriors to Azshara to guard a blood elf mage who'd promised him the riches of the highborne. When I got there the warriors were dead. The mage, Magus Rimtori, had killed them all.\n\nI found the camp: three sealed crystals feeding a summoning spell, and the seals in the pockets of Rimtori's officers. I took the seals and broke them, the crystals erupted, and while Rimtori was still reeling I finished it. The head went to Belgrom.\n\nThe mage's tome ended up with a warlock in Orgrimmar, who found a demon in its diagrams and wanted its heart. So I called the thing up at the Altar of Storms and brought the heart back. The warlock never said what it was for. I didn't ask.",
+            -- Belgrom's quest is a breadcrumb: Ag'tor also gives the next one to
+            -- anyone who comes straight to Valormok.
             quests = {
-                { id = 3504, name = "Betrayed", npc = "Belgrom Rockmaul", faction = "Horde", gameVersions = { forever = true } },
+                { id = 3504, name = "Betrayed", npc = "Belgrom Rockmaul", faction = "Horde", breadcrumbFor = 3505, gameVersions = { forever = true } },
                 { id = 3505, name = "Betrayed", npc = "Ag'tor Bloodfist", faction = "Horde", location = "Valormok, Azshara", gameVersions = { forever = true } },
                 { id = 91497, name = "Seals of the Sin'dorei", faction = "Horde", location = "Magus Rimtori's camp, Azshara", gameVersions = { forever = true } },
                 { id = 91500, name = "An Explosive Gambit", faction = "Horde", location = "Magus Rimtori's camp, Azshara", gameVersions = { forever = true } },
