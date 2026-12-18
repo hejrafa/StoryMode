@@ -35,7 +35,6 @@ SM.ForeverStoryLevels = {
     ["Poor Old Blanchy"] = { 9, 14 },
     ["Raene's Cleansing"] = { 19, 30 },
     ["Secrets of Uldaman"] = { 35, 50 },
-    ["Strahnbrad Mystery"] = { 30, 40 },
     ["Tabetha's Lessons"] = { 10, 60 },
     ["The Agamand Family"] = { 6, 13 },
     ["The Banshee's Champion"] = { 56, 60 },

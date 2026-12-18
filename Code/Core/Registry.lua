@@ -111,7 +111,6 @@ local contentRegistry = {
     { key = "ForeverHighwayRobberyData", category = "Short Stories" },
     { key = "ForeverDalaranData", category = "Short Stories" },
     { key = "ForeverHallOfThanesData", category = "Short Stories" },
-    { key = "ForeverStrahnbradData", category = "Short Stories" },
     { key = "ForeverMechanicalRomanceData", category = "Short Stories" },
     { key = "ForeverFallenSkyborneData", category = "Short Stories" },
     { key = "ForeverShapersTerraceData", category = "Short Stories" },

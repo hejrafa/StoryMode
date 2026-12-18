@@ -107,7 +107,6 @@ Data\Forever\DragonmawWarData.lua
 Data\Forever\BansheeChampionData.lua
 Data\Forever\HallOfThanesData.lua
 Data\Forever\DawnWakerData.lua
-Data\Forever\StrahnbradData.lua
 Data\Forever\MechanicalRomanceData.lua
 Data\Forever\FallenSkyborneData.lua
 Data\Forever\ShapersTerraceData.lua
