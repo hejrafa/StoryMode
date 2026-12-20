@@ -831,7 +831,14 @@ end
 -- and the card lands within the scroll child's interactive region.
 -- NOTE: no SetHeight pre-sizing here — quest cards anchor their LEFT edge to
 -- detailChild CENTER, so changing detailChild's height shifts their Y position.
+-- The one exception is a page with no height at all: the first open after a
+-- reload straight onto this tab (a quest link in chat). Nothing on such a page
+-- has a position to measure, so it stayed blank. It gets its least height
+-- first, and the measure below fits it.
 local function FitScrollHeight(lastCard)
+    if (detailChild:GetHeight() or 0) < 1 then
+        detailChild:SetHeight(400)
+    end
     local scrollAnchor = lastCard
                       or (dChapterAchievementCard:IsShown() and dChapterAchievementCard)
                       or (dMarkViewedBtn:IsShown() and dMarkViewedBtn)
