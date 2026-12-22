@@ -105,6 +105,7 @@ local contentRegistry = {
     { key = "MyzraelData", category = "Short Stories" },
     { key = "BlackfathomData", category = "Short Stories" },
     { key = "ThunderfuryData", category = "Short Stories" },
+    { key = "CaptainSanderData", category = "Short Stories" },  -- a secret: hidden until the player finds the map
     -- WoW Forever's own questlines (Data/Forever).
     { key = "ForeverCozySleepingBagData", category = "Short Stories" },  -- a secret: hidden until the player finds a way in
     { key = "ForeverHighwayRobberyData", category = "Short Stories" },

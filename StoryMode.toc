@@ -42,6 +42,7 @@ Data\Storylines\NazmirData.lua
 Data\Storylines\JadeForestData.lua
 Data\Storylines\BlueDragonflightData.lua
 Data\Storylines\DefiasBrotherhoodData.lua
+Data\Storylines\CaptainSanderData.lua
 Data\Storylines\ArugalData.lua
 Data\Storylines\ANewPlagueData.lua
 Data\Storylines\AlthalaxxData.lua

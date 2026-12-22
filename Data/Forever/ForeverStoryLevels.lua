@@ -19,6 +19,7 @@ SM.ForeverStoryLevels = {
     ["Benediction"] = { 5, 52 },
     ["Blackfathom Villainy"] = { 22, 30 },
     ["Call of the Elements"] = { 4, 60 },
+    ["Captain Sander's Hidden Treasure"] = { 16, 16 },
     ["Cortello's Riddle"] = { 43, 51 },
     ["Friend of the Timbermaw"] = { 48, 60 },
     ["Hidden Enemies"] = { 12, 16 },

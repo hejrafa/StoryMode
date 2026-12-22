@@ -150,5 +150,24 @@ SM.ForeverDalaranData = {
                 { id = 96812, name = "Thicker Than Water", npc = "Sergeant Danneth", faction = "Alliance", optional = true, afterQuest = 96799, gameVersions = { forever = true }, recap = "Danneth needed a moment, and then he said yes. The boy was family, and Danneth was all he had. As soon as he had recovered, he would take leave and come to Dalaran. Back at the orphanage, Aria said there was nothing quite like real family and thanked me for bringing one back together." },
             },
         },
+        {
+            -- A secret chapter, from WoW Handbook's guide to Lyn the Ignored
+            -- (wowhandbook.com/news/dalaran-secret-boss-lyn-the-ignored, updated
+            -- 2026-10-12) and Wowhead's WoW Forever items: the Black Tome
+            -- (276561) lies on Archmage Arugal's alchemy table in Shadowfang Keep;
+            -- used at the Ambermill Leyline Focus it becomes the Tome of Dalaran
+            -- (275989), which isn't used up and calls Lyn the Ignored on the
+            -- purple rune in the Dalaran sewers. Nothing tracks the kill (Forever
+            -- only counts it as a statistic, 63589), so the tome ends the chapter.
+            chapter = "Lyn the Ignored",
+            gameVersions = { forever = true },
+            revealedByItems = { 276561, 275989 },
+            summary = "Archmage Arugal was a mage of Dalaran before he took Shadowfang Keep, and a black tome still lies on the table at the top of his tower. Charge it at the leyline focus in Ambermill, and it opens something in the Dalaran sewers that every party walks right past.",
+            recap = "Archmage Arugal was a mage of Dalaran long before he took Shadowfang Keep, and he left a book behind on the alchemy table at the top of his tower. It was black, cold to the touch, and it seemed to want the leyline focus in Ambermill.\n\nIn Ambermill's town hall I held it up to the blue crystal, and it came away as the Tome of Dalaran.\n\nIn the sewers under Dalaran, past Atrexis, everyone turns right. I went straight, into a little room with planks over the water and a purple rune on the floor. When I opened the tome over the rune, Lyn the Ignored stepped out with a few bitter words about being forgotten, and a curse of thorns for anyone who struck back. The tome was still in my bag when it was over. Lyn will be waiting next time too.",
+            quests = {
+                { item = 276561, name = "Black Tome", location = "Archmage Arugal's room, Shadowfang Keep, Silverpine Forest", mapID = 1421, x = 0.4472, y = 0.6777, instance = "dungeon", objective = "Defeat Archmage Arugal at the top of Shadowfang Keep, then climb the stairs at the back of his room and take the Black Tome from the alchemy table.", gameVersions = { forever = true } },
+                { item = 275989, name = "Tome of Dalaran", location = "the town hall, Ambermill, Silverpine Forest", mapID = 1421, x = 0.6340, y = 0.6430, objective = "Use the Black Tome beside the Ambermill Leyline Focus, the blue crystal in Ambermill's town hall, to make the Tome of Dalaran. In the Dalaran sewers, past Atrexis the Grave Knight, go straight where the path turns right, clear the guards in the small room with the purple rune, and open the tome on the rune to call Lyn the Ignored. The tome isn't used up.", gameVersions = { forever = true } },
+            },
+        },
     },
 }

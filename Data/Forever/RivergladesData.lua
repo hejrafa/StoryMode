@@ -42,6 +42,8 @@ SM.ForeverRivergladesData = {
         ["Kreza Darkthorn"] = { mapID = 2548, x = 0.5980, y = 0.4600, location = "Rog'mar, Riverglades" },
         ["Clubtoe"] = { mapID = 2548, x = 0.4990, y = 0.4700, location = "the caves beneath Sunnyglade, Riverglades" },
         ["Clugfist"] = { mapID = 2548, x = 0.6440, y = 0.1480, location = "Bolder'ok, Riverglades" },
+        ["Jezap Jinglesprocket"] = { mapID = 2548, x = 0.6560, y = 0.2120, location = "the Bloodmaster's Ring, Bolder'ok, Riverglades" },
+        ["Gobam"] = { mapID = 2548, x = 0.6720, y = 0.1620, location = "east of Clugfist's camp, Bolder'ok, Riverglades" },
         ["Da'grosh"] = { mapID = 2548, x = 0.3340, y = 0.3800, location = "the hills west of Rog'mar, Riverglades" },
         ["Crag'rog"] = { mapID = 2548, x = 0.2740, y = 0.3700, location = "near the Twilight's Shroud, Riverglades" },
         ["Ranath Nightstride"] = { mapID = 1416, x = 0.1780, y = 0.6600, location = "Dalaran, Alterac Mountains" },
@@ -57,6 +59,8 @@ SM.ForeverRivergladesData = {
         ["Apprentice Claire"] = 148705,
         ["Clubtoe"] = 10714,
         ["Clugfist"] = 11565,
+        ["Jezap Jinglesprocket"] = 139937,
+        ["Gobam"] = 10714,
         ["Sergeant Riftan"] = 140571,
         ["Krom'rosh"] = 139610,
         ["Crag'rog"] = 11545,
@@ -121,6 +125,32 @@ SM.ForeverRivergladesData = {
                 { id = 95424, name = "Might Makes Right", npc = "Clugfist", faction = "Horde", gameVersions = { forever = true } },
                 { id = 95425, name = "Unworthy Champion", npc = "Clugfist", faction = "Horde", gameVersions = { forever = true } },
                 { id = 95428, name = "Clugfist's Decree", npc = "Clugfist", faction = "Horde", gameVersions = { forever = true } },
+            },
+        },
+        {
+            -- The arena at Bolder'ok, from WoW Handbook's guide
+            -- (wowhandbook.com/news/bloodmasters-ring-riverglades-quest-chain,
+            -- updated 2026-12-07) and Wowhead's WoW Forever quests: Clugfist >
+            -- Jezap Jinglesprocket's six elite bouts, with Gobam's boar between
+            -- the fourth and the fifth. Elite group quests, so optional.
+            chapter = "The Bloodmaster's Ring",
+            faction = "Horde",
+            optional = true,
+            requiredLevel = 36,
+            summary = "Bolder'ok settles its arguments in a fighting pit, and now that Clugfist respects the Horde, the Horde is welcome in it. Jezap Jinglesprocket takes the one-gold entry fee. Six of Bolder'ok's champions are waiting, the last of them Chub'chob, the Bloodmaster. Bring friends.",
+            recap = "Once Clugfist had decided the Horde was worth respecting, I was offered the greatest honor Bolder'ok has: a place in the Bloodmaster's Ring. The goblin who ran the arena, Jezap Jinglesprocket, wanted a gold coin up front, as a safety deposit, in case I didn't live to pay.\n\nThen came the bouts. Buzzbeak, Kronk, Bonegnaw and Mog'thar, one after another, each worse than the last.\n\nBefore the next fight, Jezap sent me to Gobam, an ogre with a boar to feed. Snufflesnout wanted sweetberries from the farms and riverweed from the river, so I gathered both and carried the treat back to the ring. Then Snufflesnout turned out to be my next opponent.\n\nLast came Chub'chob, Bloodmaster of Bolder'ok. When it was over, the ring had a new champion. Clugfist paid back my deposit and then some, and gave me a ring to prove it.",
+            quests = {
+                { id = 94668, name = "Bloodmaster's Ring", npc = "Clugfist", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94669, name = "Pay to Play", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94670, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94739, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94962, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94964, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94733, name = "Our Ogre Friend", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94734, name = "A Boar's Delight", npc = "Gobam", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94737, name = "A Treat for a Friend", npc = "Gobam", faction = "Horde", gameVersions = { forever = true } },
+                { id = 94965, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
+                { id = 95063, name = "Bloodmaster's Ring", npc = "Jezap Jinglesprocket", faction = "Horde", gameVersions = { forever = true } },
             },
         },
         {

@@ -79,6 +79,10 @@ SM.ClassicPaladinQuestData = {
         ["Arthur the Faithful"] = 3284,
         ["Commander Ashlam Valorfist"] = 10151,
         ["High Priest Thel'danis"] = 11395,
+        -- The Divine Storm's givers, from AzerothCore's database.
+        ["Delgren the Purifier"] = 2531,
+        ["Katherine the Pure"] = 3289,
+        ["Ursula Deline"] = 3291,
     },
 
     chapters = {
@@ -226,6 +230,26 @@ SM.ClassicPaladinQuestData = {
                 { id = 1655, name = "Bailor's Ore Shipment", npc = "Bailor Stonehand", faction = "Alliance", mapID = 48, x = 0.3595, y = 0.4491, location = "Bailor Stonehand, Loch Modan" },
                 { id = 1442, name = "Seeking the Kor Gem", npc = "Thundris Windweaver", faction = "Alliance", mapID = 62, x = 0.3740, y = 0.4013, location = "Thundris Windweaver, Auberdine, Darkshore" },
                 { id = 1806, name = "The Test of Righteousness", npc = "Jordan Stilwell", faction = "Alliance", mapID = 27, x = 0.5249, y = 0.3692, location = "Jordan Stilwell, Dun Morogh" },
+            },
+        },
+        {
+            -- WoW Forever keeps Season of Discovery's Divine Storm chain and gives
+            -- the Cloak of the Divine Storm instead of the rune. From WoW
+            -- Handbook's guide (wowhandbook.com/news/cloak-of-the-divine-storm-
+            -- paladin-guide, updated 2026-12-07) and Wowhead's WoW Forever quests.
+            chapter = "The Divine Storm",
+            requiredLevel = 22,
+            faction = "Alliance",
+            gameVersions = { forever = true },
+            summary = "At the top of the Tower of Althalaxx in northern Darkshore, a strange orb sits where the cult left it. Delgren the Purifier at Maestra's Post will want to see it, and getting rid of it will take you across the sea and back.",
+            recap = "There was an orb at the top of the Tower of Althalaxx, the kind of thing a cult leaves behind when it has to leave in a hurry. I carried it to Delgren the Purifier at Maestra's Post, who didn't like the look of it and sent me to Stormwind for advice.\n\nKatherine the Pure, in the Cathedral of Light, didn't like it either, and sent me down to the warlocks under the Slaughtered Lamb for a second opinion. Ursula Deline knew what it was and how to be rid of it, for a price: fourteen bags of Summoner's Salt from the Blackrock Summoners in Redridge.\n\nThe orb had to be broken on the Spear of Mannoroth in Demon Fall Canyon, with motes of Mannoroth taken from the demons there. It shattered. I brought the shards back to Delgren, and Delgren gave me something for the trouble: the Cloak of the Divine Storm.",
+            quests = {
+                { id = 78088, name = "A Strange Artifact", faction = "Alliance", mapID = 1439, x = 0.5620, y = 0.2650, location = "the top of the Tower of Althalaxx, Darkshore", gameVersions = { forever = true } },
+                { id = 78089, name = "Advice From Stormwind", npc = "Delgren the Purifier", faction = "Alliance", mapID = 1440, x = 0.2620, y = 0.3850, location = "Delgren the Purifier, Maestra's Post, Ashenvale", gameVersions = { forever = true } },
+                { id = 78090, name = "A Second Opinion", npc = "Katherine the Pure", faction = "Alliance", mapID = 1453, x = 0.4850, y = 0.4920, location = "Katherine the Pure, the Cathedral of Light, Stormwind", gameVersions = { forever = true } },
+                { id = 78091, name = "Earning Your Salt", npc = "Ursula Deline", faction = "Alliance", mapID = 1453, x = 0.4000, y = 0.8420, location = "Ursula Deline, the Slaughtered Lamb, Stormwind", gameVersions = { forever = true } },
+                { id = 78092, name = "It Must Be Destroyed", npc = "Ursula Deline", faction = "Alliance", mapID = 1453, x = 0.4000, y = 0.8420, location = "Ursula Deline, the Slaughtered Lamb, Stormwind", gameVersions = { forever = true } },
+                { id = 78093, name = "Return to Delgren", faction = "Alliance", mapID = 1440, x = 0.8945, y = 0.7705, location = "the Spear of Mannoroth, Demon Fall Canyon, Ashenvale", gameVersions = { forever = true } },
             },
         },
         {
