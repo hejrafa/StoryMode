@@ -42,6 +42,7 @@ SM.ForeverMountHyjalData = {
         ["Tiala Whitemane"] = { mapID = 2482, x = 0.6880, y = 0.5040, location = "Summit of Eternity, Mount Hyjal" },
         ["Thera Duskwhisper"] = { mapID = 1452, x = 0.5280, y = 0.4040, location = "outside the Barrow Deeps, Winterspring" },
         ["Nelanna Keeneye"] = { mapID = 1452, x = 0.5280, y = 0.4040, location = "outside the Barrow Deeps, Winterspring" },
+        ["Maerion Thaelemaches"] = { mapID = 2482, x = 0.5340, y = 0.3340, location = "Dae'gun, Mount Hyjal" },
     },
 
     npcDisplayIDs = {
@@ -62,6 +63,8 @@ SM.ForeverMountHyjalData = {
         ["Tiala Whitemane"] = 32086,
         ["Thera Duskwhisper"] = 145525,
         ["Nelanna Keeneye"] = 144275,
+        ["Maerion Thaelemaches"] = 144963,
+        ["Lorekeeper Lydros"] = 14407,
     },
 
     chapters = {
@@ -191,6 +194,36 @@ SM.ForeverMountHyjalData = {
                 { id = 96265, name = "Secret of the Barrow Deeps", startItem = 277154, location = "inside the Barrow Deeps, Winterspring", mapID = 1452, x = 0.5280, y = 0.4040, instance = "raid", gameVersions = { forever = true } },
                 { id = 97235, name = "A Ring of Gems", npc = "Nelanna Keeneye", optional = true, gameVersions = { forever = true }, recap = "Nelanna Keeneye, the Watchers' quartermaster, was making rings for their ranks and had the gems but not the metal. I brought her eight enchanted thorium bars and got first pick of the rings. From a quartermaster, that's practically a hug." },
                 { id = 96266, name = "Secret of the Barrow Deeps", npc = "Thera Duskwhisper", gameVersions = { forever = true } },
+            },
+        },
+        -- Quel'Shalla, the Perfect Darkness: a secret chapter, found on
+        -- 2026-12-18. Sonya Darkhallow, behind the Deeps' sealed door,
+        -- sometimes drops Sonya's Darkened Glaive (269027). With it equipped,
+        -- Maerion Thaelemaches in Mount Hyjal has more to say and sends the
+        -- player to Lorekeeper Lydros in Dire Maul. The Darkened Glaive is four
+        -- quests, none with a giver on Wowhead: 97269 (Lydros studies the
+        -- glaive, read here as Maerion's, who sends the player), 96769 (back to
+        -- Maerion), 97272 (his plan) and 97273, fought with the glaive against
+        -- Umbrinoth, the hidden boss behind Sonya, who shows the way once she is
+        -- resurrected after her fight. Its reward, Quel'Shalla (276786), can
+        -- take Quel'Serrar's place at the end of the Dawn Waker. The chapter
+        -- stays hidden until the character has held the glaive or taken one of
+        -- the quests. Steps follow Wowhead's walkthrough by the WoW Secret
+        -- Finding Discord (wowhead.com/forever/guide=35471, updated 2026-12-18).
+        {
+            chapter = "The Perfect Darkness",
+            gameVersions = { forever = true },
+            requiredLevel = 60,
+            revealedBy = { 97269, 96769, 97272, 97273 },
+            revealedByItems = { 269027, 276786 },
+            summary = "Sonya Darkhallow, behind the sealed door of the Barrow Deeps, sometimes leaves a darkened glaive behind. Wield it, and Maerion Thaelemaches in Mount Hyjal will want a word. The glaive was made for someone once, and whatever spoiled it is still down there.",
+            recap = "Sonya Darkhallow left a glaive behind, as dark as the Deeps it came from. I didn't know what I had until Maerion Thaelemaches saw it in my hand. He knew a scholar who might, and sent me to Lorekeeper Lydros in Dire Maul.\n\nLydros studied it and heard a name in its magic: Quel'Shalla. It was made for a sentinel or a warden, he thought, and something had corrupted it since. Maerion knew what that meant. The demon responsible was still in the Barrow Deeps.\n\nSo we went back down. Sonya had to be raised from the dead before she would show us the way, and behind her waited Umbrinoth. I fought with the glaive in hand, and every minion it cut down fed it, until it was strong enough to finish him. When it was over, the glaive had its name back: Quel'Shalla, the Perfect Darkness.",
+            quests = {
+                { item = 269027, name = "Sonya's Darkened Glaive", location = "inside the Barrow Deeps, Winterspring", mapID = 1452, x = 0.5280, y = 0.4040, instance = "raid", objective = "Defeat Sonya Darkhallow behind the sealed door of the Barrow Deeps and loot Sonya's Darkened Glaive. It doesn't drop every time. Then equip it and speak with Maerion Thaelemaches in Mount Hyjal.", gameVersions = { forever = true } },
+                { id = 97269, name = "The Darkened Glaive", npc = "Maerion Thaelemaches", gameVersions = { forever = true } },
+                { id = 96769, name = "The Darkened Glaive", npc = "Lorekeeper Lydros", instance = "dungeon", location = "Dire Maul, Feralas", gameVersions = { forever = true } },
+                { id = 97272, name = "The Darkened Glaive", npc = "Maerion Thaelemaches", gameVersions = { forever = true } },
+                { id = 97273, name = "The Darkened Glaive", npc = "Maerion Thaelemaches", instance = "raid", objective = "Resurrect Sonya Darkhallow after her fight in the Barrow Deeps to open the way to Umbrinoth. Fight him and his minions with Sonya's Darkened Glaive equipped until it has absorbed enough demonic energy, then destroy him.", gameVersions = { forever = true } },
             },
         },
     },

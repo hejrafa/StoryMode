@@ -38,7 +38,10 @@ local addonName, SM = ...
 -- hadn't caught up yet, and the game's data for Wield Eluvi'tor (1314917):
 -- it takes the Ancient Hilt and the Cleansed Water Globe, and its Binding
 -- channels are one for Eluvi'ana and one for "an ancient and powerful
--- blade", Quel'Serrar.
+-- blade", Quel'Serrar. Since 2026-12-18 Wowhead's walkthrough also takes
+-- Quel'Shalla, the Perfect Darkness (276786), the glaive from the secret in
+-- the Barrow Deeps (The Dying God's last chapter), in Quel'Serrar's place,
+-- and gives a Shen'dorei Wisp pet with the blade.
 
 SM.ForeverDawnWakerData = {
     id = "dawn-waker",
@@ -183,12 +186,13 @@ SM.ForeverDawnWakerData = {
         },
         {
             chapter = "Flames Born of Air",
-            summary = "The note's riddle leads back to Zephras Isle, to Altairus, the dragon asleep in the ruins of Ban'aethal. Bring the bound hilt, Eluvi'ana and the Cleansed Water Globe, and a friend who carries Quel'Serrar. Eluvi'ana can't finish the binding alone.",
-            recap = "Altairus is a creature of the wind, and its breath was the flame the riddle meant, cold as it was. I set the bound hilt down in front of the dragon. It breathed on the hilt, gave me a nod I hadn't expected, and flew off.\n\nEluvi'ana couldn't finish the binding by itself. A friend came along with Quel'Serrar, and we each raised a blade over the hilt. When it was done, the hilt and the clean water from the globe had become one blade again: Eluvi'tor, the Dawn Waker. When I took it up, an old Shen'dorei spirit answered.\n\nAfter all that, the Night Dancer has its pair back.",
+            summary = "The note's riddle leads back to Zephras Isle, to Altairus, the dragon asleep in the ruins of Ban'aethal. Bring the bound hilt, Eluvi'ana and the Cleansed Water Globe, and a friend who carries Quel'Serrar or Quel'Shalla. Eluvi'ana can't finish the binding alone.",
+            recap = "Altairus is a creature of the wind, and its breath was the flame the riddle meant, cold as it was. I set the bound hilt down in front of the dragon. It breathed on the hilt, gave me a nod I hadn't expected, and flew off.\n\nEluvi'ana couldn't finish the binding by itself. A friend came along with another ancient blade, and we each raised a blade over the hilt. When it was done, the hilt and the clean water from the globe had become one blade again: Eluvi'tor, the Dawn Waker. When I took it up, an old Shen'dorei spirit answered, and soon after a wisp drifted down from the sky to stay with me.\n\nAfter all that, the Night Dancer has its pair back.",
             quests = {
-                -- Two Binding channels at the hilt: one with Eluvi'ana, one with
-                -- Quel'Serrar. Wield Eluvi'tor then uses up the hilt and the globe.
-                { item = 284042, name = "Eluvi'tor", npc = "Altairus", mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle", objective = "Bring the bound Ancient Hilt, Eluvi'ana and the Cleansed Water Globe to Altairus in the ruins of Ban'aethal, and place the hilt in front of the dragon. Once it has breathed on the hilt and flown off, channel at the hilt with Eluvi'ana while a friend channels with Quel'Serrar, the sword warriors and paladins forge in Onyxia's Lair. Then everyone in the group who has come this far can claim Eluvi'tor at the hilt, which uses up their Ancient Hilt and Cleansed Water Globe.", gameVersions = { forever = true } },
+                -- Two Binding channels at the hilt while the dragon's breath hits
+                -- it: one with Eluvi'ana, one with Quel'Serrar or Quel'Shalla.
+                -- Wield Eluvi'tor then uses up the hilt and the globe.
+                { item = 284042, name = "Eluvi'tor", npc = "Altairus", mapID = 2521, x = 0.5813, y = 0.2406, location = "the Ruins of Ban'aethal, Zephras Isle", objective = "Bring the bound Ancient Hilt, Eluvi'ana and the Cleansed Water Globe to Altairus in the ruins of Ban'aethal, and place the hilt in front of the dragon. Its breath has to hit the hilt, and while it does, channel at the hilt with Eluvi'ana while a friend channels with Quel'Serrar, the sword warriors and paladins forge in Onyxia's Lair, or Quel'Shalla, the glaive from the Barrow Deeps. Then everyone in the group who has come this far can claim Eluvi'tor at the hilt, which uses up their Ancient Hilt and Cleansed Water Globe. A Shen'dorei Wisp comes to them soon after.", gameVersions = { forever = true } },
             },
         },
     },
