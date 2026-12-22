@@ -54,6 +54,10 @@ SM.ScarletCrusadeData = {
         ["Duke Nicholas Zverenhoff"] = { mapID = 23, x = 0.8144, y = 0.5982, location = "Light's Hope Chapel, Eastern Plaguelands" },
         ["Lord Maxwell Tyrosus"] = { mapID = 23, x = 0.8174, y = 0.5796, location = "Light's Hope Chapel, Eastern Plaguelands" },
         ["Kirsta Deepshadow"] = { mapID = 22, x = 0.5192, y = 0.2806, location = "northern Western Plaguelands" },
+        ["Lady Sylvanas Windrunner"] = { mapID = 1458, x = 0.5780, y = 0.9140, location = "the Royal Quarter, Undercity" },
+        ["Highlord Bolvar Fordragon"] = { mapID = 1453, x = 0.7760, y = 0.1860, location = "Stormwind Keep, Stormwind City" },
+        ["Master Mathias Shaw"] = { mapID = 1453, x = 0.7580, y = 0.5980, location = "SI:7, Old Town, Stormwind City" },
+        ["Flint Shadowmore"] = { mapID = 1422, x = 0.4360, y = 0.8450, location = "Chillwind Camp, Western Plaguelands" },
         ["Nathanos Blightcaller"] = { mapID = 23, x = 0.2654, y = 0.7473, location = "Marris Stead, Eastern Plaguelands" },
         ["Crusader Lord Valdelmar"] = { mapID = 23, x = 0.8542, y = 0.8324, location = "Tyr's Hand, Eastern Plaguelands" },
         ["Tirion Fordring"] = { mapID = 23, x = 0.0700, y = 0.4300, location = "Tirion's cottage, Eastern Plaguelands" },
@@ -92,6 +96,10 @@ SM.ScarletCrusadeData = {
         ["Lord Maxwell Tyrosus"] = 10469,
         ["Kirsta Deepshadow"] = 11458,
         ["Nathanos Blightcaller"] = 11814,
+        ["Lady Sylvanas Windrunner"] = 11657,
+        ["Highlord Bolvar Fordragon"] = 5566,
+        ["Master Mathias Shaw"] = 1736,
+        ["Flint Shadowmore"] = 5908,
         ["Crusader Lord Valdelmar"] = 11836,
         ["Tirion Fordring"] = 9477,
         ["Highlord Taelan Fordring"] = 10341,
@@ -130,6 +138,7 @@ SM.ScarletCrusadeData = {
         ["Armory and Cathedral"] = 132331,
         ["Stratholme's Scarlet Secret"] = 133471,
         ["Hearthglen Reconnaissance"] = 132212,
+        ["The Banshee's Champion"] = 135492,  -- the Gorewood Bow, one of the Alliance's rewards
         ["Tyr's Hand"] = 132320,
         ["The Fordring Name"] = 135984,
         ["The Scarlet Banner"] = "Interface\\Icons\\INV_Misc_Token_ScarletCrusade",
@@ -256,14 +265,43 @@ SM.ScarletCrusadeData = {
                 { id = 5125, name = "Aurius' Reckoning", npc = "Aurius", optional = true, afterQuest = 5122, recap = "Aurius was holed up in a Stratholme chapel, the only thing keeping him from turning death knight. With the Medallion of Faith back from a Scarlet zealot he could leave, and he went straight for Baron Rivendare. He was dying when it was over, but he said his soul was saved, and seemed to think that the better bargain." },
             },
         },
+        -- WoW Forever's Banshee's Champion: Nathanos Blightcaller at Marris
+        -- Stead, from both sides. The Horde runs his errands, which Classic Era
+        -- and TBC keep in Tyr's Hand; the Alliance finds out who he is, a chain
+        -- from Highlord Bolvar to Order Must Be Restored, a raid quest. Order
+        -- from Questie's prerequisites for Forever, texts from the client's
+        -- quest cache and Wowhead's WoW Forever pages.
+        {
+            chapter = "The Banshee's Champion",
+            gameVersions = { forever = true },
+            requiredLevel = 54,
+            summaryHorde = "Lady Sylvanas Windrunner, in the Undercity's Royal Quarter, wants you to meet her champion. Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands. She thinks you may be ready for him. He'll want proof.",
+            summaryAlliance = "Nathanos Marris was the first human ranger lord, and the last. He was lost defending Lordaeron, and nobody ever found a body. Highlord Bolvar Fordragon in Stormwind Keep says SI:7 may have something new.",
+            recapHorde = "It isn't every day the Dark Lady sends you to meet her champion. Nathanos Blightcaller looked me over and asked if I was there to feed the hounds.\n\nAs it turned out, I was. They eat living rot, which has to be fresh, so I ran through Corin's Crossing collecting it against the clock. Then there were the bats, who had to die because they annoyed him. Every errand came with an insult. After a while I started to think \"imbecile\" was a rank.\n\nOne errand was different. The high elves at Quel'Lithien had a registry with an account of who Nathanos was before he died. He wanted it back, and he wanted them sorry they'd ever had it.\n\nHe told me he trusted I hadn't read it. Not even I would be that idiotic. I'll let you guess.\n\nNathanos Blightcaller said that perhaps I was ready for a challenge. Then he sent me after another bat. This one was white and had a name, which with bats is a bad sign.\n\nAfter Duskwing came a maggot up north that had eaten whole regiments. Nathanos told me it wouldn't trouble him if it ate me too, but he'd prefer that I won. I think that was him being kind.\n\nThen he told me about the farm, the one I'd been standing on all that time. He died there, defending it from the Scourge, and the last thing he saw was Ramstein the Gorger leaning over him. He woke up as one of them, and stayed one until his queen came and set him free.\n\nSo I went into Stratholme and brought him Ramstein's head. He spat, and said it was going on his wall. It's his farm. He can hang what he likes.",
+            recapAlliance = "Nathanos Marris was the only human the high elves ever trained as a ranger lord. He died defending Lordaeron. At least, everyone assumed so. There was never a body, and that should have been the first clue.\n\nSI:7 had put five of its best agents on it. One came back, talked gibberish for three days and died in his sleep. They got two words out of him: \"Nathanos\" and \"Blightcaller.\" So naturally it was my turn.\n\nOnly reconnaissance, Flint Shadowmore told me at Chillwind Camp, and swallowed hard. I went into the Eastern Plaguelands and found three insignias, and nobody left to give them back to. No one has mentioned the fifth agent since.\n\nThen I got close enough to Marris Stead to see the Blightcaller for myself. I knew whose farm that was. The rest took me a moment.\n\nTelling Highlord Bolvar Fordragon was the worst part, and I'm including the battle. He'd spoken of Nathanos Marris as the best of us. I had to explain that Nathanos was the Blightcaller, that he'd killed SI:7's agents, and that he was champion of the Banshee Queen now. The highlord shouted, and then he just sagged.\n\nThen he told me to gather an army. He meant it, too. So I did, and we marched on a farm. An army against one ranger lord, and it was still closer than I'd have liked.\n\nAfterward the highlord said that wherever Nathanos Marris is now, he's smiling down on me. I'd seen that face up close. It hadn't looked about to start.",
+            quests = {
+                { id = 5961, name = "The Champion of the Banshee Queen", npc = "Lady Sylvanas Windrunner", faction = "Horde", gameVersions = { forever = true } },
+                { id = 6022, name = "To Kill With Purpose", npc = "Nathanos Blightcaller", faction = "Horde", gameVersions = { forever = true } },
+                { id = 6042, name = "Un-Life's Little Annoyances", npc = "Nathanos Blightcaller", faction = "Horde", parallel = true, gameVersions = { forever = true } },
+                { id = 6133, name = "The Ranger Lord's Behest", npc = "Nathanos Blightcaller", faction = "Horde", parallel = true, gameVersions = { forever = true } },
+                { id = 6135, name = "Duskwing, Oh How I Hate Thee...", npc = "Nathanos Blightcaller", faction = "Horde", afterQuest = { 6022, 6042, 6133 }, gameVersions = { forever = true } },
+                { id = 6136, name = "The Corpulent One", npc = "Nathanos Blightcaller", faction = "Horde", parallel = true, afterQuest = { 6022, 6042, 6133 }, gameVersions = { forever = true } },
+                { id = 6163, name = "Ramstein", npc = "Nathanos Blightcaller", faction = "Horde", afterQuest = { 6135, 6136 }, gameVersions = { forever = true } },
+                { id = 6182, name = "The First and the Last", npc = "Highlord Bolvar Fordragon", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 6183, name = "Honor the Dead", npc = "Master Mathias Shaw", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 6184, name = "Flint Shadowmore", npc = "Master Mathias Shaw", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 6185, name = "The Eastern Plagues", npc = "Flint Shadowmore", faction = "Alliance", gameVersions = { forever = true } },
+                { id = 6186, name = "The Blightcaller Cometh", npc = "Flint Shadowmore", faction = "Alliance", afterQuest = 6185, gameVersions = { forever = true } },
+                { id = 6187, name = "Order Must Be Restored", npc = "Highlord Bolvar Fordragon", faction = "Alliance", gameVersions = { forever = true } },
+            },
+        },
         {
             chapter = "Tyr's Hand",
             faction = "Horde",
             summary = "Nathanos Blightcaller keeps to Marris Stead in the Eastern Plaguelands and doesn't do small talk. He has errands for you first, all of them out in the wastes. Do them well and he'll have orders for you too.",
             recap = "Nathanos Blightcaller doesn't do small talk. I'd taken the Grand Crusader's orders off a dead Scarlet courier, and Nathanos had a better idea than reading them.\n\nHe handed me a rotten apple. One bite and I looked every inch a Scarlet Crusader, and off I went to Tyr's Hand to deliver those orders to the Crusader Lord in person. A whole town of zealots, and me strolling through it with the taste of bad fruit in my mouth. Nobody looked twice. The Crusader Lord took the orders and gave me plenty to carry back.\n\nWhat I brought Nathanos put the Scarlet Oracle, Demetria, on the road to Stratholme with an escort. She never got there.",
-            -- On WoW Forever his errands have a story of their own, The Champion of
-            -- the Banshee Queen, so this chapter starts with the order that comes
-            -- after them.
+            -- On WoW Forever his errands are in The Banshee's Champion, the chapter
+            -- before, so this one starts with the order that comes after them.
             foreverText = {
                 summary = "You've run Nathanos Blightcaller's errands at Marris Stead, so now you're trusted, more or less. Varimathras in the Undercity wants his most capable agents for something delicate. Nathanos says those are all dead, so it'll have to be you.",
             },

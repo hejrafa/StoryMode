@@ -37,7 +37,6 @@ SM.ForeverStoryLevels = {
     ["Secrets of Uldaman"] = { 35, 50 },
     ["Tabetha's Lessons"] = { 10, 60 },
     ["The Agamand Family"] = { 6, 13 },
-    ["The Banshee's Champion"] = { 56, 60 },
     ["The Battle of Darrowshire"] = { 55, 60 },
     ["The Battle of Hillsbrad"] = { 24, 32 },
     ["The Binding"] = { 3, 60 },
