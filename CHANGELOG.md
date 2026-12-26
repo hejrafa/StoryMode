@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.4.0
+
+### Stories
+- Classic Era, Burning Crusade Classic and WoW Forever have one more secret story. It stays out of the list until you find a way in
+
+### WoW Forever
+- **The Whispering Wood** goes further along the road to Taldramir. For healers, Noruu at the Summit of Eternity comes first, then a chapter in the Stormrage Barrow Dens with Elaren Stargrove, Zavirax and a stolen book, and Undying Leaves in Hyjal Summit. Blacksmiths, enchanters, engineers and leatherworkers have their letters of recommendation too, each in a chapter of its own beside the alchemist's and the tailor's
+- **The Dying God** has a secret chapter, The Perfect Darkness. It stays hidden until you find its item in the Barrow Deeps
+- **The City of Dalaran** has a secret chapter, Lyn the Ignored. It stays hidden until you find one of its items
+- **The Dawn Waker**'s last step takes Quel'Shalla as well as Quel'Serrar, and says to do the binding while Altairus' breath hits the hilt
+- **Twilight in the Riverglades** adds The Bloodmaster's Ring for the Horde, an optional chapter from level 36: six elite bouts in Bolder'ok's fighting pit, and a boar with a sweet tooth in between
+- **The Tome of Valor** adds The Divine Storm for Alliance paladins from level 22, from a strange orb in the Tower of Althalaxx to the Cloak of the Divine Storm
+- **A New Plague** says how to call the two secret bosses in the Ruins of Lordaeron, The Abandoned and Viktor the Vile
+- The Banshee's Champion is now a chapter of **The Scarlet Crusade**, just before Tyr's Hand, instead of a story of its own. Its quests are the same for both factions
+- Strahnbrad Mystery is gone. It was a string of errands with little story to tell
+
+### Fixes
+- Repeatable quests count as done once you've handed them in, and stay done after a reload. Linken's Adventure could never reach its full count because of The Videre Elixir. The same goes for Essence of the Exile, What Is Going On?, A Binding Contract, The Medallion of Faith, Healthy Dragon Scale, The Forging of Quel'Serrar and The Hand of the Righteous
+- In Azshara Reclaimed, Belgrom's Betrayed counts as done once you've taken Ag'tor Bloodfist's, since he gives it to anyone who comes straight to him
+- Clicking a quest's link in chat right after a reload no longer opens an empty Progress tab
+
+### Localization
+- All new text is in every client language
+
+### Maintenance
+- Bumped addon metadata to `2.4.0`
+
 ## 2.3.0
 
 ### New stories
